@@ -39,13 +39,15 @@
     "src/**/*.vue",
     "tests/**/*.ts",
     "tests/**/*.d.ts",
-    "tests/**/*.vue"
+    "tests/**/*.vue",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "orchestratorGcReporter.ts"
   ],
   "exclude": [
     "node_modules",
     "dist",
     "public",
     "/tests//*"
-  ],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  ]
 }

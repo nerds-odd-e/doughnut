@@ -99,7 +99,12 @@ const config = defineConfig({
       ...(isCI ? [orchestratorGcReporter()] : []),
       // CI writes a JSON report for the CI proof summary when this names a file.
       ...(ciProofVitestReport
-        ? [["json", { outputFile: ciProofVitestReport }] as const]
+        ? [
+            ["json", { outputFile: ciProofVitestReport }] satisfies [
+              "json",
+              object,
+            ],
+          ]
         : []),
     ],
     setupFiles: ["./tests/setupVitest.ts"],

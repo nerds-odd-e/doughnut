@@ -22,16 +22,14 @@ export function orchestratorGcReporter(): Reporter {
   let interval: NodeJS.Timeout | null = null
   let cdp: CdpSession | null = null
 
-  const resolveProvider = (vitest: Vitest): BrowserProvider | undefined => {
-    for (const project of vitest.projects) {
-      const browser = project.browser as unknown as {
-        provider?: BrowserProvider
-      } | null
-      if (browser?.provider?.pages?.size) {
-        return browser.provider
-      }
-    }
-  }
+  const resolveProvider = (vitest: Vitest): BrowserProvider | undefined =>
+    vitest.projects
+      .map(
+        (project) =>
+          (project.browser as unknown as { provider?: BrowserProvider } | null)
+            ?.provider
+      )
+      .find((provider) => provider?.pages?.size)
 
   const tick = async (vitest: Vitest) => {
     if (!cdp) {

@@ -38,6 +38,15 @@ const failOnCssOptimizeWarnings = (): Plugin => {
   }
 }
 
+// shortcut: plugin-vue and @tailwindcss/vite still read css.devSourcemap, delete once both read dev.sourcemap.css
+const mirrorCssDevSourcemap = (): Plugin => ({
+  name: 'mirror-css-dev-sourcemap',
+  enforce: 'pre',
+  configResolved(config) {
+    config.css.devSourcemap = config.dev.sourcemap.css
+  },
+})
+
 const config = defineConfig({
   // pdf.js uses `new Worker(src, { type: 'module' })`; match that in dev and build.
   worker: { format: 'es' },
@@ -51,11 +60,12 @@ const config = defineConfig({
       { find: '@', replacement: fileURLToPath(new URL('./src', import.meta.url)) },
     ],
   },
-  css: {
-    // Disable sourcemaps during tests (saves ~0.3s)
-    devSourcemap: !isTest,
+  dev: {
+    // Disable CSS sourcemaps during tests (saves ~0.3s)
+    sourcemap: { css: !isTest },
   },
   plugins: [
+    mirrorCssDevSourcemap(),
     failOnCssOptimizeWarnings(),
     tailwindcss(),
     vue({
@@ -119,9 +129,6 @@ const config = defineConfig({
     // which breaks module workers and fake-worker fallback in production/CI.
     minify: 'esbuild',
     cssMinify: 'lightningcss',
-    esbuild: {
-      drop: ['console', 'debugger'],
-    },
     reportCompressedSize: false,
     outDir: 'dist',
     chunkSizeWarningLimit: 1000,
