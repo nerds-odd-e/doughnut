@@ -734,14 +734,13 @@ Source recovery: `5d595ee21e0ee1d8f49108f42d99c04dc5a81bad:DearDough.md`.
   - Observed effect: The original readiness test reported 404 during migration. Two full diagnostic runs and 18 instrumented startups all passed. They traced requests that reached the expected handler. The developer asked for another attempt after the third round. A controlled second listener then reproduced the 404, and binding the fixture to its client address restored the expected 503 and 200 under the same conditions.
   - Inference: When listener identity is in doubt, exercising address ownership can distinguish the hypothesis earlier. The original failure recorded no listener identity.
 
-## DD-518 — Codex restart disconnects a live CI stream and slice return
+## ODF-059 — Codex restart disconnects a live CI stream and slice return
 
-### Occurrences
+<a id="dd-518"></a>
+<a id="dd-518--codex-restart-disconnects-a-live-ci-stream-and-slice-return"></a>
+Former local code: DD-518.
 
 - Execution: SEED-134#add-values-to-an-existing-note-property, first implementation `a16d83eebd`
-  - Timestamp: unknown (2026-11-24, Asia/Singapore)
-  - Tool: Codex
-  - Open Dough release: 0.3.112 (execution checkout)
-  - Evidence: Codex daemon recovery and stale generation result for cell `g538:7`, old mailbox `watch-3YaWp3` stop receipt, and `note-edit-final`, `recovery-browser`, and `recovery-e2e` run records referenced from plan 118.
-  - Observed effect: The stream process stayed alive after its tool handle became unusable. Git state and completed test evidence survived. The coordinator stopped that exact mailbox with zero unread events, confirmed local process exit, rearmed the stream, and reran the two focused suites before accepting the affected slice.
-  - Inference: Keeping the mailbox identity and terminal proof outside the tool session made recovery possible. The persisted test records identified successful runs, although the interrupted delegation rule still required new proof from the checkout.
+
+[Account and evidence at ODF-059](https://github.com/terryyin/open-dough/blob/dcd394e7534f5983b69531653f4b8dd26a64a36f/docs/maintainer/findings/ODF-059.md#evidence-2026-11-30-doughnut-dd-518).
+Source recovery: `78fa494b1a5701857b8530caf26471b084da0148:DearDough.md`.
