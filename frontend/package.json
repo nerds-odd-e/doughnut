@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@lucide/vue": "1.78.0",
+    "@lucide/vue": "1.82.0",
     "@storybook/addon-docs": "10.6.8",
     "@storybook/vue3": "10.6.8",
     "@storybook/vue3-vite": "10.6.8",
@@ -50,12 +50,12 @@
     "@vue/compiler-core": "3.5.46",
     "@vue/server-renderer": "3.5.46",
     "@vue/test-utils": "2.6.0",
-    "daisyui": "5.8.2",
+    "daisyui": "5.8.3",
     "donut-test-fixtures": "workspace:*",
     "es-toolkit": "1.53.2",
     "esbuild": "0.28.2",
     "gsap": "3.15.1",
-    "marked": "18.2.1",
+    "marked": "18.3.0",
     "optionator": "^0.9.4",
     "pdfjs-dist": "6.5.438",
     "playwright": "1.65.1",
@@ -76,7 +76,7 @@
     "vitest-dom": "^0.1.1",
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.46",
-    "vue-router": "5.5.1",
+    "vue-router": "5.5.3",
     "vue-tsc": "3.3.14"
   },
   "overrides": {
