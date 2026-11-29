@@ -7,7 +7,7 @@ Donut owns findings about its product, tooling and conventions. [DearDough](Dear
 - Donut's principle 7 and unit-testing skill impose the removal-test convention. The 2026-10-12 review at `8ac439b16b` verified that Open Dough v0.3.60 permits an absence assertion when absence is the promise and defers to project test style. [Shared wrap-up](https://github.com/terryyin/open-dough/blob/v0.3.60/src/skills/dough-execute-plan/references/wrap-up.md), [refactor checks](https://github.com/terryyin/open-dough/blob/v0.3.60/src/skills/dough-post-change-refactor/references/refactor-checks.md).
 - DD-317 and DD-318 retired when SEED-081 stories 1 and 2 completed on 2026-10-21. Both assessments were source-backed with no live occurrence count. DD-318 proof at `bae8f72e04` and `8ee3143db6` preserves per-tracker pending, failed and loaded state, same-tracker Retry and explicit Self-review. Full records at `eae596d487:DonutRetrospectiveFindings.md` and `1348cea71a:DonutRetrospectiveFindings.md`.
 - `5002ad7856` repaired the due-time override in SEED-108#spread-out-recall-backlog. The remaining premise finding is [ODF-074](DearDough.md#odf-074). DD-438 remains shared: the Nix temporary folder changed, but the proposed remedy concerns deriving proof locations from the environment. It caused no false reading.
-- DD-161 and DD-335 rank below current learning work. DD-159 has no established cause. DD-439 moved here on 2026-11-10 and its response shipped through [SEED-116](.planning/done/SEED-116_run-repository-commands-without-interactive-shell-setup.json). Earlier review and attribution notes are recoverable at `05b47c062f8d0d2f23c4d7eb5739c6bdacde3873:DonutRetrospectiveFindings.md`.
+- DD-161 and DD-335 rank below current learning work. DD-159 has no established cause. DD-439 retired on 2026-11-30 after its [SEED-116](.planning/done/SEED-116_run-repository-commands-without-interactive-shell-setup.json) repair met the later non-interactive use criterion without recurrence. SEED-131, SEED-073 and the Codex [SEED-134](.planning/done/SEED-134_add-values-to-an-existing-note-property.json) execution on 2026-11-24 ran repository commands from agent shells, including its Cypress journey. No flake or mock-credential failure was recorded. This supports retirement, not proof that the problem cannot return. Full record at `15b6641e37:DonutRetrospectiveFindings.md`; earlier review and attribution notes at `05b47c062f8d0d2f23c4d7eb5739c6bdacde3873:DonutRetrospectiveFindings.md`.
 
 <a id="records-only-refactor-reviews"></a>
 
@@ -20,14 +20,6 @@ owns its stricter wrap-up rule. This is the same execution as the shared
 occurrence and its active cost was unmeasured. No local policy change is queued.
 
 ## Implemented, awaiting observation
-
-<a id="dd-439"></a>
-
-### DD-439 — Agent shells lacked the environment that repository commands rely on
-
-Donut's runner and mocked E2E stack relied on interactive exports. In `SEED-113#assimilate-notes-with-a-clear-default-and-result` at `9868d40b3c` (Claude Code Opus 5.5, Open Dough 0.3.92, 2026-11-09 Singapore, time unknown), setup refused disabled flakes; missing mock credentials caused 8 refinement and 10 question-generation errors across two features. Reruns passed with a placeholder and later briefs repeated the exports. Source: `f61aeafdf4:DearDough.md`.
-
-**Adopted 2026-11-10.** SEED-116 supplied additive Nix features on population and reuse (`12e1f925a5`) and an E2E mock fallback preserving supplied-token precedence and held-stack paid-call choices ([implementation](https://github.com/nerds-odd-e/doughnut/commit/be62cc90a427fc7663fb481a06e1f15a582fe99b)). Six runner cases, cold/reused worktree setup, 3,093 backend tests with two skips, all six held-stack cases and seven clean-shell E2E scenarios verified the selected reproductions. Services stopped and the new `sut.log` showed no credential error. Later ordinary non-interactive use remains the observation criterion.
 
 <a id="dd-485"></a>
 
