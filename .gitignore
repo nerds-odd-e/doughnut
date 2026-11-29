@@ -175,3 +175,4 @@ dev.log.*
 
 # repowise owner-digest key (local)
 .repowise/events.key
+.zvec-grep/
