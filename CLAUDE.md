@@ -17,6 +17,15 @@ Planning lives under `.planning/`. Decomposition and slice quality:
 `.agents/skills/dough-story-refinement/references/planning.md`.
 Do not put new plans under `ongoing/`. Test-optimization candidates live in `.planning/TEST-OPTIMIZATION-CANDIDATES.md`.
 
+## Secrets
+
+GCP service-account keys (`**/carbon-syntax-298809-*.json`) and any other credentials must never enter Git: no commit, stash, or `git add -f`.
+
+- Pass a key to tools by path only (`GOOGLE_APPLICATION_CREDENTIALS`, `--key-file`). Never print, read into context, copy, rename, paste, or index its contents.
+- Never remove or narrow the `.gitignore` entries for key files or local tool data (`/.glassbox/`, `/.cocoindex_code/`, `/.zvec-grep/`); tool data can hold copies of a key. Ignore a new indexer's or tool's data directory before running it.
+- Stage explicit paths, not `git add .` or `git add -A`; review `git diff --cached --name-only` before committing.
+- If a key reaches a commit, stop, do not push, and tell the owner: the key must be rotated. Deleting it in a later commit does not remove it from history.
+
 ## Principles
 
 Portable digest (details live in the cited skills — keep `AGENTS.md` and `CLAUDE.md` in sync):
