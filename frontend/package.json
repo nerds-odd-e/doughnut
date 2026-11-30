@@ -41,7 +41,7 @@
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/user-event": "14.6.13",
     "@testing-library/vue": "^8.1.0",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@types/turndown": "^5.0.6",
     "@vitejs/plugin-vue": "6.0.11",
     "@vitejs/plugin-vue-jsx": "^5.1.6",
