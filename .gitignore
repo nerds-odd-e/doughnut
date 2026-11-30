@@ -83,7 +83,8 @@ node_modules/
 !*.secret
 env.sh
 public_keys/
-**/carbon-syntax-298809-f31377ba77a9.json
+# GCP service-account keys
+**/carbon-syntax-298809-*.json
 .gitsecret/keys/pubring.kbx~
 
 # VSCode
@@ -178,3 +179,6 @@ dev.log.*
 
 # zvec-grep index (local)
 /.zvec-grep/
+
+# glassbox data (local; can hold secrets read from the working tree)
+/.glassbox/
