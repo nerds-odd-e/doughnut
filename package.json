@@ -118,7 +118,7 @@
     "process": "^0.11.10",
     "slugify": "1.6.9",
     "superagent": "10.4.2",
-    "syncpack": "15.3.4",
+    "syncpack": "15.3.5",
     "tesseract.js": "^7.0.0",
     "tty-assert": "0.1.3",
     "typescript": "6.0.3",
