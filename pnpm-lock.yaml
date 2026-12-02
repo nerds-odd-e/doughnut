@@ -280,8 +280,8 @@ importers:
         specifier: 1.32.2
         version: 1.32.2(supports-color@8.1.1)(zod@4.6.7)
       '@redocly/cli':
-        specifier: 2.84.0
-        version: 2.84.0
+        specifier: 2.85.0
+        version: 2.85.0
       '@testing-library/cypress':
         specifier: 10.1.3
         version: 10.1.3(cypress@16.5.0)
@@ -1821,8 +1821,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@redocly/cli@2.84.0':
-    resolution: {integrity: sha512-0RmjaLv9QrydTLMEKXvQTasLy4uFQRbrAIwjgRhOB1uiI3O3H7AbEmSIyvHh3r7ARx/bm9+uD154jmh+HfBG0Q==}
+  '@redocly/cli@2.85.0':
+    resolution: {integrity: sha512-vRor95wUFFXFmwJa+WqS3Yx65ssAFTXLWU7N2nY30YhgBuNc/bfluLcNt/nA3RZc/duB6qGACi2Tdp+xEc/B4w==}
     engines: {node: '>=22.12.0 || >=20.19.0 <21.0.0', npm: '>=10'}
     hasBin: true
 
@@ -7359,7 +7359,7 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@redocly/cli@2.84.0': {}
+  '@redocly/cli@2.85.0': {}
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
