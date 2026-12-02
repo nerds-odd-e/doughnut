@@ -43,8 +43,8 @@
     "@testing-library/vue": "^8.1.0",
     "@types/node": "26.6.11",
     "@types/turndown": "^5.0.6",
-    "@vitejs/plugin-vue": "6.0.11",
-    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "@vitejs/plugin-vue": "6.1.0",
+    "@vitejs/plugin-vue-jsx": "^5.1.7",
     "@vitest/browser-playwright": "5.1.2",
     "@vitest/ui": "5.1.2",
     "@vue/compiler-core": "3.5.46",
@@ -76,7 +76,7 @@
     "vitest-dom": "^0.1.1",
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.46",
-    "vue-router": "5.5.3",
+    "vue-router": "5.6.0",
     "vue-tsc": "3.3.14"
   },
   "overrides": {

@@ -135,4 +135,6 @@ minimumReleaseAgeExclude:
   - cypress@16.2.1
   - '@biomejs/cli-android-arm64@2.6.9'
   - '@biomejs/cli-android-x64@2.6.9'
+  - '@vitejs/plugin-vue-jsx@5.1.7'
+  - '@vitejs/plugin-vue@6.1.0'
 
