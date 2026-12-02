@@ -132,7 +132,7 @@ minimumReleaseAgeExclude:
   - '@storybook/vue3-vite@10.6.5'
   - '@storybook/vue3@10.6.5'
   - storybook@10.6.5
-  - cypress@16.2.1
+  - cypress@16.2.1 || 16.5.0
   - '@biomejs/cli-android-arm64@2.6.9'
   - '@biomejs/cli-android-x64@2.6.9'
   - '@vitejs/plugin-vue-jsx@5.1.7'
