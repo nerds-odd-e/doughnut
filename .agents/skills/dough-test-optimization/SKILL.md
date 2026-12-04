@@ -3,8 +3,7 @@ name: dough-test-optimization
 description: >-
   Speeds up slow tests and test-suite feedback through measured, bounded
   experiments that keep behavioral coverage, starting from this project's CI
-  test proof. Use to optimize or profile tests, or to make CI publish its proof
-  summary.
+  test proof. Use to optimize or profile tests.
 ---
 
 # Speed up local test feedback
@@ -22,14 +21,6 @@ local test commands, this project's CI (`ciWorkflow` or `ciAdapter` in
 architectural rules, and plan conventions from that project. Name genuinely
 missing context and stop only its dependent step; do not invent paths,
 commands, or a test taxonomy.
-
-A request to make this project's CI publish proof for Intent's **CI status**
-tab or for this skill, or a tab saying the shown run or attempt has no CI
-proof summary, follows only the [CI proof summary](references/ci-proof-summary.md)
-recipe: it edits this project's GitHub Actions workflow, or its CI job and CI
-adapter, and profiles nothing. The summary keeps each location's test cases
-and test files apart, each with its own outcomes, timing and gaps, in the
-units this project's reports give.
 
 An ordinary optimization request starts from the evidence this project already
 retains and runs no fresh profiling run;

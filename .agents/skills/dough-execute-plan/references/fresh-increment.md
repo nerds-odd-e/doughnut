@@ -185,10 +185,10 @@ repair SHA the same way before retrying ordinary done. A green ancestor or
 newer tip cannot satisfy a promise that names this published revision; a
 revision with no exact run stays unresolved.
 
-When the plan requires an Intent CI proof summary for that attempt, use this
-project's documented
-[Intent CI status read](../manuals/custom-ci-proof.md) for the same revision
-and attempt the mailbox names.
+When the plan requires an Intent CI proof summary for that attempt, read it
+with the
+[retained CI proof reader](../../dough-test-optimization/references/evidence-and-leads.md#read-the-retained-ci-proof)
+at the revision the mailbox names.
 
 For a later records-only done delivery, CI may run no workflow for its
 revision. Do not add an extra foreground watch solely for that done
