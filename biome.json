@@ -16,7 +16,7 @@
       "!**/.idea",
       "!**/.agents/skills/dough-*/**",
       "!**/.claude/skills/dough-*/**",
-      "!**/scripts/ci/ci-proof-{collect,contract,evidence,figures,fragments,options,summary}.mjs",
+      "!**/scripts/ci/ci-proof-{cases,collect,contract,evidence,figures,fragments,options,outcome-lines,summary}.mjs",
       "!**/.vscode",
       "!**/.repowise",
       "!**/dist",

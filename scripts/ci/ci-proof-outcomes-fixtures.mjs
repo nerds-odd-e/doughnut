@@ -69,6 +69,7 @@ export const writeFragment = (
   assert.equal(files.length, 1)
   const fragmentText = readFileSync(join(fragments, files[0]), 'utf8')
   return {
+    outcomes: readFileSync(join(temp, 'ci-proof-outcomes.tsv'), 'utf8'),
     times: readFileSync(join(temp, 'ci-proof-times.tsv'), 'utf8'),
     fragmentText,
     fragment: JSON.parse(fragmentText),

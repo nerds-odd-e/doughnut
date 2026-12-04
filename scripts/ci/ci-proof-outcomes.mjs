@@ -75,13 +75,17 @@ const cucumber = (text) => {
     .split('\n')
     .filter((json) => json.trim() !== '')
     .map((json) => JSON.parse(json))
-  const pickleUris = new Map()
+  const picklePaths = new Map()
   const testCasePickles = new Map()
   const finalAttempts = new Map()
   const stepResults = new Map()
   for (const envelope of envelopes) {
     const { pickle, testCase, testCaseStarted, testStepFinished } = envelope
-    if (pickle) pickleUris.set(pickle.id, pickle.uri)
+    if (pickle) {
+      const { uri, location } = pickle
+      const line = location?.line
+      picklePaths.set(pickle.id, line === undefined ? uri : `${uri}:${line}`)
+    }
     if (testCase) testCasePickles.set(testCase.id, testCase.pickleId)
     if (testCaseStarted) {
       const final = finalAttempts.get(testCaseStarted.testCaseId)
@@ -101,7 +105,7 @@ const cucumber = (text) => {
     const steps = stepResults.get(started.id) ?? []
     return {
       status: cucumberStatus(steps.map((step) => step.status)),
-      path: pickleUris.get(testCasePickles.get(testCaseId)),
+      path: picklePaths.get(testCasePickles.get(testCaseId)),
       seconds: cucumberSeconds(steps),
     }
   })
