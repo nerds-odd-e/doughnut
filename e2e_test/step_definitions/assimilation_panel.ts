@@ -112,10 +112,9 @@ When('I cancel the property item removal', () => {
   start.assumeNotePage().cancelRichNotePropertyItemRemoval()
 })
 When('I confirm the property item removal', () => {
-  start
-    .assumeNotePage()
-    .confirmRichNotePropertyItemRemoval()
-    .flushPendingContentSave()
+  const notePage = start.assumeNotePage()
+  notePage.confirmRichNotePropertyItemRemoval()
+  notePage.flushPendingContentSave()
 })
 
 Then(

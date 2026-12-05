@@ -1,5 +1,5 @@
-import type { RouteLocationNamedRaw } from 'vue-router'
 import { namedLocationHref } from '@/routes/namedLocationHref'
+import { switchToRichContentIfNeeded } from './noteContentEditingMethods'
 import {
   notePropertyLocation,
   notePropertyItemLocation,
@@ -16,8 +16,10 @@ import {
   richNotePropertyRow,
 } from './notePageContentRegion'
 
+type NamedLocation = Parameters<typeof namedLocationHref>[0]
+
 function expectCompiledLocation(
-  location: RouteLocationNamedRaw,
+  location: NamedLocation,
   query?: Record<string, string>
 ) {
   const expected = namedLocationHref({ ...location, query })
@@ -32,7 +34,7 @@ function expectCompiledLocation(
 
 function expectAtCompiledNoteLocation(
   noteTopology: string,
-  locationForNoteId: (noteId: number) => RouteLocationNamedRaw,
+  locationForNoteId: (noteId: number) => NamedLocation,
   query?: Record<string, string>
 ) {
   testability()
@@ -40,6 +42,13 @@ function expectAtCompiledNoteLocation(
     .then((noteId: number) => {
       expectCompiledLocation(locationForNoteId(noteId), query)
     })
+}
+
+export function openRichNotePropertyPanel(key: string) {
+  switchToRichContentIfNeeded()
+  findNoteContentRegion().within(() => {
+    cy.get(richNotePropertyRow(key)).find(richNotePropertyPanelToggle).click()
+  })
 }
 
 export const notePropertyLocationMethods = () => ({
@@ -86,14 +95,11 @@ export const notePropertyLocationMethods = () => ({
     return this
   },
   openRichNotePropertyPanel(key: string) {
-    this.switchToRichContent()
-    findNoteContentRegion().within(() => {
-      cy.get(richNotePropertyRow(key)).find(richNotePropertyPanelToggle).click()
-    })
+    openRichNotePropertyPanel(key)
     return this
   },
   closeRichNotePropertyPanel() {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(`${richNotePropertyPanelToggle}[aria-expanded="true"]`).click({
         force: true,
@@ -122,7 +128,7 @@ export const notePropertyLocationMethods = () => ({
     return this
   },
   expectFocusedRichNotePropertyPanel(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       expectRichNotePropertyRowFocused(key)
       cy.get(richNotePropertyRow(key)).within(() => {
@@ -137,7 +143,7 @@ export const notePropertyLocationMethods = () => ({
     return this
   },
   expectFocusedRichNotePropertyValue(key: string, value: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       expectRichNotePropertyRowFocused(key).and(($row) => {
         const actual = $row.text()
@@ -150,7 +156,7 @@ export const notePropertyLocationMethods = () => ({
     return this
   },
   expectRichNotePropertyNotFound(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     const expected = `Property "${key}" not found`
     findNoteContentRegion().within(() => {
       cy.get('[data-testid="rich-note-property-not-found"]').should(($el) => {

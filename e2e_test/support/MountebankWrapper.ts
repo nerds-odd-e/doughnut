@@ -5,10 +5,12 @@ import request from 'superagent'
 
 class MountebankWrapper {
   mountebank: Mountebank
+  managementUrl: string
   port: number
 
   constructor(port: number, managementUrl: string) {
     this.port = port
+    this.managementUrl = managementUrl
     this.mountebank = new Mountebank().withURL(managementUrl)
   }
 
@@ -28,7 +30,7 @@ class MountebankWrapper {
     await this.tryDeleteImposter()
     const imposter = new Imposter().withPort(this.port).withRecordRequests(true)
     const response = await request
-      .post(`${this.mountebank.mountebankUrl}/imposters`)
+      .post(`${this.managementUrl}/imposters`)
       .send(JSON.stringify(imposter))
 
     if (response.statusCode !== 201)
@@ -39,13 +41,13 @@ class MountebankWrapper {
 
   deleteStub(stubId: number) {
     return request.delete(
-      `${this.mountebank.mountebankUrl}/imposters/${this.port}/stubs/${stubId}`
+      `${this.managementUrl}/imposters/${this.port}/stubs/${stubId}`
     )
   }
 
   public async addStubsToImposter(stubs: Stub[]): Promise<void> {
     const response = await request
-      .put(`${this.mountebank.mountebankUrl}/imposters/${this.port}/stubs`)
+      .put(`${this.managementUrl}/imposters/${this.port}/stubs`)
       .send(JSON.stringify({ stubs }))
 
     if (response.statusCode !== 200)

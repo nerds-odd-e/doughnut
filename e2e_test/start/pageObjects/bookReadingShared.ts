@@ -70,7 +70,7 @@ export function notebookIdFromBookReadingPathname(pathname: string): string {
     match,
     `could not parse notebookId from book reading pathname: ${pathname}`
   ).to.not.be.null
-  return match![1]
+  return match![1]!
 }
 
 export const ensureOnBookReadingPage = () => {

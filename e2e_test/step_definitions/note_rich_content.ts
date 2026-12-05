@@ -17,10 +17,6 @@ Then(
   }
 )
 
-Then('the note content should contain a line break', () => {
-  start.assumeNotePage().expectNoteContentContainLineBreak()
-})
-
 Given('I open the note {string} for editing', (noteTopology: string) => {
   start.jumpToNotePage(noteTopology)
 })
@@ -28,20 +24,18 @@ Given('I open the note {string} for editing', (noteTopology: string) => {
 When(
   'I upload an image from fixture {string} to the note {string}',
   (fixturePath: string, noteTopology: string) => {
-    start
-      .jumpToNotePage(noteTopology)
-      .switchToRichContent()
-      .uploadRichNoteImagePropertyFromFixture(fixturePath)
+    const notePage = start.jumpToNotePage(noteTopology)
+    notePage.switchToRichContent()
+    notePage.uploadRichNoteImagePropertyFromFixture(fixturePath)
   }
 )
 
 When(
   'I set rich note image property URL {string} on note {string}',
   (url: string, noteTopology: string) => {
-    start
-      .jumpToNotePage(noteTopology)
-      .switchToRichContent()
-      .setRichNoteImagePropertyUrl(url)
+    const notePage = start.jumpToNotePage(noteTopology)
+    notePage.switchToRichContent()
+    notePage.setRichNoteImagePropertyUrl(url)
   }
 )
 

@@ -110,7 +110,7 @@ export const noteRichPropertyAssimilationMethods = () => ({
     return this
   },
   expectRichNotePropertyAssimilateEnabled(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     withPropertyPanel(key, () => {
       cy.get('[data-test="assimilate-UNDERSTANDING"]').should('not.be.disabled')
     })

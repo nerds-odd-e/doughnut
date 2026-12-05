@@ -81,7 +81,7 @@ From the root of your local `doughnut` source directory, run:
 pnpm frontend:lint
 ```
 
-#### 3.4. Cypress E2E Typescript code linting
+#### 3.4. Cypress E2E Typescript code linting and typecheck
 
 From the root of your local `doughnut` source directory, run:
 

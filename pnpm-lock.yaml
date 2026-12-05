@@ -265,9 +265,6 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.10
         version: 2.6.10
-      '@cucumber/cucumber':
-        specifier: 13.3.0
-        version: 13.3.0
       '@hey-api/openapi-ts':
         specifier: 0.99.0
         version: 0.99.0(typescript@6.0.3)

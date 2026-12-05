@@ -4,7 +4,7 @@
 
 import { existsSync, mkdtempSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { delimiter, dirname, join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { attachGoogleOAuthSimulation } from './cliE2eGoogleOAuthSimulation'
 import { createCliE2eManagedPty } from './cliE2eManagedPty'
 import {
@@ -118,13 +118,6 @@ export function createCliE2ePluginTasks(
     ...createCliE2eNotebookLfsHistoricalFetchTasks(),
     readNotebookAcceptedGitObjectId(notebookName: string): string {
       return notebookAcceptedGitObjectId(repoRoot, notebookName)
-    },
-    getMineruE2eMockSitePath(): string {
-      return join(repoRoot, 'e2e_test', 'python_stubs', 'mineru_site')
-    },
-    prependMineruMockToPythonPath(mockSite: string): string {
-      const tail = process.env.PYTHONPATH?.trim()
-      return tail ? `${mockSite}${delimiter}${tail}` : mockSite
     },
     getE2eFixtureAbsolutePath(relativePath: string): string {
       const normalized = relativePath.replace(/^\/+/, '')

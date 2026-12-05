@@ -11,7 +11,7 @@ function learningSessionRequestEntryLabel(notebookTitle: string) {
 
 function donutNoteBodiesIn(markdown: string): string[] {
   return [...markdown.matchAll(/```donut-note-md\n([\s\S]*?)\n```/g)].map(
-    (match) => match[1]
+    (match) => match[1]!
   )
 }
 

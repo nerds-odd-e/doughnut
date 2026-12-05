@@ -45,7 +45,7 @@ export const attachmentPage = () => ({
   expectDownload(filename: string, content: string) {
     cy.get<HTMLAnchorElement>('[data-testid="attachment-download-link"]').then(
       ($link) => {
-        cy.request($link[0].href).then((response) => {
+        cy.request($link[0]!.href).then((response) => {
           expect(response.body, 'downloaded bytes').to.equal(content)
           expect(response.headers['content-disposition']).to.contain(
             `attachment; filename="${filename}"`
@@ -59,7 +59,7 @@ export const attachmentPage = () => ({
   expectImage(mediaType: string) {
     cy.get<HTMLImageElement>('[data-testid="attachment-page"] img').then(
       ($img) => {
-        cy.request($img[0].src)
+        cy.request($img[0]!.src)
           .its('headers')
           .its('content-type')
           .should('equal', mediaType)

@@ -1,5 +1,10 @@
 import { waitUntilAppIsNotBusy } from '../pageBase'
 import {
+  flushPendingContentSave,
+  switchToRichContentIfNeeded,
+} from './noteContentEditingMethods'
+import { openRichNotePropertyPanel } from './notePropertyLocationMethods'
+import {
   confirmPropertyMemoryTrackerChange,
   focusNoteBody,
   findNoteContentRegion,
@@ -10,22 +15,27 @@ import {
 } from './notePageContentRegion'
 import { assumeAssociateWikidataDialog } from './associateWikidataDialog'
 
+export function addRichNoteProperty(key: string, value: string) {
+  findNoteContentRegion().within(() => {
+    cy.findByRole('button', { name: 'Add property' }).click()
+    cy.get('[data-property-draft="true"]')
+      .findByTestId('rich-note-property-row-key-input')
+      .clear()
+      .type(key, { parseSpecialCharSequences: false })
+    cy.get('[data-property-draft="true"]')
+      .findByTestId('rich-note-property-row-value-input')
+      .clear()
+      .type(value, { parseSpecialCharSequences: false })
+    cy.findByTestId('rich-note-property-row-add').click()
+  })
+  focusNoteBody()
+  flushPendingContentSave()
+}
+
 export const noteRichPropertyMethods = () => ({
   addRichNoteProperty(key: string, value: string) {
-    findNoteContentRegion().within(() => {
-      cy.findByRole('button', { name: 'Add property' }).click()
-      cy.get('[data-property-draft="true"]')
-        .findByTestId('rich-note-property-row-key-input')
-        .clear()
-        .type(key, { parseSpecialCharSequences: false })
-      cy.get('[data-property-draft="true"]')
-        .findByTestId('rich-note-property-row-value-input')
-        .clear()
-        .type(value, { parseSpecialCharSequences: false })
-      cy.findByTestId('rich-note-property-row-add').click()
-    })
-    focusNoteBody()
-    return this.flushPendingContentSave()
+    addRichNoteProperty(key, value)
+    return this
   },
   addRichNotePropertyFromPreset(key: string, value: string) {
     findNoteContentRegion().within(() => {
@@ -38,12 +48,14 @@ export const noteRichPropertyMethods = () => ({
       cy.findByTestId('rich-note-property-row-add').click()
     })
     focusNoteBody()
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   nameRichNotePropertyFromPreset(key: string) {
     richNotePropertyKeyInput('').focus()
     cy.get(richNotePropertyPreset(key)).click()
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   expectRichNotePropertyList(key: string, values: string[]) {
     findNoteContentRegion().within(() => {
@@ -80,7 +92,8 @@ export const noteRichPropertyMethods = () => ({
       ).selectFile(`e2e_test/fixtures/${fixtureRelativePath}`, { force: true })
     })
     cy.get(richNotePropertyRow('image'), { timeout: 20000 }).should('exist')
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   setRichNoteImagePropertyUrl(url: string) {
     this.addRichNoteProperty('image', url)
@@ -121,7 +134,7 @@ export const noteRichPropertyMethods = () => ({
     return this
   },
   reifyRichNoteProperty(key: string) {
-    this.openRichNotePropertyPanel(key)
+    openRichNotePropertyPanel(key)
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key))
         .findByRole('button', { name: `Reify note property ${key}` })
@@ -131,7 +144,7 @@ export const noteRichPropertyMethods = () => ({
     return this
   },
   removeRichNoteProperty(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key)).within(() => {
         cy.findByTestId(richNotePropertyPanelToggleTestId).then(($toggle) => {
@@ -143,14 +156,15 @@ export const noteRichPropertyMethods = () => ({
       })
     })
     confirmPropertyMemoryTrackerChange()
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   renameFocusedRichNotePropertyKey(oldKey: string, newKey: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(oldKey), { timeout: 15000 }).within(() => {
         cy.get('[data-testid="rich-note-property-row-key-input"]')
-          .focus({ force: true })
+          .focus()
           .clear({ force: true })
           .type(newKey, { force: true, parseSpecialCharSequences: false })
           .blur({ force: true })
@@ -181,10 +195,11 @@ export const noteRichPropertyMethods = () => ({
     })
     waitUntilAppIsNotBusy()
     focusNoteBody()
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   expectWikidataBrowseLinkOpensUrl(expectedUrl: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get('[data-testid="rich-note-property-row"]')
         .filter((_, row) => {
@@ -221,7 +236,7 @@ export const noteRichPropertyMethods = () => ({
     return this
   },
   associateWikidataDialog() {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.root().then(($region) => {
         const editBtn = $region.find(

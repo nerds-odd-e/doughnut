@@ -13,8 +13,9 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "paths": {
-      "@generated/*": ["../packages/generated/donut-backend-api/*"],
+      "@generated/*": ["../packages/generated/*"],
       "@/routes/*": ["../frontend/src/routes/*"],
+      "@/utils/*": ["../frontend/src/utils/*"],
       "support/*": ["./support/*"],
       "start/*": ["./start/*"]
     }

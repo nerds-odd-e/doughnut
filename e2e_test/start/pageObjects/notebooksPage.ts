@@ -116,7 +116,10 @@ export const notebooksPage = () => {
           `Creates in group "${groupName}".`
         )
       })
-      notebookCreationForm.createNotebookWithNameAndDescription(notebookName)
+      notebookCreationForm.createNotebookWithNameAndDescription(
+        notebookName,
+        undefined
+      )
       waitUntilAppIsNotBusy()
       router().push('notebooks')
       waitUntilAppIsNotBusy()

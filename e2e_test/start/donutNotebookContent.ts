@@ -125,33 +125,24 @@ export const donutNotebookContent = {
   /** Notebook readme for a one-segment path, otherwise the folder's readme. */
   expectReadme(containerPath: string[], expectedBody: string) {
     locateContainer(containerPath).then(({ notebookId, folderId }) => {
-      const readme =
+      const readme: Promise<string> =
         folderId === undefined
-          ? cy
-              .wrap(
-                NotebookController.get({ path: { notebook: notebookId } }),
-                {
-                  log: false,
-                }
-              )
-              .then(
-                (response) => unwrapData<NotebookRealm>(response).readmeContent
-              )
-          : cy
-              .wrap(
-                NotebookFolderController.getFolderPage({
-                  path: { notebook: notebookId, folder: folderId },
-                }),
-                { log: false }
-              )
-              .then(
-                (response) => unwrapData<FolderRealm>(response).readmeContent
-              )
-      readme.then((markdown) =>
-        expect(
-          bodyOf(markdown),
-          `readme of "${pathText(containerPath)}" in Donut (frontmatter excluded)`
-        ).to.equal(expectedBody)
+          ? NotebookController.get({ path: { notebook: notebookId } }).then(
+              (response) =>
+                unwrapData<NotebookRealm>(response).readmeContent ?? ''
+            )
+          : NotebookFolderController.getFolderPage({
+              path: { notebook: notebookId, folder: folderId },
+            }).then(
+              (response) =>
+                unwrapData<FolderRealm>(response).readmeContent ?? ''
+            )
+      cy.wrap<Promise<string>, string>(readme, { log: false }).then(
+        (markdown) =>
+          expect(
+            bodyOf(markdown),
+            `readme of "${pathText(containerPath)}" in Donut (frontmatter excluded)`
+          ).to.equal(expectedBody)
       )
     })
     return this

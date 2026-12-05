@@ -1,12 +1,5 @@
-import type { DataTable } from '@cucumber/cucumber'
+import type { DataTable } from '@badeball/cypress-cucumber-preprocessor'
 import type { BookLayoutRow } from '../start/pageObjects/bookReadingPage'
-
-export function unwrapData<T>(result: T | { data: T } | undefined): T {
-  if (result && typeof result === 'object' && 'data' in result) {
-    return (result as { data: T }).data
-  }
-  return result as T
-}
 
 export function parseBookLayoutTable(data: DataTable): BookLayoutRow[] {
   return data.raw().map((row) => {

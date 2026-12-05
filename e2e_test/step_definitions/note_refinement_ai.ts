@@ -30,9 +30,9 @@ function refinementLayoutFromTable(data: DataTable) {
   const rows = data.hashes()
   const itemsById = new Map<string, RefinementLayoutItem>()
   rows.forEach((row) => {
-    itemsById.set(row.id, {
-      id: row.id,
-      text: row.text,
+    itemsById.set(row.id!, {
+      id: row.id!,
+      text: row.text!,
       alreadyExtracted: parseLayoutFlag(
         row.alreadyExtracted,
         'already extracted'
@@ -44,7 +44,7 @@ function refinementLayoutFromTable(data: DataTable) {
 
   const rootItems: RefinementLayoutItem[] = []
   rows.forEach((row) => {
-    const item = itemsById.get(row.id)
+    const item = itemsById.get(row.id!)
     if (!item) {
       throw new Error(`Missing refinement layout item ${row.id}`)
     }

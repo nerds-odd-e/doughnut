@@ -137,7 +137,9 @@ const commonConfig = {
         ...worktreeResetIsolationCypressTasks(),
         ...notebookPublicationProfileTasks(repoRoot, on),
         ...mcpIsolationCypressTasks(),
-        ...mcpClientTasks(hostedOrigin ? mcpForwardOrigin : undefined),
+        ...mcpClientTasks(
+          hostedOrigin ? (mcpForwardOrigin ?? undefined) : undefined
+        ),
         ...hostedAssistantTasks(),
         ...createCliE2ePluginTasks(repoRoot, {
           saveBufferToCurrentSpecFolder:

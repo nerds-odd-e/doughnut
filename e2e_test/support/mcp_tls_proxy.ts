@@ -87,7 +87,7 @@ export async function startMcpTlsProxy(
 }
 
 export function createCaTrustedFetch(caCertPem: string): typeof fetch {
-  return async (input, init = {}) => {
+  return async (input: string | URL | Request, init: RequestInit = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.toString())
     if (url.protocol !== 'https:') {
       throw new Error(`MCP TLS client expects https URLs, got ${url.protocol}`)

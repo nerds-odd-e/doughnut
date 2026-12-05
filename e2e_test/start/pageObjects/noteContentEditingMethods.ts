@@ -14,6 +14,18 @@ export function switchToRichContentIfNeeded() {
   })
 }
 
+export function flushPendingContentSave() {
+  findNoteContentRegion().then(($noteField) => {
+    const $textarea = $noteField.find('textarea').filter(':visible')
+    if ($textarea.length) {
+      cy.wrap($textarea.first()).blur()
+    }
+  })
+  cy.get('body').click(0, 0, { force: true })
+  cy.get('.dirty').should('not.exist')
+  waitUntilAppIsNotBusy()
+}
+
 export const noteContentEditingMethods = () => ({
   expectStationaryToolbarDuringEditModeChanges() {
     cy.get('[data-note-toolbar]').then(($toolbar) => {
@@ -67,15 +79,7 @@ export const noteContentEditingMethods = () => ({
     return this
   },
   flushPendingContentSave() {
-    findNoteContentRegion().then(($noteField) => {
-      const $textarea = $noteField.find('textarea').filter(':visible')
-      if ($textarea.length) {
-        cy.wrap($textarea.first()).blur()
-      }
-    })
-    cy.get('body').click(0, 0, { force: true })
-    cy.get('.dirty').should('not.exist')
-    waitUntilAppIsNotBusy()
+    flushPendingContentSave()
     return this
   },
   openMarkdownContentEditor() {

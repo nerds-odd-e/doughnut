@@ -4,26 +4,28 @@ import {
   assimilationModesSelector,
 } from './assimilationPage'
 import { assumeConversationAboutNotePage } from './conversationAboutNotePage'
+import { noteMoreOptions } from './noteMoreOptionsForm'
+import { addRichNoteProperty } from './noteRichPropertyMethods'
 import { toolbarButton } from './toolbarButton'
 
 export const noteActionsMethods = () => ({
   trashNote() {
-    this.moreOptions().trashNote()
+    noteMoreOptions().trashNote()
   },
   permanentlyDeleteNote() {
-    this.moreOptions().permanentlyDeleteNote()
+    noteMoreOptions().permanentlyDeleteNote()
   },
   deleteRelationshipNote() {
-    this.moreOptions().deleteRelationshipNote()
+    noteMoreOptions().deleteRelationshipNote()
   },
   trashNoteAndLeaveReferencesAsDeadWikiLinks() {
-    this.moreOptions().trashNoteAndLeaveReferencesAsDeadWikiLinks()
+    noteMoreOptions().trashNoteAndLeaveReferencesAsDeadWikiLinks()
   },
   trashNoteAndRemoveFromReferenceProperties() {
-    this.moreOptions().trashNoteAndRemoveFromReferenceProperties()
+    noteMoreOptions().trashNoteAndRemoveFromReferenceProperties()
   },
   deleteNoteAndReduceToSourceProperty() {
-    this.moreOptions().deleteNoteAndReduceToSourceProperty()
+    noteMoreOptions().deleteNoteAndReduceToSourceProperty()
   },
   startAConversationAboutNote() {
     toolbarButton('Start a conversation about this note').click()
@@ -43,12 +45,12 @@ export const noteActionsMethods = () => ({
   },
 
   openAssimilationPanel() {
-    this.moreOptions().openAssimilationPanel()
+    noteMoreOptions().openAssimilationPanel()
     waitUntilAppIsNotBusy()
     return assumeAssimilationPage()
   },
   setLevel(level: number) {
-    this.addRichNoteProperty('note_level', `${level}`)
+    addRichNoteProperty('note_level', `${level}`)
     return this
   },
   expectWithoutAssimilationPanel() {

@@ -1,3 +1,7 @@
+import type {
+  AnsweredQuestion,
+  DueMemoryTrackers,
+} from '@generated/donut-backend-api'
 import { RecallsController } from '@generated/donut-backend-api/sdk.gen'
 import {
   pageBar,
@@ -5,6 +9,7 @@ import {
   withinDonutMenuItem,
 } from '../pageBase'
 import router from '../router'
+import { unwrapData } from '../unwrapApi'
 import { assumeQuestionPage } from './QuizQuestionPage'
 import { recallDailyProbeMethods } from './recallDailyProbeMethods'
 import { recallLearningSessionMethods } from './recallLearningSessionMethods'
@@ -13,7 +18,7 @@ import { recallSelfReviewMethods } from './recallSelfReviewMethods'
 function recallProgressFromTriple(triple: string) {
   const [finished, dailyTotal, totalAssimilated] = triple.split('/').map(Number)
   return {
-    finished,
+    finished: finished ?? 0,
     toRepeatCount: (dailyTotal ?? 0) - (finished ?? 0),
     totalAssimilated,
   }
@@ -86,12 +91,15 @@ const recallPage = () => {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
       cy.then(() =>
         RecallsController.recalling({ query: { timezone, dueindays: 0 } })
-      ).then((dueMemoryTrackers) => {
+      ).then((dueResponse) => {
+        const dueMemoryTrackers = unwrapData<DueMemoryTrackers>(dueResponse)
         return cy
           .then(() =>
             RecallsController.previouslyAnswered({ query: { timezone } })
           )
-          .then((previouslyAnswered) => {
+          .then((answeredResponse) => {
+            const previouslyAnswered =
+              unwrapData<AnsweredQuestion[]>(answeredResponse)
             expect(
               previouslyAnswered?.length ?? 0,
               `recall finished today for ${numberOfRecalls}`

@@ -1,6 +1,7 @@
 import { UserController } from '@generated/donut-backend-api/sdk.gen'
 import type { MenuDataDto } from '@generated/donut-backend-api'
 import { waitUntilAppIsNotBusy, withinDonutMenuItem } from '../../pageBase'
+import { unwrapData } from '../../unwrapApi'
 import {
   assimilationDueFromTriple,
   assimilationToastMessages,
@@ -36,9 +37,9 @@ export const assimilation = () => {
       const expectedDue = assimilationDueFromTriple(toAssimilateAndTotal)
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
       cy.then(() => UserController.getMenuData({ query: { timezone } })).then(
-        (menuData: MenuDataDto) => {
+        (response) => {
           expect(
-            menuData.assimilationCount?.dueCount ?? 0,
+            unwrapData<MenuDataDto>(response).assimilationCount?.dueCount ?? 0,
             `assimilation due for ${toAssimilateAndTotal}`
           ).to.eq(expectedDue)
         }

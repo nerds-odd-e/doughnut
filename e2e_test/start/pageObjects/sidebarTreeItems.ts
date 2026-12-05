@@ -99,7 +99,7 @@ function expandFolderTreeitem(
 ) {
   treeitem().then(($el) => {
     if (($el.attr('aria-expanded') ?? 'false') === 'false') {
-      $el.find('.folder-row .chevron-btn').first()[0].click()
+      $el.find('.folder-row .chevron-btn').first()[0]!.click()
     }
   })
   waitUntilAppIsNotBusy()

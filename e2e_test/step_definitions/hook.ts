@@ -142,16 +142,6 @@ After({ tags: '@bundleCliE2eInstall' }, () =>
   cli.backend().removeE2eInstallCliBundle()
 )
 
-Before({ tags: '@mockMineruLib', order: 0 }, () => {
-  cy.task<string>('getMineruE2eMockSitePath').then((p) => {
-    Cypress.env('DONUT_E2E_MINERU_MOCK_SITE', p)
-  })
-})
-
-After({ tags: '@mockMineruLib' }, () => {
-  Cypress.env('DONUT_E2E_MINERU_MOCK_SITE', undefined)
-})
-
 Before({ tags: '@withCliConfig', order: 1 }, () => {
   cy.task('createCliConfigDir').as('cliConfigDir')
 })
@@ -170,50 +160,24 @@ Before({ tags: '@withCliGmailMockAccountConfig', order: 1 }, () => {
 
 Before({ tags: '@interactiveCLI', order: 2 }, () => {
   cli.ttyAssertTerminal().kill()
-  cy.get<string>('@cliConfigDir').then((configDir) => {
-    const mockSite = Cypress.env('DONUT_E2E_MINERU_MOCK_SITE') as
-      | string
-      | undefined
-    if (typeof mockSite === 'string' && mockSite.length > 0) {
-      return cy
-        .task<string>('prependMineruMockToPythonPath', mockSite)
-        .then((pythonPath) =>
-          cli.ttyAssertTerminal().startRepoInteractive({
-            env: {
-              DONUT_CONFIG_DIR: configDir,
-              PYTHONPATH: pythonPath,
-            },
-          })
-        )
-    }
-    return cli.ttyAssertTerminal().startRepoInteractive({
+  cy.get<string>('@cliConfigDir').then((configDir) =>
+    cli.ttyAssertTerminal().startRepoInteractive({
       env: { DONUT_CONFIG_DIR: configDir },
     })
-  })
+  )
 })
 
 Before({ tags: '@interactiveCLIGmail', order: 2 }, () => {
   cli.ttyAssertTerminal().kill()
-  cy.get<string>('@cliConfigDir').then((configDir) => {
-    const mockSite = Cypress.env('DONUT_E2E_MINERU_MOCK_SITE') as
-      | string
-      | undefined
-    const base: NodeJS.ProcessEnv = {
-      DONUT_CONFIG_DIR: configDir,
-      GOOGLE_BASE_URL: GMAIL_E2E_GOOGLE_MOCK_BASE_URL,
-      DONUT_NO_BROWSER: '1',
-    }
-    if (typeof mockSite === 'string' && mockSite.length > 0) {
-      return cy
-        .task<string>('prependMineruMockToPythonPath', mockSite)
-        .then((pythonPath) =>
-          cli.ttyAssertTerminal().startRepoInteractive({
-            env: { ...base, PYTHONPATH: pythonPath },
-          })
-        )
-    }
-    return cli.ttyAssertTerminal().startRepoInteractive({ env: base })
-  })
+  cy.get<string>('@cliConfigDir').then((configDir) =>
+    cli.ttyAssertTerminal().startRepoInteractive({
+      env: {
+        DONUT_CONFIG_DIR: configDir,
+        GOOGLE_BASE_URL: GMAIL_E2E_GOOGLE_MOCK_BASE_URL,
+        DONUT_NO_BROWSER: '1',
+      },
+    })
+  )
 })
 
 After({ tags: '@interactiveCLI' }, () => {

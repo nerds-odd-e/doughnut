@@ -42,7 +42,7 @@ This runs:
 - Frontend TypeScript/Vue linting (`pnpm frontend:lint`)
 - CLI TypeScript linting (`pnpm cli:lint`)
 - Shared API test fixtures (`packages/donut-test-fixtures`) via Biome (`pnpm test-fixtures:lint`)
-- Cypress E2E test linting (`pnpm cy:lint`)
+- Cypress E2E test linting and typecheck (`pnpm cy:lint`)
 - OpenAPI specification linting (`pnpm openapi:lint`)
 
 ### Individual Linting Commands
@@ -51,7 +51,7 @@ This runs:
 - `pnpm frontend:lint` - Frontend TypeScript/Vue linting
 - `pnpm cli:lint` - CLI TypeScript linting
 - `pnpm test-fixtures:lint` - Biome on `packages/donut-test-fixtures` only
-- `pnpm cy:lint` - Cypress E2E test linting
+- `pnpm cy:lint` - Cypress E2E test linting (Biome) and typecheck (`tsc -p e2e_test/tsconfig.json`)
 - `pnpm openapi:lint` - OpenAPI spec validation
 
 ## Format vs Lint

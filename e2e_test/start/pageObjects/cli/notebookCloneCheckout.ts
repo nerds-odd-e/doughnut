@@ -132,7 +132,7 @@ function notebookCloneCheckout() {
       expectCleanAcceptedHeadAt('cliCloneDestination')
       return cy
         .get<RetainedProposalFile[]>('@cliNotebookProposalFiles')
-        .each((file) => expectRetainedProposalFile(file))
+        .each((file: RetainedProposalFile) => expectRetainedProposalFile(file))
         .then(() => cy.wrap(null))
     },
     /**

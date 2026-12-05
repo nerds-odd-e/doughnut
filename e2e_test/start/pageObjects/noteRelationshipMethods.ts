@@ -1,5 +1,6 @@
 import { waitUntilAppIsNotBusy } from '../pageBase'
 import { form } from '../forms'
+import { flushPendingContentSave } from './noteContentEditingMethods'
 import { commonSenseSplit } from '../../support/string_util'
 import { assumeNoteTargetSearchDialog } from './noteTargetSearchDialog'
 import {
@@ -73,7 +74,8 @@ export const noteRelationshipMethods = () => ({
     this.openWikiLinkOrRelationship()
       .findTarget(toNoteTopic)
       .insertWikiLinkAsProperty(toNoteTopic)
-    return this.flushPendingContentSave()
+    flushPendingContentSave()
+    return this
   },
   insertWikiLinkToNoteInFolder(toNoteTopic: string, folderName: string) {
     this.openWikiLinkOrRelationship()

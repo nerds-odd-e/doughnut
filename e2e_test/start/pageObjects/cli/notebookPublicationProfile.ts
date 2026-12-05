@@ -101,7 +101,7 @@ export const notebookPublicationProfile = {
         cy.wrap(parameters).as('publicationProfileParameters')
         testability().backendTimeTravelTo(0, 12)
         cy.wrap(Array.from({ length: parameters.folders }, (_, i) => i)).each(
-          (i) =>
+          (i: number) =>
             testability().createReadmeOnlyFolder(
               notebook,
               folder(i),

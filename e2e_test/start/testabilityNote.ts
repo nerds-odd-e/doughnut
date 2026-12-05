@@ -1,9 +1,6 @@
 /// <reference types="Cypress" />
 // @ts-check
-import type {
-  NoteTestData,
-  NotesTestDataWritable,
-} from '@generated/donut-backend-api'
+import type { NoteTestData, NotesTestData } from '@generated/donut-backend-api'
 import {
   TestabilityRestController,
   TextContentController,
@@ -23,7 +20,7 @@ export type NoteInjectionContext = {
     externalIdentifier: string,
     notebookName: string,
     circleName?: string | null
-  ): Cypress.Chainable<Record<string, number>>
+  ): Cypress.Chainable<unknown>
 }
 
 export const noteTestabilityMethods = {
@@ -33,7 +30,7 @@ export const noteTestabilityMethods = {
     notebookName: string,
     circleName: string | null = null
   ) {
-    const requestBody: NotesTestDataWritable = {
+    const requestBody: NotesTestData = {
       externalIdentifier,
       notebookName,
       circleName: circleName ?? undefined,
@@ -115,7 +112,7 @@ export const noteTestabilityMethods = {
           injectedNoteIdMap,
           `"${noteTopology}" is not in the injected note. Did you created during the test?`
         ).to.have.property(noteTopology)
-        return injectedNoteIdMap[noteTopology]
+        return cy.wrap(injectedNoteIdMap[noteTopology]!, { log: false })
       })
   },
 

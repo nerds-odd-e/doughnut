@@ -8,7 +8,7 @@ import type {
 import { expectSameBlobAt } from './notebookCloneCheckoutDestination'
 import { nonInteractiveOutput } from './outputAssertions'
 
-function originalAndChildCheckout(childAlias: string): Cypress.Chainable<{
+function originalAndChildCheckout(childAlias: `@${string}`): Cypress.Chainable<{
   original: CliNotebookCheckoutState
   child: CliNotebookCheckoutState
 }> {

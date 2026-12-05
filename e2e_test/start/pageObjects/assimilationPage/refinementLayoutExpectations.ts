@@ -1,6 +1,7 @@
 import { waitUntilAppIsNotBusy } from '../../pageBase'
 import {
   layoutCheckboxForItem,
+  openRefineNoteModalIfNeeded,
   refinementLayoutPanel,
   removeRefinementLayoutButton,
 } from './shared'
@@ -15,19 +16,17 @@ const extractionPreviewPanel = () =>
   cy.get('[data-test-id="extraction-preview"]')
 
 export function assimilationRefinementLayoutExpectations() {
-  const showRefinementLayout = function (this: {
-    openRefineNoteModal(): unknown
-  }) {
-    this.openRefineNoteModal()
+  const showRefinementLayout = () => {
+    openRefineNoteModalIfNeeded()
     refinementLayoutPanel().scrollIntoView().should('be.visible')
   }
 
   return {
     expectRefinementLayout(rows: Record<string, string>[]) {
-      showRefinementLayout.call(this)
+      showRefinementLayout()
       rows.forEach((row) => {
         refinementLayoutPanel()
-          .contains(`[data-layout-level="${row.level}"] > label`, row.text)
+          .contains(`[data-layout-level="${row.level}"] > label`, row.text!)
           .should('be.visible')
           .and(($item) => {
             const itemText = $item.text()
@@ -45,7 +44,7 @@ export function assimilationRefinementLayoutExpectations() {
       return this
     },
     removeRefinementLayoutItemsAt(indices: number[]) {
-      showRefinementLayout.call(this)
+      showRefinementLayout()
       for (const index of indices) {
         this.checkRefinementLayoutItem(index)
       }
@@ -55,7 +54,7 @@ export function assimilationRefinementLayoutExpectations() {
       return this
     },
     expectNoRefinementLayoutSelection() {
-      showRefinementLayout.call(this)
+      showRefinementLayout()
       refinementLayoutPanel()
         .find('input[type="checkbox"]:checked')
         .should('have.length', 0)
@@ -63,7 +62,7 @@ export function assimilationRefinementLayoutExpectations() {
       return this
     },
     selectRefinementLayoutItems(...layoutItemTexts: string[]) {
-      showRefinementLayout.call(this)
+      showRefinementLayout()
       layoutItemTexts.forEach((layoutItemText) => {
         layoutCheckboxForItem(layoutItemText).check()
       })

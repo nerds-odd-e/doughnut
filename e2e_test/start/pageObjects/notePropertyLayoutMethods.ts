@@ -1,3 +1,4 @@
+import { switchToRichContentIfNeeded } from './noteContentEditingMethods'
 import {
   findNoteContentRegion,
   richNotePropertyRow,
@@ -23,7 +24,7 @@ function expectPropertyControlHeights(
 
 export const notePropertyLayoutMethods = () => ({
   expectRichNotePropertyValueVisible(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key))
         .find('dd')
@@ -37,7 +38,7 @@ export const notePropertyLayoutMethods = () => ({
     return this
   },
   expectEditablePropertyValueShowsAllText(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key))
         .find('[data-testid="rich-note-property-row-value-input"]')
@@ -52,7 +53,7 @@ export const notePropertyLayoutMethods = () => ({
     return this
   },
   expectRichNotePropertyKeyEndsWithEllipsis(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key))
         .find('[data-testid="rich-note-property-row-key-input"]')
@@ -61,7 +62,7 @@ export const notePropertyLayoutMethods = () => ({
     return this
   },
   expectRichNotePropertyControlsApart(key: string) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key)).should(($row) => {
         const boxes = [
@@ -88,7 +89,7 @@ export const notePropertyLayoutMethods = () => ({
     return this
   },
   expectRichNotePropertyControlHeights(key: string, tall: boolean) {
-    this.switchToRichContent()
+    switchToRichContentIfNeeded()
     findNoteContentRegion().within(() => {
       cy.get(richNotePropertyRow(key)).should(($row) => {
         expectPropertyControlHeights(

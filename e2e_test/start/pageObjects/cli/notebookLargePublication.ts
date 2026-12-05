@@ -1,4 +1,4 @@
-import type { Report } from '@generated/donut-backend-api'
+import type { NoteTestData, Report } from '@generated/donut-backend-api'
 import { NotebookController } from '@generated/donut-backend-api/sdk.gen'
 import testability from '../../testability'
 import { unwrapData } from '../../unwrapApi'
@@ -36,7 +36,7 @@ export const notebookLargePublication = {
       .then((owner) =>
         cy
           .wrap(batches, { log: false })
-          .each((notes) =>
+          .each((notes: NoteTestData[]) =>
             testability().injectNotes(notes, owner, notebookName)
           )
       )
@@ -123,14 +123,14 @@ export const notebookLargePublication = {
             .should('equal', baseline.entries)
           cy.get<{ relativePath: string; content: string }[]>(
             '@cliNotebookProposalFiles'
-          ).each((file) =>
+          ).each((file: { relativePath: string; content: string }) =>
             cy
               .readFile(`${checkoutDir}/${file.relativePath}`)
               .should('equal', file.content)
           )
         })
     )
-    return cy.wrap([0, 1, 2]).each((index) =>
+    return cy.wrap([0, 1, 2]).each((index: number) =>
       testability()
         .getInjectedNoteIdByTitle(title(index))
         .then((noteId) => {

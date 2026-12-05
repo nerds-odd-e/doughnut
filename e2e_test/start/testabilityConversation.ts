@@ -1,6 +1,8 @@
 /// <reference types="Cypress" />
 // @ts-check
+import type { Conversation } from '@generated/donut-backend-api'
 import { ConversationMessageController } from '@generated/donut-backend-api/sdk.gen'
+import { unwrapData } from './unwrapApi'
 import type { InjectedNoteIds } from './testabilityNote'
 
 const conversationIdAlias = (noteTitle: string) =>
@@ -21,8 +23,10 @@ export const conversationTestabilityMethods = {
           }),
           { log: false }
         )
-        .then((conversation) => {
-          cy.wrap(conversation.id).as(conversationIdAlias(noteTitle))
+        .then((response) => {
+          cy.wrap(unwrapData<Conversation>(response).id).as(
+            conversationIdAlias(noteTitle)
+          )
         })
     )
   },

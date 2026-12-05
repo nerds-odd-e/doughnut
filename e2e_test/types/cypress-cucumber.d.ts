@@ -1,27 +1,14 @@
+export {}
+
+// The package's type entry (entrypoint-node) omits the DataTable its browser entry exports.
 declare module '@badeball/cypress-cucumber-preprocessor' {
   export interface DataTable {
     hashes(): Record<string, string>[]
+    raw(): string[][]
+    rows(): string[][]
+    rowsHash(): Record<string, string>
+    transpose(): DataTable
   }
-
-  type StepCallback<T extends unknown[]> = (...args: T) => void | Promise<void>
-
-  export function Given<T extends unknown[]>(
-    pattern: string,
-    callback: StepCallback<T>
-  ): void
-  export function When<T extends unknown[]>(
-    pattern: string,
-    callback: StepCallback<T>
-  ): void
-  export function Then<T extends unknown[]>(
-    pattern: string,
-    callback: StepCallback<T>
-  ): void
-  export function defineParameterType(options: {
-    name: string
-    regexp: RegExp
-    transformer: (s: string) => unknown
-  }): void
 }
 
 declare module '@badeball/cypress-cucumber-preprocessor/esbuild' {
@@ -30,5 +17,3 @@ declare module '@badeball/cypress-cucumber-preprocessor/esbuild' {
 
   export function createEsbuildPlugin(config: PluginConfigOptions): Plugin
 }
-
-// Add any additional Cypress type declarations here

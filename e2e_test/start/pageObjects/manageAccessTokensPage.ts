@@ -30,7 +30,7 @@ export const manageAccessTokensPage = () => {
       return this
     },
     expectTokenWithLabelListed(label: string) {
-      cy.contains(label).should(($el) => {
+      cy.contains<HTMLElement>(label).should(($el) => {
         expect(
           $el.text().trim(),
           `Expected token label "${label}" to be listed`

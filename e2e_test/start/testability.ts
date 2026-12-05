@@ -22,33 +22,29 @@ import { unwrapData } from './unwrapApi'
 /** Per-attempt budget for DB truncate + seed; CI under load often exceeds 6s. */
 const CLEAN_DB_REQUEST_TIMEOUT_MS = 30_000
 
-const cleanAndReset = (cy: Cypress.cy & CyEventEmitter, countdown: number) => {
-  // Abort so a hung fetch rejects (retries run). cy.wrap alone only times out
-  // the command and never reaches the rejection handler below.
-  const signal = AbortSignal.timeout(CLEAN_DB_REQUEST_TIMEOUT_MS)
-  return cy
-    .wrap(TestabilityRestController.resetDbAndTestabilitySettings({ signal }), {
-      log: false,
-      timeout: CLEAN_DB_REQUEST_TIMEOUT_MS + 1_000,
-    })
-    .then(
-      () => {
-        // Success
-      },
-      (error) => {
-        if (countdown > 0) {
-          return cleanAndReset(cy, countdown - 1)
-        } else {
-          throw error
-        }
-      }
-    )
-}
+const CLEAN_DB_RETRIES = 2
+
+const resetWithRetries = (countdown: number): Promise<unknown> =>
+  // Abort so a hung fetch rejects and the next attempt runs.
+  TestabilityRestController.resetDbAndTestabilitySettings({
+    signal: AbortSignal.timeout(CLEAN_DB_REQUEST_TIMEOUT_MS),
+  }).catch((error) => {
+    if (countdown > 0) {
+      return resetWithRetries(countdown - 1)
+    }
+    throw error
+  })
+
+const cleanAndReset = () =>
+  cy.wrap(resetWithRetries(CLEAN_DB_RETRIES), {
+    log: false,
+    timeout: (CLEAN_DB_RETRIES + 1) * CLEAN_DB_REQUEST_TIMEOUT_MS + 1_000,
+  })
 
 const testability = () => {
   return {
     cleanDBAndResetTestabilitySettings() {
-      return cleanAndReset(cy, 2).then(() =>
+      return cleanAndReset().then(() =>
         cy.wrap({}).as(injectedNoteIdMapAliasName)
       )
     },

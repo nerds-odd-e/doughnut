@@ -98,7 +98,7 @@ export function assumeAdminDashboardPage() {
 
     openFailureReports() {
       cy.on('uncaught:exception', () => false)
-      const tab = ADMIN_DASHBOARD_TAB_QUERY['Failure Reports']
+      const tab = ADMIN_DASHBOARD_TAB_QUERY['Failure Reports']!
       visitAdminDashboardTab(tab)
       waitUntilAppIsNotBusy()
       return this
@@ -162,7 +162,7 @@ export function assumeAdminDashboardPage() {
       cy.intercept('GET', '**/api/settings/current-model-version').as(
         'currentModelVersions'
       )
-      const tab = ADMIN_DASHBOARD_TAB_QUERY['Manage Models']
+      const tab = ADMIN_DASHBOARD_TAB_QUERY['Manage Models']!
       visitAdminDashboardTab(tab)
       cy.wait(['@availableGptModels', '@currentModelVersions'])
       return modelManagement()

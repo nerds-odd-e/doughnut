@@ -125,7 +125,7 @@ export class ConversationAboutNotePage {
 
   acceptContentCorrection() {
     cy.get('[data-testid="conversation-note-correction"]').within(() => {
-      cy.findByRole('button', { name: 'Accept', exact: true }).click()
+      cy.findByRole('button', { name: 'Accept' }).click()
     })
     waitUntilAppIsNotBusy()
     return this
@@ -150,7 +150,7 @@ export class ConversationAboutNotePage {
 
   openCorrectionNote() {
     cy.get('[data-testid="conversation-note-correction"]').within(() => {
-      cy.findByRole('button', { name: 'Open note', exact: true }).click()
+      cy.findByRole('button', { name: 'Open note' }).click()
     })
     waitUntilAppIsNotBusy()
     return this

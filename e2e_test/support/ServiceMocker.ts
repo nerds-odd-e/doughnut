@@ -212,7 +212,7 @@ class ServiceMocker {
 
   private addStubToMountebank(stub: Stub): Promise<void> {
     return cy
-      .get(`@${this.stubsName}`)
+      .get<Stub[]>(`@${this.stubsName}`)
       .then((stubs) => {
         const newStubs = [...stubs, stub]
         return cy
@@ -221,18 +221,23 @@ class ServiceMocker {
           .then(() => newStubs)
       })
       .then(async (newStubs) => {
-        await this.mountebank.addStubsToImposter(newStubs as Stub[])
+        await this.mountebank.addStubsToImposter(newStubs)
       })
       .then(() => undefined) as unknown as Promise<void>
   }
 
   replaceStubAt(index: number, stub: Stub): Promise<void> {
     return cy
-      .get(`@${this.stubsName}`)
-      .then(async (stubs) => {
-        const newStubs = [...(stubs as Stub[])]
+      .get<Stub[]>(`@${this.stubsName}`)
+      .then((stubs) => {
+        const newStubs = [...stubs]
         newStubs[index] = stub
-        await cy.wrap(newStubs).as(this.stubsName)
+        return cy
+          .wrap(newStubs)
+          .as(this.stubsName)
+          .then(() => newStubs)
+      })
+      .then(async (newStubs) => {
         await this.mountebank.addStubsToImposter(newStubs)
       })
       .then(() => undefined) as unknown as Promise<void>

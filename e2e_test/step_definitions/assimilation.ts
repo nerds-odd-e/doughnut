@@ -2,8 +2,12 @@
 /// <reference types="../support" />
 // @ts-check
 
-import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
-import type { DataTable } from '@cucumber/cucumber'
+import {
+  type DataTable,
+  Given,
+  Then,
+  When,
+} from '@badeball/cypress-cucumber-preprocessor'
 import { commonSenseSplit } from 'support/string_util'
 import start from '../start'
 

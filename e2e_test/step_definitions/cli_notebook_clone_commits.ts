@@ -27,7 +27,7 @@ When(
 function relatedNoteChanges(data: DataTable) {
   return data
     .hashes()
-    .map(({ path, content }) => ({ relativePath: path, content }))
+    .map(({ path, content }) => ({ relativePath: path!, content: content! }))
 }
 
 When(

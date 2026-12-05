@@ -35,7 +35,7 @@ export async function runInstalledCliExpectingExit(
   pty.dispose()
   let managed: ManagedTtySession | undefined
   try {
-    managed = await startManagedTtySession(
+    const started = await startManagedTtySession(
       {
         command: process.execPath,
         args: [donutPath, ...(args ?? [])],
@@ -44,11 +44,12 @@ export async function runInstalledCliExpectingExit(
       },
       CLI_E2E_MANAGED_PTY_GEOMETRY
     )
+    managed = started
     await waitForPtyExit(
-      managed.session.pty,
+      started.session.pty,
       expectedExitCode,
       NON_INTERACTIVE_CLI_EXIT_TIMEOUT_MS,
-      () => managed.session.buf.text
+      () => started.session.buf.text
     )
     pty.setHandle(managed)
   } catch (e) {

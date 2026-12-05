@@ -1,6 +1,7 @@
 /// <reference types="Cypress" />
 // @ts-check
 import type {
+  DueMemoryTrackers,
   MemoryTracker,
   NoteRecallInfo,
   RecallPrompt,
@@ -95,8 +96,10 @@ export const recallTestabilityMethods = {
         }),
         { log: false }
       )
-      .then((dueMemoryTrackers) => {
-        const trackerId = dueMemoryTrackers?.toRepeat?.[0]?.memoryTrackerId
+      .then((dueResponse) => {
+        const trackerId =
+          unwrapData<DueMemoryTrackers>(dueResponse).toRepeat?.[0]
+            ?.memoryTrackerId
         expect(trackerId, 'expected one due memory tracker for recall').to.exist
         return cy
           .wrap(

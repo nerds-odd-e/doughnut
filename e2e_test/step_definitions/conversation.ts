@@ -1,10 +1,12 @@
-import { Then, When } from '@badeball/cypress-cucumber-preprocessor'
+import {
+  type DataTable,
+  Then,
+  When,
+} from '@badeball/cypress-cucumber-preprocessor'
 import mock_services from '../start/mock_services/index'
 import router from '../start/router'
 import start from '../start'
 import { waitForMenuDataUnreadCount } from '../start/pageObjects/messageCenterIndicator'
-import type { DataTable } from '@cucumber/cucumber'
-
 function expectConversationInMessageCenter(
   subject: string,
   partner: string,
@@ -49,7 +51,7 @@ Then(
     expectConversationInMessageCenter(
       subject,
       partner,
-      data.hashes()[0].message!,
+      data.hashes()[0]!.message!,
       { reloginAs: user }
     )
   }
@@ -61,7 +63,7 @@ Then(
     expectConversationInMessageCenter(
       subject,
       partner,
-      data.hashes()[0].message!
+      data.hashes()[0]!.message!
     )
   }
 )

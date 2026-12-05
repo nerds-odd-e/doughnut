@@ -3,8 +3,12 @@
 /// <reference types="../support" />
 // @ts-check
 
-import { Given, Then, When } from '@badeball/cypress-cucumber-preprocessor'
-import type { DataTable } from '@cucumber/cucumber'
+import {
+  type DataTable,
+  Given,
+  Then,
+  When,
+} from '@badeball/cypress-cucumber-preprocessor'
 import start from '../start'
 import { visitManageAccessTokensPage } from '../start/pageObjects/manageAccessTokensPage'
 import router from '../start/router'
