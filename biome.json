@@ -182,13 +182,7 @@
       "after",
       "afterEach",
       "CyEventEmitter",
-      "JQuery",
-      "Given",
-      "When",
-      "Then",
-      "And",
-      "But",
-      "DataTable"
+      "JQuery"
     ],
     "parser": {
       "unsafeParameterDecoratorsEnabled": true
@@ -200,23 +194,20 @@
       "linter": {
         "rules": {
           "style": {
-            "noNonNullAssertion": "off"
+            "noParameterAssign": "error",
+            "useConsistentArrayType": "error"
           },
           "suspicious": {
-            "noExplicitAny": "off",
-            "noArrayIndexKey": "off",
-            "noAsyncPromiseExecutor": "off",
-            "noImplicitAnyLet": "off",
-            "noUnusedExpressions": "off"
+            "noEvolvingTypes": "error",
+            "noExplicitAny": "error",
+            "noFocusedTests": "error",
+            "noImplicitAnyLet": "error",
+            "noSkippedTests": "error",
+            "noUnusedExpressions": "off",
+            "useIterableCallbackReturn": "error"
           },
           "complexity": {
-            "noForEach": "off",
-            "useOptionalChain": "off",
-            "noArguments": "error"
-          },
-          "correctness": {
-            "noUnusedVariables": "warn",
-            "noUnusedImports": "warn"
+            "useMaxParams": "error"
           }
         }
       }
@@ -226,19 +217,11 @@
       "linter": {
         "rules": {
           "style": {
-            "noDefaultExport": "warn",
-            "useBlockStatements": "warn",
-            "noInferrableTypes": "warn"
+            "noDefaultExport": "error",
+            "useBlockStatements": "error"
           },
-          "correctness": {
-            "noUnusedVariables": "warn",
-            "noUnusedImports": "warn",
-            "noInvalidUseBeforeDeclaration": "warn"
-          },
-          "suspicious": {
-            "noExplicitAny": "off",
-            "noEmptyBlockStatements": "error",
-            "noImplicitAnyLet": "off"
+          "complexity": {
+            "useMaxParams": "off"
           }
         }
       }

@@ -10,8 +10,7 @@ export function notebookLfsPublish() {
   return {
     commitLfsFilledAttachment(
       relativePath: string,
-      byteLength: number,
-      fillByteHex: string,
+      { byteLength, fillByteHex }: { byteLength: number; fillByteHex: string },
       alias: string,
       noteEdit?: { relativePath: string; content: string }
     ) {

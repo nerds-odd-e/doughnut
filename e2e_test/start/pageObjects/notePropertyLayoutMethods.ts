@@ -73,7 +73,7 @@ export const notePropertyLayoutMethods = () => ({
           expect(control, `control ${selector} of "${key}"`).to.exist
           return control!.getBoundingClientRect()
         })
-        boxes.forEach((a, i) =>
+        boxes.forEach((a, i) => {
           boxes.slice(i + 1).forEach((b) => {
             const apart =
               a.right <= b.left ||
@@ -82,7 +82,7 @@ export const notePropertyLayoutMethods = () => ({
               b.bottom <= a.top
             expect(apart, `controls of "${key}" apart`).to.be.true
           })
-        )
+        })
       })
     })
     return this

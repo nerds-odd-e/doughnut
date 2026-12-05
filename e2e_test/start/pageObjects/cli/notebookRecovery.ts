@@ -35,8 +35,7 @@ export const notebookRecovery = {
       .get<string>('@injectNotesExternalIdentifier')
       .then((owner) =>
         testability().injectNoteWithContent(
-          noteTitle,
-          content,
+          { noteTitle, content },
           owner,
           notebookName
         )

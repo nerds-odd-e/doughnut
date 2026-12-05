@@ -121,8 +121,7 @@ function readCheckoutStateAt(
 function expectSameBlobAt(
   destinationAlias: CliNotebookCloneDestinationAlias,
   relativePath: string,
-  treeish: string,
-  expectedTreeish: string,
+  { treeish, expectedTreeish }: { treeish: string; expectedTreeish: string },
   description: string
 ): Cypress.Chainable<null> {
   return cy.get<string>(`@${destinationAlias}`).then((checkoutDir) =>

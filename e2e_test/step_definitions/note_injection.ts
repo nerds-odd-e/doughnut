@@ -29,7 +29,11 @@ function injectNoteWithContentForCurrentUser(
   cy.get<string>('@currentLoginUser').then((username) =>
     start
       .testability()
-      .injectNoteWithContent(noteTitle, content, username, notebookName, folder)
+      .injectNoteWithContent(
+        { noteTitle, content, folder },
+        username,
+        notebookName
+      )
   )
 }
 

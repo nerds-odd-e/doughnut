@@ -42,7 +42,7 @@ export const assumeCirclePage = () => ({
   ) {
     findNotebookCardButton(notebookName, 'Move to group…').click()
     completeMoveNotebookToNewGroupDialog(groupName)
-    return this as any
+    return this
   },
   moveNotebook(notebookName: string) {
     clickNotebookCardTitleToOpenNotebookPage(notebookName)

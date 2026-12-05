@@ -18,15 +18,12 @@ function givenInjectedRelationshipNote(
   notebookName: string,
   bodySuffix?: string
 ) {
-  start
-    .testability()
-    .injectRelationshipNote(
-      notebookName,
-      relationType,
-      fromNoteTopic,
-      toNoteTopic,
-      bodySuffix
-    )
+  start.testability().injectRelationshipNote(notebookName, {
+    relationTypeLabel: relationType,
+    fromNoteTopic,
+    toNoteTopic,
+    bodySuffix,
+  })
 }
 
 When(

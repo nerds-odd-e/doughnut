@@ -14,6 +14,12 @@ import { NotPredicate } from './NotPredicate'
 /** Shared Mountebank management for Google/Wikidata (unchanged primary/CI). */
 const SHARED_MOUNTEBANK_MANAGEMENT_URL = 'http://localhost:2525'
 
+type PostMatch = {
+  path: string
+  bodyToMatch: unknown
+  bodyNotToMatch?: unknown
+}
+
 class ServiceMocker {
   private readonly mountebank: MountebankWrapper
   private readonly mountebankStubBuilder: MountebankStubBuilder
@@ -97,11 +103,11 @@ class ServiceMocker {
     )
   }
 
-  private postMatchPredicates(
-    path: string,
-    bodyToMatch: unknown,
-    bodyNotToMatch: unknown
-  ): Predicate[] {
+  private postMatchPredicates({
+    path,
+    bodyToMatch,
+    bodyNotToMatch,
+  }: PostMatch): Predicate[] {
     const nots = bodyNotToMatch
       ? [
           new NotPredicate(
@@ -123,32 +129,21 @@ class ServiceMocker {
   }
 
   public mockPostMatchsAndNotMatches(
-    path: string,
-    bodyToMatch: unknown,
-    bodyNotToMatch: unknown,
-    responses: unknown[],
-    headers?: Record<string, string>
+    match: PostMatch,
+    responses: unknown[]
   ): Promise<void> {
-    return this.mockWithPredicates(
-      this.postMatchPredicates(path, bodyToMatch, bodyNotToMatch),
-      responses,
-      headers
-    )
+    return this.mockWithPredicates(this.postMatchPredicates(match), responses)
   }
 
   public replacePostMatchStubAt(
     index: number,
-    path: string,
-    bodyToMatch: unknown,
-    bodyNotToMatch: unknown,
-    responses: unknown[],
-    headers?: Record<string, string>
+    match: PostMatch,
+    responses: unknown[]
   ): Promise<void> {
     return this.replaceWithPredicatesAt(
       index,
-      this.postMatchPredicates(path, bodyToMatch, bodyNotToMatch),
-      responses,
-      headers
+      this.postMatchPredicates(match),
+      responses
     )
   }
 

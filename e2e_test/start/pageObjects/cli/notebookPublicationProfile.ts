@@ -32,8 +32,10 @@ function changedFiles(
   pathKind: string,
   contentKind: string,
   count: number,
-  existing: number,
-  folders: number
+  {
+    existing,
+    folders,
+  }: Pick<PublicationProfileParameters, 'existing' | 'folders'>
 ) {
   return Array.from({ length: count }, (_, i) => ({
     relativePath: `${folder(i % folders)}/${title(pathKind, i)}.md`,
@@ -137,13 +139,7 @@ export const notebookPublicationProfile = {
       .get<PublicationProfileParameters>('@publicationProfileParameters')
       .then((parameters) =>
         stageProposal(
-          changedFiles(
-            'Added',
-            'Added',
-            parameters.additions,
-            parameters.existing,
-            parameters.folders
-          )
+          changedFiles('Added', 'Added', parameters.additions, parameters)
         )
       )
   },
@@ -152,13 +148,7 @@ export const notebookPublicationProfile = {
       .get<PublicationProfileParameters>('@publicationProfileParameters')
       .then((parameters) =>
         stageProposal(
-          changedFiles(
-            'Existing',
-            'Updated',
-            parameters.updates,
-            parameters.existing,
-            parameters.folders
-          )
+          changedFiles('Existing', 'Updated', parameters.updates, parameters)
         )
       )
   },

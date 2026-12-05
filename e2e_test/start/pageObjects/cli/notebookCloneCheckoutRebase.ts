@@ -111,8 +111,7 @@ function notebookCloneCheckoutRebaseObservations() {
         return expectSameBlobAt(
           'cliCloneDestination',
           relativePath,
-          rebased.head,
-          original.head,
+          { treeish: rebased.head, expectedTreeish: original.head },
           `blob for ${relativePath} should retain L’s patch`
         )
       })
@@ -141,8 +140,7 @@ function notebookCloneCheckoutRebaseObservations() {
           expectSameBlobAt(
             'cliCloneDestination',
             relativePath,
-            rebased.head,
-            rebased.parent,
+            { treeish: rebased.head, expectedTreeish: rebased.parent },
             `${relativePath} at L′ should match accepted parent B`
           )
         )

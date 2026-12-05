@@ -65,6 +65,13 @@ export function navigateAlongNotebookCatalogPath(segments: string[]) {
   return navigateAlongSidebarToNote(titles)
 }
 
+/** Requires the notebook catalog UI to already be visible; the path must end at a note. */
+export function navigateAlongNotebookCatalogPathToNote(segments: string[]) {
+  const [notebookName, ...titles] = segments
+  notebookList().navigateToNotebook(notebookName!)
+  return navigateAlongSidebarToNote(titles)
+}
+
 export function openFolderAlongNotebookCatalogPath(segments: string[]) {
   if (segments.length < 2) {
     throw new Error(

@@ -24,7 +24,7 @@ function readPdfFixture(pdfFixture: string) {
     })
 }
 
-function pageCountFromContentList(contentList: Array<unknown>): number {
+function pageCountFromContentList(contentList: unknown[]): number {
   let max = -1
   for (const o of contentList) {
     if (o !== null && typeof o === 'object' && 'page_idx' in o) {
@@ -45,7 +45,7 @@ export const bookTestabilityMethods = {
   attachBookToNotebook(
     notebookName: string,
     bookName: string,
-    contentList: Array<unknown>,
+    contentList: unknown[],
     pdfFixture: string
   ) {
     return notebookStructureTestabilityMethods
@@ -77,7 +77,7 @@ export const bookTestabilityMethods = {
   attachBlankPdfBookToNotebook(
     notebookName: string,
     bookName: string,
-    contentList: Array<unknown>
+    contentList: unknown[]
   ) {
     expect(
       pageCountFromContentList(contentList),

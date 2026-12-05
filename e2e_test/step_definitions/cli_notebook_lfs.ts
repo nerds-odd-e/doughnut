@@ -125,7 +125,11 @@ When(
   ) => {
     cli
       .notebookLfs()
-      .commitLfsFilledAttachment(relativePath, byteLength, fillByteHex, alias)
+      .commitLfsFilledAttachment(
+        relativePath,
+        { byteLength, fillByteHex },
+        alias
+      )
   }
 )
 
@@ -155,10 +159,12 @@ When(
   ) => {
     cli
       .notebookLfs()
-      .commitLfsFilledAttachment(relativePath, byteLength, fillByteHex, alias, {
-        relativePath: noteRelativePath,
-        content,
-      })
+      .commitLfsFilledAttachment(
+        relativePath,
+        { byteLength, fillByteHex },
+        alias,
+        { relativePath: noteRelativePath, content }
+      )
   }
 )
 

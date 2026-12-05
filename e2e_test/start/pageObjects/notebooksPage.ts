@@ -2,7 +2,7 @@
 import { waitUntilAppIsNotBusy } from '../pageBase'
 import type NotePath from '../../support/NotePath'
 import {
-  navigateAlongNotebookCatalogPath,
+  navigateAlongNotebookCatalogPathToNote,
   openFolderAlongNotebookCatalogPath,
 } from '../navigateNotePath'
 import { noteSidebar } from './noteSidebar'
@@ -27,11 +27,7 @@ export const notebooksPage = () => {
   return {
     ...notebookList(),
     navigateToPath(notePath: NotePath) {
-      const segments = notePath.path
-      if (segments.length === 0) {
-        return this as any
-      }
-      return navigateAlongNotebookCatalogPath(segments) as any
+      return navigateAlongNotebookCatalogPathToNote(notePath.path)
     },
     /**
      * Walks the catalog sidebar treating every path segment after the notebook as structural
@@ -49,7 +45,7 @@ export const notebooksPage = () => {
       return {
         expectChildrenUnderSidebarFolder(children: Record<string, string>[]) {
           noteSidebar().expectChildrenUnderFolder(folderLabel, children)
-          return this as any
+          return this
         },
       }
     },
@@ -72,7 +68,7 @@ export const notebooksPage = () => {
     ) {
       notebookCard(notebookName).openMoveToGroupDialog()
       completeMoveNotebookToNewGroupDialog(groupName)
-      return this as any
+      return this
     },
     creatingNotebookGroupFromSubscribedCatalogMove(
       notebookName: string,
@@ -80,12 +76,12 @@ export const notebooksPage = () => {
     ) {
       subscribedNotebooks().card(notebookName).openMoveToGroupDialog()
       completeMoveNotebookToNewGroupDialog(groupName)
-      return this as any
+      return this
     },
     moveOwnedNotebookToUngrouped(notebookName: string) {
       notebookCard(notebookName).openMoveToGroupDialog()
       completeMoveNotebookToUngroupedDialog()
-      return this as any
+      return this
     },
     expectNotebookGroupWithMemberHint(
       groupName: string,
@@ -100,7 +96,7 @@ export const notebooksPage = () => {
           ).to.include(hintSubstring)
         }
       )
-      return this as any
+      return this
     },
     openNotebookGroupFromHeader(groupName: string) {
       cy.contains('[data-cy="notebook-group-card"]', groupName)
@@ -130,7 +126,7 @@ export const notebooksPage = () => {
       cy.get('.notebook-catalog-section--list > [data-cy="notebook-card"]')
         .contains('h5', notebookName)
         .should('be.visible')
-      return this as any
+      return this
     },
   }
 }

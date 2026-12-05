@@ -65,10 +65,17 @@ export const relationshipTestabilityMethods = {
   injectRelationshipNote(
     this: NoteInjectionContext,
     notebookName: string,
-    relationTypeLabel: string,
-    fromNoteTopic: string,
-    toNoteTopic: string,
-    bodySuffix?: string
+    {
+      relationTypeLabel,
+      fromNoteTopic,
+      toNoteTopic,
+      bodySuffix,
+    }: {
+      relationTypeLabel: string
+      fromNoteTopic: string
+      toNoteTopic: string
+      bodySuffix?: string
+    }
   ) {
     return cy
       .get<string>('@injectNotesExternalIdentifier')

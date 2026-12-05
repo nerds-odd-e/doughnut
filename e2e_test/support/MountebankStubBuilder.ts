@@ -16,8 +16,10 @@ class MountebankStubBuilder {
     headers?: Record<string, string>
   ): Stub {
     const stub = new Stub()
-    predicates.forEach((predicate) => stub.withPredicate(predicate))
-    responses.forEach((response) => {
+    for (const predicate of predicates) {
+      stub.withPredicate(predicate)
+    }
+    for (const response of responses) {
       const resp = new Response().withStatusCode(200)
 
       if (typeof response === 'string') resp.withBody(response)
@@ -28,8 +30,8 @@ class MountebankStubBuilder {
           resp.withHeader(key, value)
         })
       }
-      return stub.withResponse(resp)
-    })
+      stub.withResponse(resp)
+    }
     return stub
   }
 

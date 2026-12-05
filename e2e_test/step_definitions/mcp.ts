@@ -38,15 +38,15 @@ Given('I connect to an MCP client that connects to Donut MCP service', () => {
 Given("I add this worktree's MCP isolation note", () => {
   requireMcpIsolationProof().then((params) => {
     cy.get<string>('@currentLoginUser').then((username) =>
-      start
-        .testability()
-        .injectNoteWithContent(
-          params.own,
-          `Isolation marker ${params.own}`,
-          username,
-          'CS concepts',
-          'Programming Concepts'
-        )
+      start.testability().injectNoteWithContent(
+        {
+          noteTitle: params.own,
+          content: `Isolation marker ${params.own}`,
+          folder: 'Programming Concepts',
+        },
+        username,
+        'CS concepts'
+      )
     )
   })
 })

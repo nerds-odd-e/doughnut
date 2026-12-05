@@ -70,11 +70,13 @@ export const noteTestabilityMethods = {
 
   injectNoteWithContent(
     this: NoteInjectionContext,
-    noteTitle: string,
-    content: string,
+    {
+      noteTitle,
+      content,
+      folder,
+    }: { noteTitle: string; content: string; folder?: string },
     externalIdentifier: string,
-    notebookName: string,
-    folder?: string
+    notebookName: string
   ) {
     const note: NoteTestData = { Title: noteTitle, Content: content }
     if (folder !== undefined) {

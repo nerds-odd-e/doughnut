@@ -5,7 +5,7 @@ interface Claim {
 }
 
 class WikidataEntitiesBuilder {
-  claims: Record<string, Array<unknown>> = {}
+  claims: Record<string, unknown[]> = {}
   wikidataId: string
 
   constructor(wikidataId: string) {
@@ -13,7 +13,7 @@ class WikidataEntitiesBuilder {
   }
 
   wclaims(claims: Claim[]): WikidataEntitiesBuilder {
-    this.claims = claims.reduce<Record<string, Array<unknown>>>(
+    this.claims = claims.reduce<Record<string, unknown[]>>(
       (claimsIter, claimIter) => {
         return {
           ...claimsIter,
@@ -27,8 +27,8 @@ class WikidataEntitiesBuilder {
 
   private toClaim(
     claimIter: Claim,
-    data: Array<unknown>
-  ): Record<string, Array<unknown>> {
+    data: unknown[]
+  ): Record<string, unknown[]> {
     return {
       [claimIter.claimId]: [
         ...(data ?? []),

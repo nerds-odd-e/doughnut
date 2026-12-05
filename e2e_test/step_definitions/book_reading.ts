@@ -13,7 +13,7 @@ import { parseBookLayoutTable, pdfFixtureStem } from './book_reading_helpers'
 const mineruOutputFixture = (stem: string) =>
   cy
     .fixture(`book_reading/mineru_output_for_${stem}.json`)
-    .then((contentList: unknown) => contentList as Array<unknown>)
+    .then((contentList: unknown) => contentList as unknown[])
 
 Given(
   'I set the book reading viewport to {int} by {int}',

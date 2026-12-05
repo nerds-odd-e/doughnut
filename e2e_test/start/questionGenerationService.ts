@@ -9,28 +9,18 @@ type GeneratedMcq = {
   validationRationale?: string
 }
 
-const createGeneratedMcq = (
-  stem: string,
-  correctChoice: string,
-  incorrectChoice1: string,
-  incorrectChoice2: string,
-  incorrectChoice3: string
-): GeneratedMcq => ({
-  questionStem: stem,
-  correctAnswer: correctChoice,
-  distractors: [incorrectChoice1, incorrectChoice2, incorrectChoice3],
-})
-
-const mcqReplyJson = (record: Record<string, string>) =>
-  JSON.stringify(
-    createGeneratedMcq(
-      record['Question Stem']!,
-      record['Correct Choice']!,
+const mcqReplyJson = (record: Record<string, string>) => {
+  const mcq: GeneratedMcq = {
+    questionStem: record['Question Stem']!,
+    correctAnswer: record['Correct Choice']!,
+    distractors: [
       record['Incorrect Choice 1']!,
       record['Incorrect Choice 2']!,
-      record['Incorrect Choice 3']!
-    )
-  )
+      record['Incorrect Choice 3']!,
+    ],
+  }
+  return JSON.stringify(mcq)
+}
 
 /** Question Designer / Memory Assistant MCQ stubs (excludes contest regeneration). */
 const stubQuestionDesignerMcqOutput = async (outputText: string) => {

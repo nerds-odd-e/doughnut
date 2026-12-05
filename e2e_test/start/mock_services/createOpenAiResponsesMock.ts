@@ -59,21 +59,15 @@ const openAiResponsesStubber = (
   bodyToMatch: BodyToMatch,
   bodyNotToMatch?: BodyToMatch
 ) => {
+  const match = { path: '/responses', bodyToMatch, bodyNotToMatch }
   const stubOutput = (outputText: string) =>
-    serviceMocker.mockPostMatchsAndNotMatches(
-      `/responses`,
-      bodyToMatch,
-      bodyNotToMatch,
-      [responseBody(outputText)]
-    )
+    serviceMocker.mockPostMatchsAndNotMatches(match, [responseBody(outputText)])
 
   return {
     stubOutputText: stubOutput,
     stubOutputTextSequence(...outputTexts: string[]) {
       return serviceMocker.mockPostMatchsAndNotMatches(
-        `/responses`,
-        bodyToMatch,
-        bodyNotToMatch,
+        match,
         outputTexts.map(responseBody)
       )
     },
@@ -99,9 +93,7 @@ const createOpenAiResponsesMock = (serviceMocker: ServiceMocker) => ({
     }
     return serviceMocker.replacePostMatchStubAt(
       0,
-      `/responses`,
-      refinementLayoutBodyToMatch,
-      undefined,
+      { path: '/responses', bodyToMatch: refinementLayoutBodyToMatch },
       outputTexts.map(responseBody)
     )
   },

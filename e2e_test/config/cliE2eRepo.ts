@@ -4,6 +4,7 @@
 
 import { spawnSync } from 'node:child_process'
 import {
+  type Dirent,
   copyFileSync,
   existsSync,
   readFileSync,
@@ -94,7 +95,7 @@ function maxMtimeMsOfFiles(repoRoot: string, relPaths: string[]): number {
 function maxMtimeMsUnderDir(absDir: string): number {
   let max = 0
   const walk = (dir: string) => {
-    let entries
+    let entries: Dirent[]
     try {
       entries = readdirSync(dir, { withFileTypes: true })
     } catch {

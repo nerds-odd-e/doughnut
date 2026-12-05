@@ -46,7 +46,9 @@ export function assimilationRefinementLayoutExpectations() {
     },
     removeRefinementLayoutItemsAt(indices: number[]) {
       showRefinementLayout.call(this)
-      indices.forEach((index) => this.checkRefinementLayoutItem(index))
+      for (const index of indices) {
+        this.checkRefinementLayoutItem(index)
+      }
       removeRefinementLayoutButton().click()
       cy.findByRole('button', { name: 'OK' }).click()
       waitUntilAppIsNotBusy()

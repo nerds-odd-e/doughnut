@@ -97,11 +97,11 @@ export const assumeNotePage = (
       cy.findByLabelText('Open notebook location').click()
       cy.get(
         'dialog[aria-label="Notebook location"] .daisy-breadcrumbs'
-      ).within(() =>
-        commonSenseSplit(items, ', ').forEach((noteTopology: string) =>
+      ).within(() => {
+        for (const noteTopology of commonSenseSplit(items, ', ')) {
           cy.findByText(noteTopology).should('be.visible')
-        )
-      )
+        }
+      })
       cy.get(
         'dialog[aria-label="Notebook location"] [aria-label="Close modal"]'
       ).click()

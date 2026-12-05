@@ -33,8 +33,7 @@ function notebookCloneCheckoutObservations() {
       return expectSameBlobAt(
         'cliCloneDestination',
         relativePath,
-        'HEAD',
-        'HEAD^',
+        { treeish: 'HEAD', expectedTreeish: 'HEAD^' },
         `${relativePath} should retain its accepted-parent blob`
       )
     },

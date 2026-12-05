@@ -48,10 +48,10 @@ const commonConfig = {
   e2e: {
     baseUrl: E2E_APP_BASE_URL,
     async setupNodeEvents(
-      on: Cypress.PluginEvents,
+      cypressOn: Cypress.PluginEvents,
       config: Cypress.PluginConfigOptions
     ): Promise<Cypress.PluginConfigOptions> {
-      on = composeCypressPluginEvents(on) as Cypress.PluginEvents
+      const on = composeCypressPluginEvents(cypressOn) as Cypress.PluginEvents
       const browserPins = process.env[HOSTED_ASSISTANT_BROWSER_PINS]
       if (browserPins) {
         on('before:browser:launch', (browser, launchOptions) => {
@@ -154,7 +154,9 @@ const commonConfig = {
           return testState[key] ?? null
         },
         clearTestState() {
-          Object.keys(testState).forEach((k) => delete testState[k])
+          for (const k of Object.keys(testState)) {
+            delete testState[k]
+          }
           return null
         },
         deleteFolder(folderName) {
