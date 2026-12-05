@@ -56,9 +56,13 @@ export function outputOf(result) {
   return `${result.stdout}${result.stderr}`
 }
 
+// Hang guard only: a launcher starts several Node processes before Gradle, which
+// takes several seconds when `node --test` runs many files in parallel.
+const HANG_GUARD_MS = 30_000
+
 export async function waitForFile(
   filePath,
-  { timeoutMs = 5000, intervalMs = 20 } = {}
+  { timeoutMs = HANG_GUARD_MS, intervalMs = 20 } = {}
 ) {
   const deadline = Date.now() + timeoutMs
   while (!existsSync(filePath)) {
@@ -151,7 +155,7 @@ export async function waitForOneOwnerAndOneRefusal(first, second) {
       owner: first,
       ownerExit: firstExit,
     })),
-    delay(5000).then(() => {
+    delay(HANG_GUARD_MS).then(() => {
       throw new Error(
         'Timed out waiting for the second launcher to refuse before Gradle'
       )

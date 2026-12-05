@@ -292,7 +292,7 @@ test('a stale owner record is reclaimed and the ordinary wrapper reaches gradle 
 })
 
 test('two overlapping reclaimers of a stale lock leave only one gradle owner', {
-  timeout: 10000,
+  timeout: 60_000,
 }, async (t) => {
   const checkout = configuredCheckout(t)
   writeStaleOwnerLock(checkout)
