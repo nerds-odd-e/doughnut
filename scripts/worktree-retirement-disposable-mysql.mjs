@@ -100,11 +100,9 @@ function signalServer(pid, name) {
  */
 export async function startDisposableMysql(t) {
   const basedir = resolveMysqlBasedir()
-  // Not os.tmpdir(): macOS Nix shell TMPDIRs push mysql.sock past the 103-byte socket path limit.
-  const home = mkdtempSync('/tmp/doughnut-retire-mysql-')
+  const home = mkdtempSync(path.join(os.tmpdir(), 'doughnut-retire-mysql-'))
   const datadir = path.join(home, 'data')
   mkdirSync(datadir, { mode: 0o750 })
-  const socket = path.join(home, 'mysql.sock')
   const pidFile = path.join(home, 'mysql.pid')
   const logFile = path.join(home, 'mysql.log')
   const port = await reserveTcpPort()
@@ -138,7 +136,9 @@ export async function startDisposableMysql(t) {
       `--basedir=${basedir}`,
       `--datadir=${datadir}`,
       `--port=${port}`,
-      `--socket=${socket}`,
+      // Relative to datadir, where mysqld runs: an absolute path under a long
+      // TMPDIR (macOS Nix shells) exceeds the 103-byte socket path limit.
+      '--socket=mysql.sock',
       `--pid-file=${pidFile}`,
       `--log-error=${logFile}`,
       '--mysqlx=0',
