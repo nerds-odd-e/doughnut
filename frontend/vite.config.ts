@@ -81,7 +81,7 @@ const config = defineConfig({
         launchEditor: 'cursor',
       }),
     ]),
-    VueRouter(),
+    VueRouter({ caseSensitive: false }),
     vueJsx(),
     AutoImport({
       imports: ['vue', 'vue-router', 'vitest', VueRouterAutoImports],
