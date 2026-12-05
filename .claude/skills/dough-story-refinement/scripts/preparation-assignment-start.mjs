@@ -25,6 +25,7 @@ import {
   assignedElsewhereError,
   assignmentFields,
   errorText,
+  heldAsExpected,
   recordedAllocation,
   restoreAllocation,
   stop,
@@ -72,13 +73,7 @@ async function announce(request) {
   const recorded = recordedAllocation(workspace);
   const found = await workspaceAssignment(request, ref, recorded);
   if (request.continueOnly) {
-    const facts = found.own && assignmentFields(request, found.own);
-    const matches =
-      found.state === "held" &&
-      (request.expectedAllocation === undefined ||
-        request.expectedAllocation === facts?.allocation) &&
-      (request.expectedAgent === undefined ||
-        request.expectedAgent === facts?.agent);
+    const matches = heldAsExpected(request, found);
     const recovered =
       found.state === "none" &&
       !found.assigned &&

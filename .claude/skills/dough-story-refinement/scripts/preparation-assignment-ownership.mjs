@@ -147,6 +147,18 @@ export function assignmentFields(
   };
 }
 
+// Whether a retained continuation may continue what the workspace found: it
+// must still hold its own assignment, and that assignment must be the
+// allocation and agent the continuation expects, when it names them.
+export function heldAsExpected(request, found) {
+  if (found.state !== "held") return false;
+  const { allocation, agent } = assignmentFields(request, found.own);
+  return (
+    (request.expectedAllocation ?? allocation) === allocation &&
+    (request.expectedAgent ?? agent) === agent
+  );
+}
+
 // The stop for a workspace with no assignment of the identity to act on.
 export function noAssignment(request, ref, found, action) {
   const reason =
