@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { AttachBookRequestFull } from '@generated/donut-backend-api'
 import { NotebookBooksController } from '@generated/donut-backend-api/sdk.gen'

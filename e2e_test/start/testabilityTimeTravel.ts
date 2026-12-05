@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { TimeTravelRelativeToNow } from '@generated/donut-backend-api'
 import { TestabilityRestController } from '@generated/donut-backend-api/sdk.gen'

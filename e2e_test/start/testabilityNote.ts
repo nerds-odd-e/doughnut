@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { NoteTestData, NotesTestData } from '@generated/donut-backend-api'
 import {

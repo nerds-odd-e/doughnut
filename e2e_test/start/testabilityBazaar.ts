@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { BazaarNotebook } from '@generated/donut-backend-api'
 import {

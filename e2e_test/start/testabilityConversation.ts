@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { Conversation } from '@generated/donut-backend-api'
 import { ConversationMessageController } from '@generated/donut-backend-api/sdk.gen'

@@ -1,4 +1,4 @@
-/// <reference types="Cypress" />
+/// <reference types="cypress" />
 // @ts-check
 import type { Randomization } from '@generated/donut-backend-api'
 import type ServiceMocker from '../support/ServiceMocker'
