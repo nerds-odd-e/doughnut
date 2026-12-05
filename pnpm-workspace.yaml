@@ -99,15 +99,15 @@ trustLockfile: true
 
 # Resolution-only cooldown exemptions; add pkg@version to adopt a fresh release.
 minimumReleaseAgeExclude:
-  - '@biomejs/biome@2.5.4 || 2.6.9'
-  - '@biomejs/cli-darwin-arm64@2.5.4 || 2.6.9'
-  - '@biomejs/cli-darwin-x64@2.5.4 || 2.6.9'
-  - '@biomejs/cli-linux-arm64-musl@2.5.4 || 2.6.9'
-  - '@biomejs/cli-linux-arm64@2.5.4 || 2.6.9'
-  - '@biomejs/cli-linux-x64-musl@2.5.4 || 2.6.9'
-  - '@biomejs/cli-linux-x64@2.5.4 || 2.6.9'
-  - '@biomejs/cli-win32-arm64@2.5.4 || 2.6.9'
-  - '@biomejs/cli-win32-x64@2.5.4 || 2.6.9'
+  - '@biomejs/biome@2.5.4 || 2.6.10'
+  - '@biomejs/cli-darwin-arm64@2.5.4 || 2.6.10'
+  - '@biomejs/cli-darwin-x64@2.5.4 || 2.6.10'
+  - '@biomejs/cli-linux-arm64-musl@2.5.4 || 2.6.10'
+  - '@biomejs/cli-linux-arm64@2.5.4 || 2.6.10'
+  - '@biomejs/cli-linux-x64-musl@2.5.4 || 2.6.10'
+  - '@biomejs/cli-linux-x64@2.5.4 || 2.6.10'
+  - '@biomejs/cli-win32-arm64@2.5.4 || 2.6.10'
+  - '@biomejs/cli-win32-x64@2.5.4 || 2.6.10'
   - '@lucide/vue@1.25.0 || 1.63.0'
   - '@redocly/cli@2.40.0 || 2.69.0'
   - '@redocly/openapi-core@2.40.0'
@@ -135,8 +135,8 @@ minimumReleaseAgeExclude:
   - '@storybook/vue3@10.6.5'
   - storybook@10.6.5
   - cypress@16.2.1 || 16.5.0
-  - '@biomejs/cli-android-arm64@2.6.9'
-  - '@biomejs/cli-android-x64@2.6.9'
+  - '@biomejs/cli-android-arm64@2.6.10'
+  - '@biomejs/cli-android-x64@2.6.10'
   - '@vitejs/plugin-vue-jsx@5.1.7'
   - '@vitejs/plugin-vue@6.1.0'
 

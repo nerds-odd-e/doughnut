@@ -32,7 +32,7 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@lucide/vue": "1.87.0",
     "@storybook/addon-docs": "11.0.2",
     "@storybook/vue3": "11.0.2",
