@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@lucide/vue": "1.82.0",
+    "@lucide/vue": "1.87.0",
     "@storybook/addon-docs": "10.6.9",
     "@storybook/vue3": "10.6.9",
     "@storybook/vue3-vite": "10.6.9",
