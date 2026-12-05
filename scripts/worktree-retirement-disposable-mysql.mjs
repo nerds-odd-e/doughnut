@@ -100,7 +100,8 @@ function signalServer(pid, name) {
  */
 export async function startDisposableMysql(t) {
   const basedir = resolveMysqlBasedir()
-  const home = mkdtempSync(path.join(os.tmpdir(), 'doughnut-retire-mysql-'))
+  // Not os.tmpdir(): macOS Nix shell TMPDIRs push mysql.sock past the 103-byte socket path limit.
+  const home = mkdtempSync('/tmp/doughnut-retire-mysql-')
   const datadir = path.join(home, 'data')
   mkdirSync(datadir, { mode: 0o750 })
   const socket = path.join(home, 'mysql.sock')
