@@ -1,7 +1,7 @@
 <template>
   <div :class="['flex items-start gap-2', layout === 'list' ? 'mb-3' : 'mb-4']">
     <component
-      :is="headerNavigatesToGroup ? RouterLink : 'div'"
+      :is="headerComponent"
       :data-cy="
         headerNavigatesToGroup
           ? 'notebook-group-header-link'
@@ -37,12 +37,12 @@
 </template>
 
 <script setup lang="ts">
-import type { PropType } from "vue"
+import { computed, type Component, type PropType } from "vue"
 import { RouterLink } from "vue-router"
 import type { NotebookCatalogGroupItem } from "@generated/donut-backend-api"
 import NotebookCatalogGroupActions from "./NotebookCatalogGroupActions.vue"
 
-defineProps({
+const props = defineProps({
   group: {
     type: Object as PropType<NotebookCatalogGroupItem>,
     required: true,
@@ -60,6 +60,10 @@ defineProps({
     default: false,
   },
 })
+
+const headerComponent = computed<Component | string>(() =>
+  props.headerNavigatesToGroup ? RouterLink : "div"
+)
 
 const headerLinkClass =
   "block rounded-md no-underline text-inherit outline-offset-2 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
