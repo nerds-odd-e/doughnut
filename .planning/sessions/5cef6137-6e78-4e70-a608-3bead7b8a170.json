@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sessionId": "5cef6137-6e78-4e70-a608-3bead7b8a170",
+  "workflow": "dough-execute-plan",
+  "closedAt": "2026-12-11T15:07:19.352Z",
+  "story": "SEED-073#validate-question-generation-purpose",
+  "ranges": [
+    {
+      "base": "99372aad83b1da4877f676416c7df179e79d19c5",
+      "candidate": "295dbf9b879a5ad99a136e2b4cd12dd7aa7d9306"
+    },
+    {
+      "base": "295dbf9b879a5ad99a136e2b4cd12dd7aa7d9306",
+      "candidate": "7a7396fbf71c4c2ae0741fc4ca5fb26588ec1bdf"
+    },
+    {
+      "base": "7a7396fbf71c4c2ae0741fc4ca5fb26588ec1bdf",
+      "candidate": "6d871c03f4ba4368c1bcd0345a4698d74b2f560d"
+    },
+    {
+      "base": "6d871c03f4ba4368c1bcd0345a4698d74b2f560d",
+      "candidate": "b64665e06231bb5b9721cb7035d5c8648a2de796"
+    }
+  ]
+}
