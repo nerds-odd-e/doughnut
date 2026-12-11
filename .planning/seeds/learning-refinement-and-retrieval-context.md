@@ -106,6 +106,17 @@ needed for approved work or maintained regression tests. Verify the temporary
 files are gone and record the closeout. The product's notes and recall
 history are outside this cleanup.
 
+## Within-note learning objective validation
+
+The [2026-12-11 replay and recommendation](within-note-objectives-validation-evidence.md#synthesis-2026-12-11)
+compared 41 attempts across three notes: six of nine comparable snapshots
+support better targeted follow-up, three are unchanged, and two further
+snapshots have uncertain independent recovery. The recommendation is
+bounded learner-choice design for owner review, not approved implementation.
+The [evidence disposition](within-note-objectives-validation-evidence.md#temporary-evidence-disposition)
+releases this study's scratch without removing evidence needed by remaining
+validations.
+
 ## Recall question check evidence
 
 The [paid comparison](reliable-recall-question-checks-evidence.md#comparison-2026-11-17)
