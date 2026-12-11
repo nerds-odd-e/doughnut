@@ -295,3 +295,147 @@ cutoffs. Neither the report of the missed fact nor its historical
 significance establishes the learner's purpose. If the learner does
 not want to rehearse the wartime fact, there is no supported W
 follow-up even at the snapshots with unresolved W evidence.
+
+<a id="synthesis-2026-12-11"></a>
+
+## Synthesis and recommendation (2026-12-11 SGT)
+
+Compared the complete three histories from the same frozen November 13
+export at execution revision `0d2f07a9c3`. The dated case readings
+above are the evidence for both policies; the aggregate below counts
+only the designated cutoffs, not extra corroborating rows.
+
+| Case | Recorded correct / incorrect attempts | Credible success / miss / unknown objective slots | Designated cutoffs |
+| --- | --- | --- | --- |
+| [Vote categories](#vote-categories) | 14 / 6 | 12 / 5 / 12 | 5 |
+| [Meaning and grammar](#meaning-and-grammar) | 10 / 6 | 10 / 6 / 0 | 3 |
+| [Wartime use and original plan](#wartime-use-and-original-plan) | 3 / 2 | 3 / 2 / 0 | 3 |
+| Total | 27 / 14 | 25 / 13 / 12 | 11 |
+
+The 41 attempts supply 50 tested objective slots, not 50 independent
+observations: nine vote questions each address two components. The
+12 unknown slots are the six coupled vote choices, not 12 additional
+misses. A single-objective question supplies no evidence on another
+objective; an untested objective is not included in the slot count.
+
+### Comparative decisions
+
+Nine of the 11 snapshots are comparable as sets of eligible follow-up
+targets at the stated recognition level, conditional on learner
+interest. The other two are uncertain. The categories below are mutually
+exclusive; each designated cutoff is counted exactly once.
+
+| Decision difference | Cutoff rows | Snapshots |
+| --- | --- | --- |
+| Avoid repeating a credibly successful component of the latest missed question | 4132, 1882 | 2 |
+| Keep a credible unresolved objective when the baseline has no miss-driven target | 3911, 1127, 222 | 3 |
+| Keep an additional unresolved objective alongside the baseline's current miss | 414 | 1 |
+| Same target or same absence of a miss-driven target | 1174, 320, 3106 | 3 |
+| Uncertain independent recovery after the latest coupled pair success | 1581, 631 | 2 |
+
+Thus six of the nine comparable snapshots show a useful difference in
+conditional target eligibility (four retain misses overlooked by the
+baseline, two avoid repetition); three are unchanged. No definite
+misrouting by the candidate is supported in those nine snapshots. That
+does not establish an error rate: the two uncertain snapshots would
+risk needless repetition if an earlier miss alone were used despite
+later coupled evidence, and clearing both objectives from the coupled
+success alone risks overlooking difficulty. The extra eligible target
+at 414 says nothing about which one should be chosen next.
+
+The same-objective recovery controls matter. At 320 a subsequent
+classification success supersedes the earlier miss, so both policies
+have no miss-driven target. At 222 the newer building-plan success
+supersedes its miss at 414; the candidate retains only the distinct
+wartime objective. These two control outcomes are already counted
+above. The vote case does not establish independent recovery of both
+categories: later paired successes could reflect either one. That is
+a counterexample to treating a correct combined choice as a definite
+success on each component, not a new missed component. The contextual
+rows discussed in each case corroborate or qualify these observations
+without inflating the 11-cutoff comparison.
+
+### Question quality and limits
+
+- Vote: the archived single-category recognition candidate addresses
+  the unresolved component without the successful component's cue,
+  and the archived context supports its key. It would need that context
+  to be answerable; the key-hidden reviewers could not establish the
+  private answer from the question alone.
+- Grammar: classification recognition is not particle production or
+  explanation of an argument frame. The archived proposed task changes
+  the skill and its blank wording had ambiguity. The minimal reviewed
+  classification MCQ stays on the earlier recognition objective.
+- Building: the archived open-answer version asks the same historical
+  fact with stronger retrieval demands and adds historical premises
+  not directly supported by the frozen focus. The minimal reviewed
+  recognition alternative avoids the extra premise while keeping the
+  original fact and its supported key.
+
+There is one archived matched-target recognition proposal and two
+minimal matched recognition alternatives reviewed against the archived
+source here; the latter have not been independently trialled. None of
+the three is a new learner response. The historical items' repeated or
+answer-bearing cues limit evidence to recognition with those cues, and
+the source snapshots describe the note at export time, not necessarily
+when answered. These selected examples from one learner, with
+repeated attempts and hand-labelled objectives, estimate neither
+prevalence in other notes nor learning gain. The learner's actual
+interest in the wartime fact (or any other target) is not established
+by a miss. The baseline is a latest recorded-correctness proxy, not
+FSRS or the current Donut generator. These observations warrant no
+claim about later learner performance, suitability of a stronger task,
+or mastery.
+
+### Recommendation
+
+**Proceed to bounded design, for owner review.** The six supported
+differences span all three note families and the two recovery controls
+show how newer credible evidence removes a prior reason for targeting.
+That is enough to explore a narrow learner-facing choice, without
+assuming that the archived harder tasks or uncertain component labels
+are reliable evidence for the original skill.
+
+The design question is whether a learner can see the evidence for
+a proposed same-skill follow-up, distinguish it from related evidence
+on the same note, and choose or decline that objective while keeping
+the note and its progress together. An ambiguous composite response
+must remain uncertain; a newer independently supported success must
+remove an earlier miss as the rationale; and an unresolved objective
+without learner interest must not automatically become practice.
+A design should address those cases and separately reassess any
+proposed change in skill. No ranking among several eligible targets,
+automatic purpose inference, objective persistence, mastery or
+scheduling policy is warranted by this replay. No design is selected
+or follow-up approved, queued or implemented by this recommendation;
+the owner decides whether to pursue it.
+
+<a id="temporary-evidence-disposition"></a>
+
+### Temporary evidence disposition
+
+At this review revision, the [backlog](../PRODUCT-BACKLOG.md) still
+queues [generation purpose validation](SEED-073-learning-refinement-and-retrieval.md#validate-question-generation-purpose)
+and [the short-lesson check and later recall count](SEED-073-learning-refinement-and-retrieval.md#check-short-recall-lessons).
+Their plans use the frozen shared export/reviewer archive and the private
+lesson materials respectively; their evidence dispositions are not
+settled. The prior integrity, spelling, fixed-skill spelling and
+source-backed note edit dispositions release their own study use.
+The remaining poor-question story refers to earlier question-check
+findings, not an approved use of this story's private annotations.
+No approved follow-up identified in the current queue or evidence
+dispositions requires this study's private scratch. The non-sensitive
+findings, provenance and minimal examples above suffice for the proposed
+design decision.
+
+This study releases its use of the raw evidence at closure. Its own
+ignored `within-note-objectives/` scratch remains only for coordinator
+acceptance and retrospective inspection, after which the coordinator
+will remove it, verify its absence and record the closeout. Do not
+remove the shared export, archive, lesson materials or other studies'
+private evidence. Under the [shared closeout contract](learning-refinement-and-retrieval-context.md#close-out-temporary-recall-evidence),
+the last owner must check every remaining disposition and approved
+follow-up use before clearing the shared cache and investigation copies,
+verify removal, and record that cleanup. Shared-cache closeout has not
+occurred here. Product notes, content, schedules and recall history
+are outside the cleanup; this offline validation changed none of them.
