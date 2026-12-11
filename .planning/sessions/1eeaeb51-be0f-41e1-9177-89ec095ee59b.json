@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sessionId": "1eeaeb51-be0f-41e1-9177-89ec095ee59b",
+  "workflow": "dough-story-refinement",
+  "closedAt": "2026-12-11T13:25:00.963Z",
+  "story": "SEED-073#validate-question-generation-purpose",
+  "ranges": [
+    {
+      "base": "dc813a54eb0f4731685374e386ee36db4ca25158",
+      "candidate": "67892a83205eb76abcbb5f7e22ed532aad627adb"
+    }
+  ]
+}
