@@ -138,33 +138,6 @@ stories: smallest change and quoted source.
 - **Evidence and cleanup.** Use the [local recall evidence](SEED-073-learning-refinement-and-retrieval.md#local-recall-evidence)
   and apply the [shared closeout](SEED-073-learning-refinement-and-retrieval.md#close-out-temporary-recall-evidence).
 
-<a id="validate-within-note-objectives"></a>
-
-## Validate follow-up by learning objective
-
-[Story home](SEED-073-learning-refinement-and-retrieval.md#validate-within-note-objectives).
-
-- **For / why.** A learner reviewing a broad note should be able to revisit
-  the part they missed while preserving the note's context and progress on
-  related material.
-- **Proposal hypothesis.** Using the evidence for the specific objective
-  selects more useful follow-up questions than using the note's latest
-  grade alone.
-- **Validate first.** Identify the objective an original question actually
-  tested and compare note-wide versus objective-specific follow-up choices.
-  Include a question with independently correct and incorrect components, a
-  success on a different objective, and a later success on the same one.
-  Compare handling a call with the grammatical frame of 対応する and the
-  wartime use of Senate House with its original building plan.
-- **Decision.** Show whether the proposed follow-up targets an unresolved
-  objective and whether recent evidence prevents needless practice. If
-  promising, design how a learner sees or chooses the objective and how it
-  stays connected to the note before implementation. Scope a follow-up
-  story if needed.
-- **Effort hypothesis.** S, medium confidence for a small annotated replay.
-- **Evidence and cleanup.** Use the [local recall evidence](SEED-073-learning-refinement-and-retrieval.md#local-recall-evidence)
-  and apply the [shared closeout](SEED-073-learning-refinement-and-retrieval.md#close-out-temporary-recall-evidence).
-
 <a id="validate-question-generation-purpose"></a>
 
 ## Validate when question generation should abstain

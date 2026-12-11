@@ -1,7 +1,8 @@
 # Follow-up by learning objective: validation evidence
 
-[Story](SEED-073-learning-refinement-and-retrieval.md#validate-within-note-objectives)
-· [Shared evidence contract](learning-refinement-and-retrieval-context.md#local-recall-evidence).
+Completed validation SEED-073#validate-within-note-objectives (historical
+source and plan recoverable at `61be8251fed9cb15fe8463de19f24acdbc0dffcb`).
+[Shared evidence contract](learning-refinement-and-retrieval-context.md#local-recall-evidence).
 These comparisons concern question choice within the existing note, not
 scheduling or learning gains. The baseline uses the latest recorded
 correctness for the note; the candidate uses the latest credible evidence

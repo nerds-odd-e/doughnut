@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "identity": "SEED-073#validate-within-note-objectives",
+  "title": "Validate follow-up by learning objective",
+  "completedAt": "2026-12-11T14:19:36.723Z",
+  "developer": "Terry Yin",
+  "agent": "DavidKo-chan",
+  "host": "codex",
+  "model": "gpt-6.2-sol"
+}
