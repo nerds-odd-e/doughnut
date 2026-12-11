@@ -100,3 +100,106 @@ correct pairs settled both categories; it supports targeted recognition
 only where the response structure makes the distinction credible. The
 option design and unknowns are part of the result, not a measure of
 improved retention.
+
+<a id="meaning-and-grammar"></a>
+
+## Meaning and grammar
+
+Execution 2026-12-11 SGT at `566d88903c`. Re-read the frozen November 13
+export (11,091 attempts, SHA-256
+`3071dac175df47cd172c6bbc54f8fe887f475658f950ca340e9e441dde0ad3df`).
+All 16 attempts on the selected Japanese vocabulary note, joined by
+qualified portable path (2026-08-09 to 2026-11-11 UTC), were reviewed
+chronologically. None was excluded. Labelled each question from its
+stem, alternatives and source with key, response and subsequent attempts
+hidden before assessing the responses. All six available miss-row focus
+snapshots agreed; successful rows used the same export-time source,
+not a reconstruction of the historical note versions.
+
+- G: recognition of the verb's grammatical classification (intransitive
+  versus transitive and other classes) in an example construction.
+- P: recognition of the contextual meaning of responding to a phone call.
+  This includes both recognizing a near-equivalent phone expression and
+  selecting its relevant contextual sense; it does not include producing
+  the expression, recalling an exact synonym independently or identifying
+  its grammatical class.
+
+Eleven questions test G (seven credible recognition successes, four
+misses); five test P (three successes, two misses). All have a defensible
+single choice for the stated recognition objective: 10 successes, six
+misses and zero unknown verdicts. The export-time classification tag and
+example constructions support the G keys. The phone-phrase association
+and the contextual response sense support the P keys, interpreted as
+closest in the given context, not as an unrestricted synonym. Several
+G items repeat nearly the same construction and supply its particle;
+P items can give strong semantic or surface cues, including a distinctive
+particle among alternatives. Correct choices therefore establish only
+recognition with these cues, not independent production or mastery.
+Neither a correct semantic choice nor its use of a particle assesses
+G. No composite item supplies two independent component verdicts.
+
+### Cutoffs and decisions
+
+Dates are UTC; cutoffs include the named row. As in the vote case,
+"None" means no miss-driven target.
+
+| Cutoff | Latest note result | Latest credible G / P evidence (row) | Baseline target | Candidate target | Decision difference or limitation |
+| --- | --- | --- | --- | --- | --- |
+| Nov 1, 1174 | Miss (G) | G miss 1174; P success 1638 | G | G | Same recognition follow-up; neither requires revisiting phone meaning. |
+| Nov 1, 1127 | Success (P) | G miss 1174; P success 1127 | None | G | The meaning success later that day does not resolve classification. |
+| Nov 11, 320 | Success (G) | G success 320; P success 1127 | None | None | Newer recognition of the same class removes the earlier G miss as a reason to target it. |
+
+Earlier G misses at 4201 and 4066 were followed by G successes at 3884,
+3632 and 3062; neither early miss remained current at 1174. Row 2448
+supplies another G success while a different P miss at 2577 remains
+unresolved, showing the converse of the 1127 routing difference. A
+further P miss at 1988 precedes P success at 1638 and the repeated G
+misses at 1516 and 1174. These are decisions from the complete history
+rather than a comparison of the selected three questions in isolation.
+After 1127, the first G recovery is already at 908, confirmed at 579
+and 320. Targeting G solely because of 1174 after any of those successes
+would repeat a stale rationale. P remains recognition of the phone
+response sense across the two question forms; a narrower objective of
+exact phrase equivalence or production would require separately
+assessable evidence, not an automatic recovery verdict from these
+contextual meaning choices.
+
+### Follow-up question assessment
+
+The November 14 archived original G item (4201; both key-hidden
+reviewers A17/B26 selected the source-supported class) is a classification
+MCQ. The revised argument-frame task asks for the semantic relation of a
+noun, the particle, and whether it is a direct object. Both reviewers
+(A44/B08) explained the target relation and lack of a direct object.
+But the particle is displayed in the revised stem, so reproducing
+it would not demonstrate recall of the form; explaining its role
+does not directly observe the original classification choice. The
+archived blank-particle refinement asks for production and explanation:
+the first blank admitted an instrumental alternative, and later wording
+clarified the response target. The final review still recommended
+specifying a single case particle for an exact fill and accepting the
+appropriate semantic explanation. These are potentially valuable
+stronger tasks, not matched observations of G.
+
+A minimal same-skill candidate instead asks the verb class for a fresh,
+ordinary response construction (for example, responding to an inquiry),
+with intransitive, transitive and other grammatical classes as the
+choices. The intransitive key is supported by the archived tag and
+non-direct-object frame. The sentence shows the target particle, as the
+original did, but does not supply the classification. This stays tied
+to the same note and tests recognition rather than particle production;
+this source-based review is not a new learner answer or reviewer trial.
+It does not ask for a separate semantic answer.
+
+All three designated cutoffs permit a definite comparison at the
+stated recognition level, conditional on interest: one retains a
+credible unresolved objective that the baseline would overlook
+(1127), one chooses the same follow-up (1174), and one chooses no
+miss-driven follow-up in either policy (320, a same-objective recovery
+control). The other-objective success at 2448 and earlier recovery
+and recurrence in G further corroborate the interpretation without
+being extra counted cutoffs. This supports the earlier replay's routing
+and recovery conclusion, provided the proposed question preserves the
+recognition objective; it does not support interpreting a particle
+production or explanation exercise as the same skill, or any claim of
+improved learning.

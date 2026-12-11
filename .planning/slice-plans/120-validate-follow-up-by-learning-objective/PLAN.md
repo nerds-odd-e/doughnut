@@ -10,6 +10,7 @@
 - Checkout setup: `./scripts/run.sh bash scripts/worktree_setup.sh` and `./scripts/run.sh pnpm --version` succeeded (12.28.0). No product services needed.
 - CI observer: GitHub `nerds-odd-e/doughnut`, `ci.yml` (donut CI), remote execution branch; coordinator `DavidKo-chan`, directory `/tmp/dough-ci-501/watch-KA82bv`, PID 57819, Codex stream session 27060/cell g19:6. Initial claim established; first increment will attach.
 - Replanning: retain existing planning authority; no expansion beyond the accepted comparison.
+- Published increments on execution branch: slice 1 `566d88903c059f2bf92f4e4aca810c1711e5ef65` (observer registered).
 
 ## Goal and scope
 
@@ -179,7 +180,8 @@ recovery/uncertainty check.
 
 ### 2. Replay meaning and grammar within one note
 Type: Behavior
-Status: planned
+Status: done
+Accepted evidence (2026-12-11): [meaning and grammar](../../seeds/within-note-objectives-validation-evidence.md#meaning-and-grammar); all 16 rows reconciled, 10 recognition successes/six misses/zero unknowns for the stated recognition objectives. Three comparable cutoffs: retain the grammar miss after meaning success (1127); same follow-up (1174); no target after same-objective recovery (320, first recovered at 908). Archive's argument-frame/particle tasks are related or stronger, not equivalent; same-skill recognition candidate reviewed against source, not trialled. All five focused checks passed, independent refactor review complete without edits. Preserve the distinction between candidate question quality and learner outcome.
 Proof: dated grammar section and private annotation/replay table for all
 16 rows; decisions at rows 1174, 1127 and 320 (including earlier 4201,
 4066, 1516 and any intervening evidence). Separate semantic and
