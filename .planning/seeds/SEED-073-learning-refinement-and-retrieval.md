@@ -133,15 +133,79 @@ Read the [outcome, rationale, alternatives, constraints and validation context](
 
 **Identity:** SEED-073#validate-within-note-objectives
 ```json dough-story-state
-{"schemaVersion":1,"refinement":"not-refined","approach":"unselected"}
+{"schemaVersion":1,"refinement":"refined","approach":"planned","plan":"../slice-plans/119-validate-follow-up-by-learning-objective/PLAN.md","assessment":"ready","reasons":[],"basis":{"document":"0419aa07f5dfb9595ff082c69fea0b9c00a3491e4bfe7983c0b15ebe42103e83","plan":"89987b0326344e46f61e4a1020633532732322079dcac2fc2f4adb5eccd00e17"}}
 ```
 
-- **Goal / hypothesis.** Revisit the missed part of a broad note while keeping
-  context and related progress. Test whether objective-specific evidence
-  gives better follow-up choices than the note’s latest grade alone.
-- **Validation and decision.** See the [detailed proposal](learning-refinement-validation-approaches.md#validate-within-note-objectives).
-- **Effort hypothesis.** S, medium confidence; a small annotated replay using existing examples.
-- **Evidence and cleanup.** Follow the [shared contract](#close-out-temporary-recall-evidence).
+- **Goal.** The owner, as a learner of broad notes, learns whether a
+  follow-up chosen using evidence for the actual learning objective would
+  revisit the missed part without needlessly repeating parts already
+  answered successfully. Keep the note and its related progress together.
+  The deliverable is an evidence-backed recommendation to proceed to
+  design, narrow and retest, or stop, for the owner's review.
+- **Scope.**
+  - Replay the existing, frozen 100-day history for the three note families
+    in the [detailed proposal](learning-refinement-validation-approaches.md#validate-within-note-objectives):
+    two independent vote categories in a trust exercise, the meaning and
+    grammatical classification of 対応する, and the wartime occupant
+    and original building plan of Senate House. Use all available attempts
+    for each note in the export, not only the previously selected misses.
+  - Before comparing choices, label what each question actually tests
+    (including independently assessable parts of a composite item), and
+    check whether the recorded response is credible evidence of success,
+    miss, partial success or unknown for that objective. Do not infer
+    mastery, inability, or a need to practice from a grade alone, an
+    ambiguous item or a different learning objective. A joint task can
+    itself be one objective when the relationship is what is tested.
+  - Compare two offline policies at the same dated cutoffs: use the latest
+    note-wide result as the miss-driven review signal, or use the latest
+    credible evidence for each objective to choose follow-up. The export's
+    recorded correctness is the available proxy for a note-wide grade,
+    not a replay of FSRS or of Donut's actual question generator. Compare
+    the objectives a candidate question would practice, target retained
+    difficulties and unnecessary repetitions, with a same-objective
+    recovery control. Keep the candidate tied to the original note.
+  - Review whether the suggested question tests the intended objective
+    (not just a related or harder skill) and whether its premise and
+    answer are sound. If learning purpose is not established, frame the
+    recommendation conditionally; one miss does not show the learner
+    wants to rehearse that fact. Report ambiguous labels, source and
+    history limitations, counts and minimal examples; not a measured
+    improvement in retention.
+- **Required restrictions.** Read the private local cache; no production
+  writes, new grades, tracker resets, note splits, or accepted content
+  changes. Existing schedule and private learning history are preserved
+  ([ADR 0003](../../docs/adrs/0003-spaced-repetition-scheduling-policy-accepted.md)).
+  Raw answers, source text and per-attempt annotations stay Git-ignored.
+  Retain only dated non-sensitive results and minimal de-identified examples;
+  apply the [shared closeout contract](#close-out-temporary-recall-evidence).
+- **Out of scope.** Product code, schema or objective persistence, mastery
+  scores, resolving when questions should be generated or withheld, new paid
+  experiments, a live learner trial, or designing the UI now. If the
+  recommendation is promising, scope how the learner sees or chooses an
+  objective and how it stays connected to the note in a separate design
+  follow-up for owner review.
+- **Key examples.**
+  1. A two-part answer to the vote exercise correctly identifies the
+     most-trusted quality but misses the least-trusted quality → a
+     note-wide retry would repeat the pair; objective-specific follow-up
+     can target just the missed category, where both parts are independently
+     assessable.
+  2. A correct contextual answer about handling a call follows a miss on
+     the grammatical classification of 対応する → the grammar objective
+     remains a follow-up candidate even though the note's latest result
+     is correct. A later correct answer to the same classification
+     supplies newer evidence and removes the stale miss as its rationale.
+  3. A miss about the wartime occupant of Senate House and a later
+     success about its original building scheme → the success addresses
+     the building-plan objective, not the wartime fact. The wartime fact
+     is a distinct follow-up candidate if the learner wants to recall it,
+     unless newer evidence resolves it.
+  4. A later correct response supplies evidence for both vote categories →
+     neither old miss alone justifies more practice. If a component cannot
+     be reliably assessed, retain unknown rather than manufacture a
+     diagnosis.
+- **Effort hypothesis.** S, medium confidence: a small annotated replay
+  using the existing evidence; no new model calls or product changes.
 
 <a id="validate-question-generation-purpose"></a>
 
