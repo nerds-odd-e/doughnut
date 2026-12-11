@@ -416,7 +416,7 @@ the owner decides whether to pursue it.
 ### Temporary evidence disposition
 
 At this review revision, the [backlog](../PRODUCT-BACKLOG.md) still
-queues [generation purpose validation](SEED-073-learning-refinement-and-retrieval.md#validate-question-generation-purpose)
+queues [generation purpose validation](learning-refinement-validation-approaches.md#validate-question-generation-purpose)
 and [the short-lesson check and later recall count](SEED-073-learning-refinement-and-retrieval.md#check-short-recall-lessons).
 Their plans use the frozen shared export/reviewer archive and the private
 lesson materials respectively; their evidence dispositions are not

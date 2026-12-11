@@ -142,26 +142,10 @@ stories: smallest change and quoted source.
 
 ## Validate when question generation should abstain
 
-[Story home](SEED-073-learning-refinement-and-retrieval.md#validate-question-generation-purpose).
-
-- **For / why.** A learner should spend recall time on a useful fact,
-  distinction, or skill, including catalog details they deliberately chose
-  to remember.
-- **Proposal hypothesis.** Checking the learning purpose before generating
-  reduces incidental metadata questions while retaining useful facts and
-  substantive relationship questions.
-- **Validate first.** Compare generation decisions given explicit learner
-  goals for a note with substantive content, a sparse file or URL pointer,
-  a meaningful relationship, and intentional catalog practice. Review
-  questions the approach would show or withhold against each goal. Include
-  the Pitest URL and mutation mechanism from the same note, the
-  attachment-filename case, and the ことだから／ことから contrast.
-- **Decision.** Show which low-value questions are avoided, which worthwhile
-  questions would be lost, and when asking about intent changes the outcome.
-  If promising, design how the learner expresses a goal and what happens
-  when no question fits before implementation. Scope a follow-up story
-  if needed.
-- **Effort hypothesis.** S, medium confidence for an offline set with and
-  without explicit catalog goals.
-- **Evidence and cleanup.** Use the [local recall evidence](SEED-073-learning-refinement-and-retrieval.md#local-recall-evidence)
-  and apply the [shared closeout](SEED-073-learning-refinement-and-retrieval.md#close-out-temporary-recall-evidence).
+The [validation evidence](question-generation-purpose-validation-evidence.md)
+recommends narrowing and retesting a learning-purpose check before design.
+Across 12 replayed question-and-goal pairs the check avoided every incidental
+question the historical baseline showed and lost no worthwhile one, but it
+judged arbitrary labels inconsistently and the four cases were selected, not
+sampled. The open design questions (how a learner expresses a goal, and what
+recall does when no candidate fits) are listed there.

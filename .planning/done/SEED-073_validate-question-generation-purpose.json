@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "identity": "SEED-073#validate-question-generation-purpose",
+  "title": "Validate when question generation should abstain",
+  "completedAt": "2026-12-11T14:44:54.861Z",
+  "developer": "Terry Yin",
+  "agent": "mrsn-chan",
+  "host": "claude"
+}
