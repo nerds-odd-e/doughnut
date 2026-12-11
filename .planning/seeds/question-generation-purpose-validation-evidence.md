@@ -1,7 +1,7 @@
 # Question generation and learning purpose: validation evidence
 
-Story: [Validate when question generation should abstain](SEED-073-learning-refinement-and-retrieval.md#validate-question-generation-purpose).
-Plan: [119-validate-question-generation-purpose](../slice-plans/119-validate-question-generation-purpose/PLAN.md).
+Study: [Validate when question generation should abstain](learning-refinement-validation-approaches.md#validate-question-generation-purpose)
+(SEED-073#validate-question-generation-purpose, completed 2026-12-11).
 
 **Summary (2026-12-11).** This is an offline replay of four archived questions
 under explicit goals (7 pairs) and under unknown intent or a refusal of

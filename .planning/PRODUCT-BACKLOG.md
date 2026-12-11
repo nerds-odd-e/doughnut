@@ -9,7 +9,6 @@ Make daily recall an opportunity to reinforce learning and improve deliberately 
 ## Taken
 
 - [Validate follow-up by learning objective](seeds/SEED-073-learning-refinement-and-retrieval.md#validate-within-note-objectives) — SEED-073#validate-within-note-objectives ([plan](slice-plans/120-validate-follow-up-by-learning-objective/PLAN.md))
-- [Validate when question generation should abstain](seeds/SEED-073-learning-refinement-and-retrieval.md#validate-question-generation-purpose) — SEED-073#validate-question-generation-purpose ([plan](slice-plans/119-validate-question-generation-purpose/PLAN.md))
 
 ## Backlog list
 
