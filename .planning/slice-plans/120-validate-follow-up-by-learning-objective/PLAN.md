@@ -10,7 +10,7 @@
 - Checkout setup: `./scripts/run.sh bash scripts/worktree_setup.sh` and `./scripts/run.sh pnpm --version` succeeded (12.28.0). No product services needed.
 - CI observer: GitHub `nerds-odd-e/doughnut`, `ci.yml` (donut CI), remote execution branch; coordinator `DavidKo-chan`, directory `/tmp/dough-ci-501/watch-KA82bv`, PID 57819, Codex stream session 27060/cell g19:6. Initial claim established; first increment will attach.
 - Replanning: retain existing planning authority; no expansion beyond the accepted comparison.
-- Published increments on execution branch: slice 1 `566d88903c059f2bf92f4e4aca810c1711e5ef65` (observer registered).
+- Published increments on execution branch: slice 1 `566d88903c059f2bf92f4e4aca810c1711e5ef65`, slice 2 `cc38609060d336c9f3917f8415c2c5b17c1a8cce` (observer registered).
 
 ## Goal and scope
 
@@ -200,7 +200,8 @@ claimed improvement.
 
 ### 3. Replay distinct facts about a single building
 Type: Behavior
-Status: planned
+Status: done
+Accepted evidence (2026-12-11): [wartime use and original plan](../../seeds/within-note-objectives-validation-evidence.md#wartime-use-and-original-plan); five rows reconciled, three successes/two misses and zero unknown recognition verdicts. Three comparable eligibility snapshots: same W at 3106; additionally eligible W alongside B at 414 (no prioritization claim); W remains after B recovers at 222. Source supports the same fact but archived open-answer candidate is stronger and adds historical context not in the focus; minimal matched recognition proposal reviewed. W relevance conditional. Five focused checks passed; independent refactor review complete without edits.
 Proof: dated factual case and private table for all five rows; compare
 cutoffs 3106, 414 and 222 (and intervening correct answers). Record the
 target, evidence and decision for each of the wartime occupant and

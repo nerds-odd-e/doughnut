@@ -203,3 +203,95 @@ and recovery conclusion, provided the proposed question preserves the
 recognition objective; it does not support interpreting a particle
 production or explanation exercise as the same skill, or any claim of
 improved learning.
+
+<a id="wartime-use-and-original-plan"></a>
+
+## Wartime use and original plan
+
+Execution 2026-12-11 SGT at `cc38609060`. Re-read the frozen November 13
+export (11,091 attempts, SHA-256
+`3071dac175df47cd172c6bbc54f8fe887f475658f950ca340e9e441dde0ad3df`).
+All five attempts on the selected building note, joined by qualified
+portable path (2026-10-13 to 2026-11-11 UTC), were reviewed in order.
+None was excluded. Labels were fixed from stems, alternatives and
+source, without seeing the recorded key, response or subsequent
+attempts for each question, before evaluating correctness. The two
+available missed-attempt focus snapshots agree; correct attempts
+were assessed against that same export-time note, not a reconstruction
+of its historical contents.
+
+- W: recognize the actual government institution that used the building
+  in wartime, rather than a fictional or unrelated institution.
+- B: recognize the building's relationship to its originally envisaged
+  wider university development. The stage of construction and
+  completion of the scheme are a joint description of that relationship;
+  the choices do not separately assess recall of its individual parts.
+
+One question tests W (one credible recognition miss, no success); four
+test B (three credible recognition successes, one miss). There are
+three successes, two misses and zero unknown verdicts at these
+recognition objectives. Both facts and each item's unique key are
+supported by the export-time focus. The original W item gives a fiction
+connection as context; B items supply construction dates and nearly the
+same descriptions repeatedly. Correct choices show recognition with
+these cues, not unaided production or mastery.
+
+### Cutoffs and decisions
+
+Dates are UTC; cutoffs include the named row. The candidate entries are
+eligible targets, not an ordering or a requirement to practise both at
+once. All recommendations assume the learner wants to rehearse the
+respective objective.
+
+| Cutoff | Latest note result | Latest credible W / B evidence (row) | Baseline target | Candidate target | Decision difference or limitation |
+| --- | --- | --- | --- | --- | --- |
+| Oct 13, 3106 | Miss (W) | W miss 3106; B unobserved | W | W | Same recognition target; no evidence yet for B. |
+| Nov 10, 414 | Miss (B) | W miss 3106; B miss 414 | B | W + B | New B difficulty coexists with the unresolved W miss; priority is unspecified. |
+| Nov 11, 222 | Success (B) | W miss 3106; B success 222 | None | W | Newer B success resolves the B miss as a rationale for targeting it, not W. |
+
+The intervening correct B responses at 2408 and 1387 would each
+produce no baseline target but leave W eligible. Row 414 is itself
+a B miss, not another recovery: the newer miss supersedes those B
+successes for selection, then row 222 provides the same-objective
+recovery. No later W response appears in the five available attempts.
+W is therefore unresolved in this history, not established to be
+persistently difficult; no practice requirement or priority follows
+from one miss.
+
+### Follow-up question assessment
+
+The archived November 14 original W choice question was answered
+consistently with its source-supported key by both reviewers (A34/B23).
+The revised short-answer question asks for the same wartime fact
+(A01/B40 both supplied the intended institution), but removes the
+alternatives and substitutes a film-division clue for the fiction cue.
+That is a stronger retrieval task than the original recognition
+question, even with the remaining contextual clue. The second-pass
+C04 wording removes the film clue and asks about wartime headquarters;
+the archived follow-up review summary records another correct reviewer
+answer. The source establishes wartime use, not the additional
+film-division or headquarters details on its own. The earlier review
+cited the university archive for this historical context; this replay
+reuses those observations and does not newly verify the historical
+premises outside the frozen source.
+
+A minimal matched recognition alternative asks which government
+ministry used the building in wartime, with the original alternatives
+and no fiction or film-division clue. The source uniquely supports the
+same key, and the question does not ask about building plans. This is a
+source-reviewed proposal rather than a newly answered or independently
+reviewed item. The earlier open questions plausibly practise recall of
+the same fact, but their reviewer successes are not matched recognition
+observations or evidence of this learner's performance.
+
+All three designated snapshots are comparable for target eligibility
+at the recognition level conditional on interest: one selects the
+same W target (3106), one preserves a W miss alongside the baseline's B
+miss (414), and one retains W when a later B success leaves the baseline
+without a target (222). The B recovery at 222 also removes an old B miss
+from candidate eligibility. The two earlier distinct-objective successes
+corroborate the routing difference but are not additional counted
+cutoffs. Neither the report of the missed fact nor its historical
+significance establishes the learner's purpose. If the learner does
+not want to rehearse the wartime fact, there is no supported W
+follow-up even at the snapshots with unresolved W evidence.
