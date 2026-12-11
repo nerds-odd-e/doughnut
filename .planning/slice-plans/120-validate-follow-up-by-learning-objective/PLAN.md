@@ -3,6 +3,14 @@
 **Identity:** SEED-073#validate-within-note-objectives
 **Source:** [refined story](../../seeds/SEED-073-learning-refinement-and-retrieval.md#validate-within-note-objectives)
 
+## Execution context
+
+- Story Branch Mode; owned execution checkout: `/Users/terryyin/git/doughnut/.worktrees/validate-follow-up-by-learning-objective`; branch `codex/validate-follow-up-by-learning-objective`.
+- Publisher `dashboard-territory.local-doughnut`, agent `DavidKo-chan`; starting revision `64ec178858bdbc51482af4b02bb0d9ddba4a45f0`; established accepted claim `5368f774e1712e827e0647b1aa24ee11ee2367fc` on `origin/main` and execution branch. Trunk claim CI unobserved.
+- Checkout setup: `./scripts/run.sh bash scripts/worktree_setup.sh` and `./scripts/run.sh pnpm --version` succeeded (12.28.0). No product services needed.
+- CI observer: GitHub `nerds-odd-e/doughnut`, `ci.yml` (donut CI), remote execution branch; coordinator `DavidKo-chan`, directory `/tmp/dough-ci-501/watch-KA82bv`, PID 57819, Codex stream session 27060/cell g19:6. Initial claim established; first increment will attach.
+- Replanning: retain existing planning authority; no expansion beyond the accepted comparison.
+
 ## Goal and scope
 
 Give the owner a recommendation on whether recalling the *part of the
@@ -149,7 +157,8 @@ change.
 
 ### 1. Replay independently assessable vote categories
 Type: Behavior
-Status: planned
+Status: done
+Accepted evidence (2026-12-11): [vote-category report](../../seeds/within-note-objectives-validation-evidence.md#vote-categories); all 20 rows and five cutoffs reconciled with private annotations and source. Among 29 tested component slots: 12 successes, five misses, 12 unknown; three comparable decisions (two avoid repetition, one retains a missed target). Later coupled correct pairs leave independent recovery uncertain (two uncomparable snapshots), qualifying the November replay. Same-objective single-category recognition question has a source-supported key; interest conditional. Frozen-input, replay, report/link/whitespace and preparation checks passed; independent refactor review complete with no edits. Preserve uncertain choices separately in synthesis.
 Proof: dated vote-exercise section of the evidence report and private
 annotation/replay table for all 20 rows; cutoff decisions at rows 4132,
 3911, 1882 and 1581 (and last visible 631). Show the component-level
