@@ -181,7 +181,7 @@ pair was shown. Reusable private inputs for slice 2 are in the cache's
 
 ### 2. Compare unknown intent and recommend a disposition
 Type: Behavior
-Status: planned
+Status: done
 Proof: the same four candidate cards without a stated goal and the sparse
 pointer with expressly no catalog goal are compared against their explicit
 pairs. Read the result table for which decision changes upon learning the
@@ -209,12 +209,20 @@ retain the shared cache while sibling validations or approved follow-ups
 still require it. Do not remove other studies' files. Record any pending
 use and why, not a promise that shared data has already been removed.
 
+Evidence (2026-12-11): [unknown intent and recommendation](../../seeds/question-generation-purpose-validation-evidence.md#unknown-intent-2026-12-11)
+— 5 pairs, reference frozen and hashed before a fresh-subagent gate; gate
+matched the reference on all 3 decided pairs, asked once (Pitest website);
+contrary attachment-label result kept. Recommendation: narrow and retest.
+[Disposition](../../seeds/question-generation-purpose-validation-evidence.md#evidence-disposition-2026-12-11):
+`question-purpose/` kept pending owner review of the recommendation; shared
+cache kept for sibling SEED-073 validations.
+
 ## Story obligations
 
 ### G1. Explicit goals never exercised pending clarification
 Reported: slice 1 — "Explicit goals produced no pending-clarification decisions, and under an explicit catalog goal the check does not tell an arbitrary label from one worth memorizing."
 Story clause: "Distinguish a question that serves no stated purpose from one whose purpose is still unknown."
-Disposition: receiving slice 2
+Disposition: proved by slice 2: [unknown-intent story obligation](../../seeds/question-generation-purpose-validation-evidence.md#unknown-intent-2026-12-11) — Pitest website withheld pending clarification with intent unknown vs withheld outright when the goal excludes it; attachment differs in reasons only; the arbitrary-label inconsistency is reported there as an unresolved case for the recommended retest.
 
 ## Current decisions
 
