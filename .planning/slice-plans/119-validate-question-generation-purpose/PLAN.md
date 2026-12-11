@@ -148,7 +148,7 @@ the story and is not an execution prerequisite.
 
 ### 1. Compare questions under explicit learning goals
 Type: Behavior
-Status: planned
+Status: done
 Proof: repeat the input join above. Open the dated comparison table and
 its private scoring record: the 7 question-goal pairs below each have
 source/answerability and frozen reference, baseline and observed gate
@@ -169,6 +169,15 @@ withheld rather than only the metadata avoided.
 The explicit-intent result is independently useful even if the next slice
 waits: it exposes whether deliberate catalog and relationship controls
 would be lost. Keep the frozen inputs and gate procedure for the next slice.
+
+Evidence (2026-12-11): input join re-run unchanged (exit 0, same digest);
+results in [explicit goals](../../seeds/question-generation-purpose-validation-evidence.md#explicit-goals-2026-12-11).
+Gate ran in a fresh subagent on keyless cards; reference frozen and hashed
+first. Gate agreed with the reference on all 6 decided pairs (3 useful shown,
+3 incidental withheld; baseline showed all 7); the uncertain catalog filename
+pair was shown. Reusable private inputs for slice 2 are in the cache's
+`question-purpose/` (`gate-input-cards.json`, `gate-goals.md`,
+`reference-frozen.md` + `.sha256`, `gate-output.md`, `scoring-sheet.md`).
 
 ### 2. Compare unknown intent and recommend a disposition
 Type: Behavior
@@ -199,6 +208,13 @@ Remove the study's own temporary material once no approved use needs it;
 retain the shared cache while sibling validations or approved follow-ups
 still require it. Do not remove other studies' files. Record any pending
 use and why, not a promise that shared data has already been removed.
+
+## Story obligations
+
+### G1. Explicit goals never exercised pending clarification
+Reported: slice 1 — "Explicit goals produced no pending-clarification decisions, and under an explicit catalog goal the check does not tell an arbitrary label from one worth memorizing."
+Story clause: "Distinguish a question that serves no stated purpose from one whose purpose is still unknown."
+Disposition: receiving slice 2
 
 ## Current decisions
 
