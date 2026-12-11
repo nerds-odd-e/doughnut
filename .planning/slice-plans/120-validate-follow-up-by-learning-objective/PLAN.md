@@ -10,7 +10,7 @@
 - Checkout setup: `./scripts/run.sh bash scripts/worktree_setup.sh` and `./scripts/run.sh pnpm --version` succeeded (12.28.0). No product services needed.
 - CI observer: GitHub `nerds-odd-e/doughnut`, `ci.yml` (donut CI), remote execution branch; coordinator `DavidKo-chan`, directory `/tmp/dough-ci-501/watch-KA82bv`, PID 57819, Codex stream session 27060/cell g19:6. Initial claim established; first increment will attach.
 - Replanning: retain existing planning authority; no expansion beyond the accepted comparison.
-- Published increments on execution branch: slice 1 `566d88903c059f2bf92f4e4aca810c1711e5ef65`, slice 2 `cc38609060d336c9f3917f8415c2c5b17c1a8cce`, slice 3 `0d2f07a9c3f2c918dc244fa0b2408e7de3b0a1b7` (observer registered).
+- Published increments on execution branch: slice 1 `566d88903c059f2bf92f4e4aca810c1711e5ef65`, slice 2 `cc38609060d336c9f3917f8415c2c5b17c1a8cce`, slice 3 `0d2f07a9c3f2c918dc244fa0b2408e7de3b0a1b7`, slice 4 `305c2cef0642500d56ceb432a3e278c9baeebe3a` (observer registered).
 
 ## Goal and scope
 
@@ -219,7 +219,7 @@ merely because it was missed.
 ### 4. Recommend the next step and settle evidence use
 Type: Behavior
 Status: done
-Accepted evidence (2026-12-11): [synthesis](../../seeds/within-note-objectives-validation-evidence.md#synthesis-2026-12-11) reconciles all 41 attempts, 50 objective slots (25 successes, 13 misses, 12 unknown), 11 designated cutoffs (nine comparable: four retained misses, two avoid repetition, three unchanged; two uncertain), and two same-objective recovery controls. Proceed to bounded learner-choice design for owner review; no adoption, ranking, schedule or product change. Private scratch is held only through retrospective, then released/verified; shared cache remains for sibling validations. Four focused checks passed; independent refactor review complete without edits. Only the de-identified report and plan are owned staged changes.
+Accepted evidence (2026-12-11): [synthesis](../../seeds/within-note-objectives-validation-evidence.md#synthesis-2026-12-11) reconciles all 41 attempts, 50 objective slots (25 successes, 13 misses, 12 unknown), 11 designated cutoffs (nine comparable: four retained misses, two avoid repetition, three unchanged; two uncertain), and two same-objective recovery controls. Proceed to bounded learner-choice design for owner review; no adoption, ranking, schedule or product change. Private scratch released after retrospective and verified absent on 2026-12-11 SGT; shared cache remains for sibling validations. Four focused checks passed; independent refactor review complete without edits. Only the de-identified report and plan are owned staged changes.
 Proof: one dated synthesis cites the three reports and reconciles their
 comparable cutoffs, counts, counterexamples, same-objective controls,
 candidate-question quality, evidence limitations and recommendation.
@@ -254,3 +254,10 @@ existing MCQ evidence and a few cutoffs; budget 15 active minutes per
 slice. No remaining slice-specific concern identified in this bounded
 offline plan. The evidence's interpretive limitations are part of the
 research result, not a reason to assume a positive verdict.
+
+
+## Execution complete
+
+Product advice: Proceed to bounded design for the owner's consideration: explore how a learner sees, chooses or declines a source-supported same-skill objective tied to the existing note and its progress. The [dated synthesis](../../seeds/within-note-objectives-validation-evidence.md#synthesis-2026-12-11) supports six useful eligibility differences, three unchanged comparable cutoffs, two uncertain coupled responses and two same-objective recovery controls. No queue or product change is authorized by the recommendation.
+
+Retrospective (2026-12-11 SGT, delivered revision `305c2cef0642500d56ceb432a3e278c9baeebe3a`): reviewed original story and plan, four published research-only increments, the accepted replay observations and de-identified report against each promised cutoff and the scope. No correction or new product/test change warranted; E2E not used because the outcome is offline research. No protection risk to existing tests or questioned unproved promise; Intent Coverage not selected. Existing direction and ADRs preserved. Process review of the coordinator's observed setup, slice clocks, returns and delivery found all four slices within their budgets, no repeated failed proof, and no consequential process correction; CI discovery delayed on planning-only increments, applicable receipt pending. Scratch release and retained sibling cache verified separately. No retrospective finding requiring another plan.

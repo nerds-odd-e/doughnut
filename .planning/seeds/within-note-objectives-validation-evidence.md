@@ -428,12 +428,12 @@ dispositions requires this study's private scratch. The non-sensitive
 findings, provenance and minimal examples above suffice for the proposed
 design decision.
 
-This study releases its use of the raw evidence at closure. Its own
-ignored `within-note-objectives/` scratch remains only for coordinator
-acceptance and retrospective inspection, after which the coordinator
-will remove it, verify its absence and record the closeout. Do not
-remove the shared export, archive, lesson materials or other studies'
-private evidence. Under the [shared closeout contract](learning-refinement-and-retrieval-context.md#close-out-temporary-recall-evidence),
+On 2026-12-11 SGT, after acceptance and retrospective review at
+`305c2cef06`, this study released its raw-evidence use. Its own ignored
+`within-note-objectives/` scratch (three case directories and two
+synthesis scripts) was removed and verified absent. The shared frozen
+export and reviewer archive were verified still present; lesson
+materials and other studies' evidence were left untouched. Under the [shared closeout contract](learning-refinement-and-retrieval-context.md#close-out-temporary-recall-evidence),
 the last owner must check every remaining disposition and approved
 follow-up use before clearing the shared cache and investigation copies,
 verify removal, and record that cleanup. Shared-cache closeout has not
