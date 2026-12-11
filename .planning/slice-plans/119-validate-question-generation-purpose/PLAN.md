@@ -217,6 +217,15 @@ contrary attachment-label result kept. Recommendation: narrow and retest.
 `question-purpose/` kept pending owner review of the recommendation; shared
 cache kept for sibling SEED-073 validations.
 
+## Execution complete
+
+Product advice: the study recommends narrow and retest (see the
+[recommendation](../../seeds/question-generation-purpose-validation-evidence.md#unknown-intent-2026-12-11)).
+The owner decides whether to queue a narrowed offline retest on a larger,
+unselected archive; until then this study's private `question-purpose/`
+material stays as its control. No defects or corrections found; no process
+findings recorded.
+
 ## Story obligations
 
 ### G1. Explicit goals never exercised pending clarification
