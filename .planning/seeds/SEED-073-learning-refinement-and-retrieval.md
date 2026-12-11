@@ -133,7 +133,7 @@ Read the [outcome, rationale, alternatives, constraints and validation context](
 
 **Identity:** SEED-073#validate-within-note-objectives
 ```json dough-story-state
-{"schemaVersion":1,"refinement":"refined","approach":"planned","plan":"../slice-plans/119-validate-follow-up-by-learning-objective/PLAN.md","assessment":"ready","reasons":[],"basis":{"document":"0419aa07f5dfb9595ff082c69fea0b9c00a3491e4bfe7983c0b15ebe42103e83","plan":"89987b0326344e46f61e4a1020633532732322079dcac2fc2f4adb5eccd00e17"}}
+{"schemaVersion":1,"refinement":"refined","approach":"planned","plan":"../slice-plans/120-validate-follow-up-by-learning-objective/PLAN.md","assessment":"ready","reasons":[],"basis":{"document":"0419aa07f5dfb9595ff082c69fea0b9c00a3491e4bfe7983c0b15ebe42103e83","plan":"89987b0326344e46f61e4a1020633532732322079dcac2fc2f4adb5eccd00e17"}}
 ```
 
 - **Goal.** The owner, as a learner of broad notes, learns whether a
