@@ -5,6 +5,7 @@
 MYSQL_COMPAT_DEB_PACKAGES=(libncurses5 libtinfo5)
 MYSQL_APT_PACKAGES=(libaio-dev libaio1t64 libnuma1)
 MYSQL_COMPAT_DEB_VERSION=6.3-2ubuntu0.3
+MYSQL_COMPAT_DEB_POOL=https://snapshot.ubuntu.com/ubuntu/20261208T003000Z/pool/universe/n/ncurses
 
 # Stand-in curl: logs downloads; optional hard failure or one transient failure
 # that succeeds under --retry (native acquire retries).
@@ -91,8 +92,8 @@ assert_mysql_compat_downloads() {
 	local log=$1
 	local package
 	for package in "${MYSQL_COMPAT_DEB_PACKAGES[@]}"; do
-		grep -q "curl .*${package}_${MYSQL_COMPAT_DEB_VERSION}_amd64.deb" "$log" ||
-			fail "expected curl download of ${package} ${MYSQL_COMPAT_DEB_VERSION}"
+		grep -Fq "${MYSQL_COMPAT_DEB_POOL}/${package}_${MYSQL_COMPAT_DEB_VERSION}_amd64.deb" "$log" ||
+			fail "expected Ubuntu snapshot download of ${package} ${MYSQL_COMPAT_DEB_VERSION}"
 		grep -q -- "--retry 2" "$log" || fail "expected curl --retry 2 (ACQUIRE_RETRIES)"
 	done
 }

@@ -25,6 +25,8 @@ CANVAS_PACKAGES=(
 )
 
 MYSQL_COMPAT_DEB_VERSION=6.3-2ubuntu0.3
+# The rolling Ubuntu archive removes superseded package versions.
+MYSQL_COMPAT_DEB_POOL=https://snapshot.ubuntu.com/ubuntu/20261208T003000Z/pool/universe/n/ncurses
 MYSQL_COMPAT_DEB_PACKAGES=(libncurses5 libtinfo5)
 MYSQL_APT_PACKAGES=(libaio-dev libaio1t64 libnuma1)
 
@@ -116,7 +118,7 @@ purpose_mysql() {
 	curl_opts=$(curl_acquire_options)
 	downloads=
 	for package in "${MYSQL_COMPAT_DEB_PACKAGES[@]}"; do
-		downloads+="curl ${curl_opts}\"https://security.ubuntu.com/ubuntu/pool/universe/n/ncurses/${package}_${MYSQL_COMPAT_DEB_VERSION}_amd64.deb\" -o \"${dest}/${package}.deb\" && "
+		downloads+="curl ${curl_opts}\"${MYSQL_COMPAT_DEB_POOL}/${package}_${MYSQL_COMPAT_DEB_VERSION}_amd64.deb\" -o \"${dest}/${package}.deb\" && "
 	done
 
 	run_bounded_phase mysql \
