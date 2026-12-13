@@ -58,7 +58,7 @@
     "marked": "18.4.1",
     "optionator": "^0.9.4",
     "pdfjs-dist": "6.5.438",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "sass": "1.109.0",
     "storybook": "11.0.2",
     "tailwindcss": "4.3.5",
