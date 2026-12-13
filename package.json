@@ -109,7 +109,7 @@
     "@types/node": "26.6.11",
     "cypress": "16.5.1",
     "cypress-file-upload": "^5.0.8",
-    "es-toolkit": "1.53.2",
+    "es-toolkit": "1.54.0",
     "github_action_sound": "^1.1.0",
     "got": "16.3.1",
     "hono": "4.13.23",
