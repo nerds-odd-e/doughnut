@@ -61,9 +61,7 @@ const props = defineProps({
 const emit = defineEmits(["success", "goBack"])
 
 type RelationshipNotePlacement =
-  | "relations_subfolder"
-  | "same_level_as_source"
-  | "named_after_source_note"
+  "relations_subfolder" | "same_level_as_source" | "named_after_source_note"
 
 const childFolderNameFor = (
   placement: RelationshipNotePlacement,

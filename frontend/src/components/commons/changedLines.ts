@@ -6,8 +6,7 @@ interface MarkedText {
 }
 
 export type ChangedLine =
-  | MarkedText
-  | { type: "replaced"; segments: MarkedText[] }
+  MarkedText | { type: "replaced"; segments: MarkedText[] }
 
 // A shorter run of common characters is a chance match: keeping it would
 // cut one changed word into many marks.

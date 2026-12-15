@@ -1,6 +1,6 @@
 {
   "root": false,
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "clientKind": "git",
     "enabled": true,
@@ -110,7 +110,8 @@
       "nursery": {
         "noVueAsyncComputed": "error",
         "noVueDefineModelDefault": "error",
-        "noVueExportInScriptSetup": "error"
+        "noVueExportInScriptSetup": "error",
+        "useSetHas": "error"
       },
       "security": {
         "noGlobalEval": "error"

@@ -90,9 +90,9 @@ test('auto-allocation skips claimed ports and occupied TCP listeners', async (t)
   await ensureIsolatedE2ePorts(claimed.root, { claimRoot })
   const ports = await ensureIsolatedE2ePorts(fresh.root, { claimRoot })
   assertAllocatedIsolatedPorts(ports)
-  const claimedValues = [19081, 15174, 15173, port]
+  const claimedValues = new Set([19081, 15174, 15173, port])
   for (const value of Object.values(ports)) {
-    assert.equal(claimedValues.includes(value), false)
+    assert.equal(claimedValues.has(value), false)
   }
   assert.equal(await isTcpListening(port), true)
 })

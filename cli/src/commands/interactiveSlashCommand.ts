@@ -61,5 +61,4 @@ type InteractiveRunSlashCommand = InteractiveSlashCommandBase & {
 
 /** Either an Ink `stageComponent` or a one-shot `run` handler — never both. */
 export type InteractiveSlashCommand =
-  | InteractiveStageSlashCommand
-  | InteractiveRunSlashCommand
+  InteractiveStageSlashCommand | InteractiveRunSlashCommand

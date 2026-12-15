@@ -23,8 +23,7 @@ const permanentDeleteWarning = (label: string) =>
   `Permanently delete ${label}? Its learning history, questions, conversations and images are deleted too, and this cannot be undone. Earlier Git history of this notebook still contains its text.`
 
 type TrashFlowChoice =
-  | { action: "reduce" }
-  | { action: "trash"; options: NoteTrashDto }
+  { action: "reduce" } | { action: "trash"; options: NoteTrashDto }
 
 function loadingMessageFor(flowChoice: TrashFlowChoice): string {
   return flowChoice.action === "reduce"

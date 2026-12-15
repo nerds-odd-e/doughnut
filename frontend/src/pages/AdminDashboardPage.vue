@@ -52,11 +52,7 @@ import UserListing from "../components/admin/UserListing.vue"
 import QuestionGenerationBatchStatus from "../components/admin/QuestionGenerationBatchStatus.vue"
 
 type TabType =
-  | "failureReport"
-  | "manageModel"
-  | "manageBazaar"
-  | "users"
-  | "batchQuestions"
+  "failureReport" | "manageModel" | "manageBazaar" | "users" | "batchQuestions"
 
 const route = useRoute()
 const router = useRouter()

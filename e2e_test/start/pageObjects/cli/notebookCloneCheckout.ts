@@ -25,8 +25,7 @@ type RetainedProposalFilledBytesFile = {
   fillByte: number
 }
 type RetainedProposalFile =
-  | RetainedProposalTextFile
-  | RetainedProposalFilledBytesFile
+  RetainedProposalTextFile | RetainedProposalFilledBytesFile
 
 function isRetainedProposalTextFile(
   file: RetainedProposalFile

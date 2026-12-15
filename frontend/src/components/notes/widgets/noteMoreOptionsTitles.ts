@@ -33,8 +33,7 @@ export const noteMoreOptionsTitles = {
 } as const
 
 export type NoteMoreOptionsActionId =
-  | Exclude<keyof typeof noteMoreOptionsTitles, "overflowMenu">
-  | "edit"
+  Exclude<keyof typeof noteMoreOptionsTitles, "overflowMenu"> | "edit"
 
 export const noteToolbarOverflowTitles = (
   id: NoteMoreOptionsActionId

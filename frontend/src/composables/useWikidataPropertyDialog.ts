@@ -19,8 +19,7 @@ import { scalarPropertyValue } from "@/utils/noteProperties"
 import type { Ref, ComputedRef } from "vue"
 
 export type WikidataEditContext =
-  | { type: "row"; idx: number }
-  | { type: "insert" }
+  { type: "row"; idx: number } | { type: "insert" }
 
 /** defineExpose on WikidataAssociationDialog; InstanceType<> does not include it reliably. */
 type WikidataAssociationDialogExpose = {

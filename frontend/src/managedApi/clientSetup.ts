@@ -43,8 +43,7 @@ export type CancelableApiLoadingOptions = ApiLoadingOptions & {
 type NonCancelableApiLoadingOptions = ApiLoadingOptions & { cancelable?: never }
 
 export type CancelableApiResult<T> =
-  | { status: "completed"; result: T }
-  | { status: "cancelled" }
+  { status: "completed"; result: T } | { status: "cancelled" }
 
 export function apiCallWithLoading<T extends SdkResult>(
   apiCall: (signal: AbortSignal) => Promise<T>,

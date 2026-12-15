@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "vcs": {
     "clientKind": "git",
     "enabled": true,
@@ -108,6 +108,9 @@
         "noUnusedPrivateClassMembers": "error",
         "noInvalidBuiltinInstantiation": "error",
         "useValidTypeof": "error"
+      },
+      "nursery": {
+        "useSetHas": "error"
       },
       "security": { "noGlobalEval": "error" },
       "style": {

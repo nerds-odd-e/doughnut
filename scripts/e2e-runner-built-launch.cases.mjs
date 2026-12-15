@@ -67,19 +67,15 @@ test('built target launch data: runtimeTargetProcessEnv omits Vite upstream + de
 
 test('built target launch data: healthEndpoints omits the frontend vite TCP check', () => {
   const endpoints = healthEndpoints(BUILT_RUNTIME_TARGET)
-  const services = endpoints.tcpChecks.map((c) => c.service)
+  const services = new Set(endpoints.tcpChecks.map((c) => c.service))
   assert.equal(
-    services.includes('frontend vite'),
+    services.has('frontend vite'),
     false,
     'no Vite readiness check for built target'
   )
-  assert.equal(services.includes('backend'), true, 'backend check preserved')
-  assert.equal(services.includes('local LB'), true, 'LB check preserved')
-  assert.equal(
-    services.includes('mountebank'),
-    true,
-    'Mountebank check preserved'
-  )
+  assert.equal(services.has('backend'), true, 'backend check preserved')
+  assert.equal(services.has('local LB'), true, 'LB check preserved')
+  assert.equal(services.has('mountebank'), true, 'Mountebank check preserved')
   assert.equal(
     endpoints.readinessUrl,
     'http://127.0.0.1:5173/__lb__/ready',

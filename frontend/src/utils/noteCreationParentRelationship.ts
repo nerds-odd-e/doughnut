@@ -6,9 +6,7 @@ import {
 import { scalarPropertyValue } from "@/utils/noteProperties"
 
 export type NoteCreationParentRelationship =
-  | "none"
-  | "under_current"
-  | "same_parent"
+  "none" | "under_current" | "same_parent"
 
 export type ParentRelationshipOption = {
   value: NoteCreationParentRelationship

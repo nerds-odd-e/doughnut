@@ -1,7 +1,6 @@
 /** One frontmatter property value: scalar or one-level list of strings. */
 export type PropertyValue =
-  | { kind: "scalar"; value: string }
-  | { kind: "list"; items: readonly string[] }
+  { kind: "scalar"; value: string } | { kind: "list"; items: readonly string[] }
 
 export type NoteProperties = Record<string, PropertyValue>
 
