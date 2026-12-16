@@ -108,8 +108,10 @@ Use one plan in the project's established location and the shared
 Record the request and its evidence (the attempt read, its selection, and its
 gaps), developer outcome, scope, preserved promises, the stated saving worth
 keeping, family analysis, hypotheses, and proof. For each experiment, name the
-expected saving, smallest meaningful change, surviving proof for any removed
-cases, and focused verification/timing command.
+expected saving, smallest meaningful change, and focused verification/timing
+command. For each case to be removed as covered elsewhere, name its
+distinguishing arrangement, expected outcome, survivor and required
+[fault on that path](../dough-story-refinement/references/executable-proof.md#prove-a-removal-on-the-removed-cases-path).
 
 In resolve-only mode, reuse recorded and retained evidence and plan any
 missing focused baseline as a prerequisite for later execution; do not run it
@@ -130,9 +132,10 @@ and normal retrospective. That delivery is this project's existing delivery,
 published through
 [increment and repair publication](../dough-execute-plan/references/trunk-publication.md#publish-an-execution-increment-or-repair).
 A planless instruction carries the lead and its evidence, the stated saving
-and its measure, the protection to keep, and the focused timing command. Make
-the following loop explicit in that instruction, or in the plan and each
-experiment slice:
+and its measure, the protection to keep, and the focused timing command. It
+carries the same removal details as
+[an optimization plan](#record-the-optimization-plan). Make the following loop
+explicit in that instruction, or in the plan and each experiment slice:
 
 1. **Hypothesize:** use the
    [optimization approaches](references/optimization-tactics.md) to choose or

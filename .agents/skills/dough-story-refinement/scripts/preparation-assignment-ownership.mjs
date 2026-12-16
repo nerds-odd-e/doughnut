@@ -8,7 +8,7 @@
 // that workspace is lost, a developer addresses the assignment instead by its
 // profile path and allocation (preparation-assignment-lost-workspace.mjs).
 import { dirname, join } from "node:path";
-import { agentIdentity } from "../../dough-product-backlog/scripts/product-backlog-agent-profile.mjs";
+import { agentIdentity } from "../../dough-product-backlog/scripts/product-backlog-agent-identity.mjs";
 import {
   addedProfile,
   profileAllocation,

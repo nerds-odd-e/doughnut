@@ -50,7 +50,7 @@ export * from "./ci-proof-fragments.mjs";
 // What the command line says when given no command it knows.
 const USAGE = `usage: ci-proof-summary.mjs fragment
          (--outcomes <report> --unit case|file [--times <times>] | --playwright-record <record>)
-         [--by-file | --by-case [--case-file-suffix <suffix>]] --entry <entry>... --part <part> --of <parts>
+         [--by-file | --by-case [--case-file-suffix <suffix>]] --entry <entry>... [--source-root <path>] --part <part> --of <parts>
          (--attempt <run attempt> | --attempt-id <attempt id>) --revision <revision> --out <dir>
        ci-proof-summary.mjs summarize --fragments <dir> --expect <entry>=<parts>:case|file...
          --repository <owner/repo> (--run-id <run id> --attempt <run attempt> | --attempt-id <attempt id>)
@@ -98,6 +98,7 @@ function runFragment(argv) {
       "times",
       "unit",
       "case-file-suffix",
+      "source-root",
     ],
     multiple: ["entry"],
     flags: ["by-file", "by-case"],
@@ -127,6 +128,13 @@ function runFragment(argv) {
     ...attemptIdentity("fragment", values, { attempt: "attempt" }),
     revision: values.revision,
   };
+  const sourceRoot = values["source-root"];
+  if (
+    sourceRoot !== undefined &&
+    (values.outcomes === undefined || identity.entries.length !== 1)
+  ) {
+    throw new Error("--source-root requires --outcomes and one --entry");
+  }
   let fragments;
   if (values["playwright-record"] !== undefined) {
     for (const name of ["times", "unit"]) {
@@ -151,10 +159,18 @@ function runFragment(argv) {
       values.times === undefined
         ? undefined
         : readFileSync(values.times, "utf8");
-    fragments = fragmentsFromOutcomes(text, identity, times, {
+    const outcomesIdentity =
+      sourceRoot === undefined
+        ? identity
+        : { ...identity, entries: [sourceRoot] };
+    fragments = fragmentsFromOutcomes(text, outcomesIdentity, times, {
       ...byFile,
       unit,
     });
+    if (sourceRoot !== undefined) {
+      const [entry] = identity.entries;
+      fragments = fragments.map((value) => ({ ...value, entry, sourceRoot }));
+    }
   } else {
     throw new Error("--playwright-record or --outcomes is required");
   }

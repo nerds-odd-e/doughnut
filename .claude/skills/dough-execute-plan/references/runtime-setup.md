@@ -42,7 +42,9 @@ Observe one push-triggered CI check per execution. For an unsupported mode or
 failed provider setup, report the coverage gap and continue execution without
 claiming observation. A project's `integratedStateCompletion` setting can
 make a later successful snapshot eligible at
-[completion](ci-completion-wait.md#completion-command-and-receipt-mechanics).
+[completion](ci-completion-wait.md#completion-command-and-receipt-mechanics),
+and with `ciAdapter` its `ciPushExclusion` setting lets a revision the CI
+skipped inherit its nearest ancestor's attempt.
 
 Record the selected source and, for GitHub, the verified selector and any
 configured display name alongside the observer identity. Use the active plan

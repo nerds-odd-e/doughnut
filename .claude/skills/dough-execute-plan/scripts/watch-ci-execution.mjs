@@ -42,7 +42,8 @@ export async function watchCiExecution({
       "Execution CI observation requires a finite positive budget",
     );
 
-  const { adapter, workflow, integratedPolicy } = readCiConfiguration(root);
+  const { adapter, workflow, integratedPolicy, pushExclusion } =
+    readCiConfiguration(root);
   const observationAbort = new AbortController();
   const stopObservation = () => observationAbort.abort(signal?.reason);
   if (signal?.aborted) stopObservation();
@@ -59,6 +60,7 @@ export async function watchCiExecution({
         root,
         timeoutMs: adapterTimeoutMs,
         registeredRevisions,
+        pushExclusion,
       })
     : createGitHubAcquisition({
         repo,

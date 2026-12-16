@@ -76,11 +76,11 @@ Give the agent:
   report"; pass a known failure's attribution as diagnosis evidence, separate
   from the repair responsibility that policy assigns. For a diagnosis in
   [rounds](diagnosis-rounds.md), CI repair included, pass its record's path and
-  any existing record of the same failure. Proof the plan or
-  coordinator names is a minimum: require the agent to
-  [choose proof from the changed effect](../../dough-story-refinement/references/executable-proof.md#choose-proof-from-the-changed-effect),
-  including every suite it selects, even when the plan says wider suites
-  belong to CI.
+  any existing record of the same failure. In the brief, require the agent to
+  [choose proof from the changed effect](../../dough-story-refinement/references/executable-proof.md#choose-proof-from-the-changed-effect):
+  name proof for each known applicable row and require every suite the agent
+  selects, never offer one row's proof as an alternative to another's. Named
+  plan or coordinator proof is a minimum, even when the plan leaves wider suites to CI.
   At a reported overrun, return unfinished work and the clock's elapsed time. With
   replanning disabled, leave the incomplete attempt in place for the coordinator's
   overrun handling.

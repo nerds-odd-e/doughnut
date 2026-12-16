@@ -45,21 +45,15 @@ function recordedCoverage(directory, requestedSha, now = Date.now()) {
   };
 }
 
-// The recorded verdict and its effective evidence, whether observation still
-// runs. Undefined while no verdict is proved, including a cancelled attempt.
-export function recordedCompletion(directory, sha) {
-  let projection;
+// The recorded verdict, whether observation still runs. Undefined while no
+// verdict is proved, including a cancelled attempt.
+export function recordedVerdict(directory, sha) {
   try {
-    projection = recordedCoverage(directory, sha.toLowerCase());
+    return recordedCoverage(directory, sha.toLowerCase()).outcome?.verdict;
   } catch {
     return undefined;
   }
-  const { evidence, outcome } = projection;
-  return outcome?.verdict ? { verdict: outcome.verdict, evidence } : undefined;
 }
-
-export const recordedVerdict = (directory, sha) =>
-  recordedCompletion(directory, sha)?.verdict;
 
 function terminalObservation(directory) {
   const path = join(directory, "result.json");

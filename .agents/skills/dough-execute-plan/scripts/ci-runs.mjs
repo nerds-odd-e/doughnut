@@ -16,7 +16,7 @@ function assertExpectedWorkflowName(runs, workflow) {
     );
 }
 
-export function matchingCiRuns(runs, { branch, sha, workflow }) {
+function matchingCiRuns(runs, { branch, sha, workflow }) {
   assertExpectedWorkflowName(runs, workflow);
   return runs.filter(
     (run) =>

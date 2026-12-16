@@ -92,8 +92,11 @@ async function provenInterval(requested, workflowPath, { repoDir, listed }) {
 }
 
 // One poll's observer: the `inherited` evidence for an undiscovered
-// `revision`, or undefined. `policy` names the selected check and its push
-// context; an acquisition without one (a custom adapter) inherits nothing.
+// `revision`, or undefined. `policy` names the selected check, its push
+// context and, for an adapter's declaration, its published workflow; an
+// acquisition without one (an undeclared adapter) inherits nothing. A GitHub
+// run matches by its event; an adapter attempt only when the adapter names
+// the target branch, the check and the context.
 // `listCandidates()` lists this poll's runs and bounded target history;
 // `readCurrentAttempt(run)` reads a listed run's authoritative current
 // attempt, once per poll for every revision sharing that source. A read that
@@ -105,9 +108,10 @@ export function excludedRevisionObserver(
   const stopped = (error) =>
     error instanceof GitHubAcquisitionHeld || signal?.aborted;
   const workflowPath =
-    policy && !/^\d+$/.test(policy.check)
+    policy?.workflow ??
+    (policy && !/^\d+$/.test(policy.check)
       ? `.github/workflows/${policy.check}`
-      : undefined;
+      : undefined);
   const reads = new Map();
   const currentAttempt = (run) => {
     const key = String(run.databaseId);
@@ -123,8 +127,12 @@ export function excludedRevisionObserver(
     return reads.get(key);
   };
   const listed = async () =>
-    (await listCandidates()).filter(
-      (run) => run.event === policy.context && run.headBranch === branch,
+    (await listCandidates()).filter((run) =>
+      run.event === undefined
+        ? run.providerBranch === branch &&
+          run.check === policy.check &&
+          run.context === policy.context
+        : run.event === policy.context && run.headBranch === branch,
     );
 
   return async (revision, observedAt) => {
