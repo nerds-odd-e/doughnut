@@ -305,8 +305,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.0(canvas@3.2.3)(supports-color@8.1.1)
       got:
-        specifier: 16.3.1
-        version: 16.3.1
+        specifier: 16.3.2
+        version: 16.3.2
       hono:
         specifier: 4.13.23
         version: 4.13.23
@@ -3501,8 +3501,8 @@ packages:
     resolution: {integrity: sha512-6tfZ91bOr7bOXnK7PRDCGBLa1H4U080YHNaAQ2KsMGlLEzRbk44nsZF2E1IeRc3vtJHPVbKCYgdFbaGO2ljd8g==}
     engines: {node: '>=10.19.0'}
 
-  got@16.3.1:
-    resolution: {integrity: sha512-H3SyD3m+Fi6JFZumyYcoFsHBwQe0XJCjehROEK58rG9RYsKDjdAafvCuLJUCN8UkmeRSlGbm+ggO5s6pcMs75Q==}
+  got@16.3.2:
+    resolution: {integrity: sha512-EdhBdIVjgAKgNuzwlztWXtyPyqaRfN8SUioBJiODIZfBLzJRhFXEvP35Jl9Zk6R3iUxq9N+Y6mWEpRW0Jpd8RA==}
     engines: {node: '>=22'}
 
   graceful-fs@4.2.11:
@@ -9038,7 +9038,7 @@ snapshots:
       p-cancelable: 2.1.1
       responselike: 2.0.1
 
-  got@16.3.1:
+  got@16.3.2:
     dependencies:
       '@sindresorhus/is': 8.1.0
       byte-counter: 0.1.0
