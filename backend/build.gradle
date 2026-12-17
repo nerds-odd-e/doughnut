@@ -58,8 +58,8 @@ repositories {
 def jdkUnsafeMemoryAccessJvmArgs = ['--sun-misc-unsafe-memory-access=allow']
 
 dependencies {
-  implementation platform('com.google.cloud:libraries-bom:26.96.0')
-  implementation 'com.google.cloud:google-cloud-storage:2.81.0'
+  implementation platform('com.google.cloud:libraries-bom:26.97.0')
+  implementation 'com.google.cloud:google-cloud-storage'
   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
   implementation 'tools.jackson.datatype:jackson-datatype-hibernate7'
   implementation 'org.springframework.boot:spring-boot-starter-web'
