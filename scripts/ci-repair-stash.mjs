@@ -3,12 +3,12 @@ import { resolve } from 'node:path'
 import { flagValues } from '../.agents/skills/dough-execute-plan/scripts/ci-direct-entry.mjs'
 import { conflictPaths } from '../.agents/skills/dough-execute-plan/scripts/ci-repair-stash-applied.mjs'
 import {
+  dropExact,
   gitOutputOrNull,
   inventory,
   stashEntryByOid,
 } from '../.agents/skills/dough-execute-plan/scripts/ci-repair-stash-git.mjs'
 import {
-  dropRepairStash,
   restoreRepairStash,
   saveRepairStash,
 } from '../.agents/skills/dough-execute-plan/scripts/ci-repair-stash.mjs'
@@ -88,10 +88,20 @@ async function resolveRepair({ record: file, reviewedOid }) {
   return { record: file, ...result }
 }
 
+// Drops only the recorded OID's entry, never one whose last restore applied
+// nothing (that work exists only there).
+async function drop({ record: file }) {
+  const { checkout, oid, restore: lastRestore } = await readRecord(file)
+  if (lastRestore?.applied === 'none')
+    return { ok: false, record: file, oid, status: 'unapplied', selector: null }
+  const result = await dropExact(checkout, oid)
+  return { ok: result.status === 'dropped', record: file, oid, ...result }
+}
+
 const operations = new Map([
   ['save', saveRepairStash],
   ['restore', restore],
-  ['drop', dropRepairStash],
+  ['drop', drop],
   ['resolve', resolveRepair],
 ])
 
