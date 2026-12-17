@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "donut-test-fixtures": "workspace:*",
     "esbuild": "0.28.2",
     "ink": "8.0.0",
