@@ -77,7 +77,7 @@
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.47",
     "vue-router": "5.7.1",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.2"
   },
   "overrides": {
     "quill": "npm:@dotwee/quill@2.0.9"
