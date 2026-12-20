@@ -183,7 +183,7 @@ settings:
 
 overrides:
   '@anev/ts-mountebank>superagent': '>=10.3.0'
-  '@hono/node-server': 2.1.13
+  '@hono/node-server': '>=2.1.6 <3'
   '@isaacs/brace-expansion': '>=5.0.5'
   '@tootallnate/once': '>=3.0.1'
   '@xmldom/xmldom': '>=0.9.12'
@@ -211,6 +211,7 @@ overrides:
   formidable: '>=3.5.3'
   glob: '>=14.0.6'
   handlebars: '>=4.7.9'
+  hono: '>=4.13.16 <5'
   http-cache-semantics: '>=4.3.0'
   idna: '>=3.15'
   immutable: '>=5.1.5'
@@ -272,9 +273,6 @@ importers:
       '@hey-api/openapi-ts':
         specifier: 0.99.0
         version: 0.99.0(typescript@6.0.3)
-      '@hono/node-server':
-        specifier: 2.1.13
-        version: 2.1.13(hono@4.13.23)
       '@mbtest/mountebank':
         specifier: 2.10.0
         version: 2.10.0(supports-color@8.1.1)
@@ -311,9 +309,6 @@ importers:
       got:
         specifier: 16.3.2
         version: 16.3.2
-      hono:
-        specifier: 4.13.23
-        version: 4.13.23
       npm-run-all2:
         specifier: 9.1.0
         version: 9.1.0
@@ -1267,7 +1262,7 @@ packages:
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
     engines: {node: '>=20'}
     peerDependencies:
-      hono: ^4 || ^5.0.0-0
+      hono: '>=4.13.16 <5'
 
   '@inkjs/ui@2.0.0':
     resolution: {integrity: sha512-5+8fJmwtF9UvikzLfph9sA+LS+l37Ij/szQltkuXLOAXwNkBX9innfzh4pLGXIB59vKEQUtc6D4qGvhD7h3pAg==}
