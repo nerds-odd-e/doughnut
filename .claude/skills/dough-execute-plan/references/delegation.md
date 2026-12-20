@@ -111,6 +111,20 @@ Give the agent:
   done, refactor pass, or selective formatting.
 - The [CI pause and resume contract](ci-monitor.md#pause-and-resume-writers).
 
+For a Cursor implementation Task whose brief already carries the checkout and
+branch, the slice, its promises, the proof command, the failure policy, and
+the return format, copy this sentence into that brief: "This brief is complete
+for the start, so start from it, leave `dough-execute-plan/SKILL.md` unread,
+read the files this brief names, including the role convention it names, and
+if the checkout and branch, the slice, its promises, a literal proof command,
+the failure policy, or the return format is absent, or the checkout differs
+from this brief, return that gap and leave the slice unstarted without
+editing the checkout." Copy that
+same sentence into a later implementation Task that is itself a complete brief
+for remaining slice work. Leave resume-versus-replacement, source-only review,
+and refactor instructions as they are. Leave Codex and Claude Code handoffs
+unchanged.
+
 ## Own verification to its terminal result
 
 The agent that starts a required verification owns that command through its
