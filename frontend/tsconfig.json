@@ -42,7 +42,8 @@
     "tests/**/*.vue",
     "vite.config.ts",
     "vitest.config.ts",
-    "orchestratorGcReporter.ts"
+    "orchestratorGcReporter.ts",
+    "vitestTesterFrame.ts"
   ],
   "exclude": [
     "node_modules",

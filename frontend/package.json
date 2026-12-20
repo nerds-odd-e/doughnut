@@ -58,7 +58,7 @@
     "marked": "18.4.2",
     "optionator": "^0.9.4",
     "pdfjs-dist": "6.5.438",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "sass": "1.109.0",
     "storybook": "11.0.6",
     "tailwindcss": "4.3.5",
@@ -76,8 +76,8 @@
     "vitest-dom": "^0.1.1",
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.47",
-    "vue-router": "5.7.1",
-    "vue-tsc": "3.4.2"
+    "vue-router": "5.7.5",
+    "vue-tsc": "3.4.3"
   },
   "overrides": {
     "quill": "npm:@dotwee/quill@2.0.9"

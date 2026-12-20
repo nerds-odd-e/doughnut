@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config"
 import tailwindcss from "@tailwindcss/vite"
 import vue from "@vitejs/plugin-vue"
 import vueJsx from "@vitejs/plugin-vue-jsx"
-import { playwright } from "@vitest/browser-playwright"
+import { playwrightWithTesterFrame } from "./vitestTesterFrame.ts"
 import AutoImport from "unplugin-auto-import/vite"
 import Components from "unplugin-vue-components/vite"
 import Inspector from "unplugin-vue-inspector/vite"
@@ -116,7 +116,7 @@ const config = defineConfig({
     browser: {
       enabled: true,
       headless: true,
-      provider: playwright(),
+      provider: playwrightWithTesterFrame(),
       screenshotDirectory: "vitest-test-results",
       instances: [
         { browser: "chromium" },
@@ -126,7 +126,9 @@ const config = defineConfig({
           name: "chromium-touch",
           include: [touchSpecs],
           exclude: testExcludes,
-          provider: playwright({ contextOptions: { hasTouch: true } }),
+          provider: playwrightWithTesterFrame({
+            contextOptions: { hasTouch: true },
+          }),
         },
       ],
     },
