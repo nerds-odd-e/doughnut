@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@lucide/vue": "1.92.0",
+    "@lucide/vue": "1.94.0",
     "@storybook/addon-docs": "11.0.6",
     "@storybook/vue3": "11.0.6",
     "@storybook/vue3-vite": "11.0.6",
@@ -59,7 +59,7 @@
     "optionator": "^0.9.4",
     "pdfjs-dist": "6.5.438",
     "playwright": "1.66.1",
-    "sass": "1.109.0",
+    "sass": "2.1.0",
     "storybook": "11.0.6",
     "tailwindcss": "4.3.5",
     "terser": "5.51.4",
