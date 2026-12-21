@@ -59,7 +59,7 @@
     "optionator": "^0.9.4",
     "pdfjs-dist": "6.5.438",
     "playwright": "1.66.1",
-    "sass": "2.1.0",
+    "sass": "2.2.0",
     "storybook": "11.0.7",
     "tailwindcss": "4.3.5",
     "terser": "5.51.4",
