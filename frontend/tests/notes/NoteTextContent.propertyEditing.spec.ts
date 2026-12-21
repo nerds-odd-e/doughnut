@@ -6,6 +6,7 @@ import {
 import { cleanup, screen } from "@testing-library/vue"
 import { flushPromises } from "@vue/test-utils"
 import { afterEach, beforeEach, expect, it } from "vitest"
+import { userEvent } from "vitest/browser"
 import makeMe from "donut-test-fixtures/makeMe"
 import {
   mockSdkService,
@@ -60,11 +61,8 @@ async function nameProperty(oldKey: string, newKey: string) {
   const input = propertyRow(oldKey).querySelector<HTMLInputElement>(
     '[data-testid="rich-note-property-row-key-input"]'
   )!
-  input.focus()
-  input.value = newKey
-  input.dispatchEvent(new Event("input", { bubbles: true }))
-  await flushPromises()
-  input.blur()
+  await userEvent.fill(input, newKey)
+  await userEvent.click(screen.getByText("Properties", { selector: "h4" }))
   await flushPromises()
 }
 
