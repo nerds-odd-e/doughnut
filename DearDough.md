@@ -4,7 +4,7 @@ Shared findings reviewed 2026-11-13 (Asia/Singapore). The linked catalog records
 own the occurrence evidence and current responses. See the [watch list](https://github.com/terryyin/open-dough/blob/main/docs/maintainer/near-term-watch-list.md)
 and [Donut’s project findings](DonutRetrospectiveFindings.md) for their separate records.
 
-- Highest allocated local number: 518. Removed numbers are never reused.
+- Highest allocated local number: 521. Removed numbers are never reused.
 - Shared-feedback compaction (2026-11-15): [exact post-local source](https://github.com/nerds-odd-e/doughnut/blob/5170deb585edd20cfdecf2e609dea9ae3a5a6e55/DearDough.md) and [retained catalog evidence](https://github.com/terryyin/open-dough/tree/5da5acc11ab3aa58fba24425a5d41213d23ad7b1/docs/maintainer/findings).
 - [Full pre-compaction source and earlier recovery locators](https://github.com/nerds-odd-e/doughnut/blob/0436d21c6e59f75157ab29394e273f8af02fe3f9/DearDough.md).
 - [Open Dough catalog at evidence retention](https://github.com/terryyin/open-dough/tree/784bf7f574cda84eefe505142262e58d42be6cf4/docs/maintainer/findings).
@@ -744,3 +744,48 @@ Former local code: DD-518.
 
 [Account and evidence at ODF-059](https://github.com/terryyin/open-dough/blob/dcd394e7534f5983b69531653f4b8dd26a64a36f/docs/maintainer/findings/ODF-059.md#evidence-2026-11-30-doughnut-dd-518).
 Source recovery: `78fa494b1a5701857b8530caf26471b084da0148:DearDough.md`.
+
+## DD-519 — The cached Cypress app would not launch at its cache path, so a slice's E2E proof could not start
+
+Other — a machine-level launch stall with no established cause. Donut's local E2E toolchain owns the facet; the process effect is a slice returned without its required E2E proof.
+
+### Occurrences
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+  - Timestamp: 2026-12-22T10:05Z (approximate; from the session's run records `s1-e2e-1` to `s1-e2e-3`)
+  - Tool: Claude Code
+  - Model: claude-fable-5-2
+  - Open Dough release: 0.3.125 (execution checkout)
+  - Evidence: run records `s1-e2e-1`, `s1-e2e-2`, `s1-cypress-verify-1`, `s1-cypress-verify-2`, `s1-e2e-3` in the retired worktree's evidence folder; coordinator diagnosis in the session transcript.
+  - Observed effect: `cypress verify` for 16.5.1 timed out four times for the implementer, who returned slice 1 with its E2E scenario unexecuted. The app at `~/Library/Caches/Cypress/16.5.1/Cypress.app` first failed `codesign --verify` ("a sealed resource is missing or invalid"). After `cypress install --force` the signature verified and Gatekeeper accepted it, but the process still stalled at `_dyld_start` with no output. A copy of the same app at another path launched in 5 seconds; moving that copy into the cache path launched in 2 seconds, and the feature then passed 12 of 12.
+  - Inference: The stall followed the path or its files, not the binary's content. No system log was readable from the session, so the cause stays unknown. Version 16.5.1 had been in the cache since 2026-12-11 without a verification record, so no local E2E run had started with it before.
+
+## DD-520 — A plan named an already-oversized test file as proof home without a reorganization decision
+
+Concrete defect — the execution guidance asks the brief to carry a settled reorganization decision when delegated work expects to edit a file already over the file-size check. The plan's proof table named `NoteRealmServiceTest` (269 lines at the Take) for three slices, and neither the plan nor the coordinator's first brief carried a decision. Related: [ODF-516](#dd-495--the-plans-file-size-premise-skipped-a-document-the-story-edits).
+
+### Occurrences
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+  - Timestamp: 2026-12-22T10:20Z (approximate; refactor pass return)
+  - Tool: Claude Code
+  - Model: claude-fable-5-2
+  - Open Dough release: 0.3.125 (execution checkout)
+  - Evidence: plan 119 proof table at `1316c7a248`; refactor pass return ending `## REFACTOR JIDOKA STOP`; the split in `8d7c38986e` (`NoteRealmReferenceEntryTest.java`).
+  - Observed effect: The implementer added 69 lines to the file (338 lines). The refactor pass stopped for a missing decision; the coordinator decided the seam (reference-entry tests to their own class) and resumed the same agent, which cost one extra round and a backend rerun. The new class then reached 245 of 250 lines by slice 3.
+  - Inference: Checking the line counts of the proof-table files at planning or before the first brief would have carried the decision in the brief.
+
+## DD-521 — A non-ASCII character in an API description came out garbled in the generated API files
+
+Other — Donut's API generation owns the facet; the process effect is one extra generation and a constraint on later descriptions. Cause not investigated.
+
+### Occurrences
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+  - Timestamp: 2026-12-22T11:00Z (approximate; slice 3 run records)
+  - Tool: Claude Code
+  - Model: claude-fable-5-2
+  - Open Dough release: 0.3.125 (execution checkout)
+  - Evidence: run records `s3-generate`, `s3-backend`, `s3-generate-2`, `s3-backend-2`; description text in `677ac48345` (`NoteReferenceEntry.excerpt`).
+  - Observed effect: A `@Schema` description containing "…" was written by `pnpm generateTypeScript` as `â¦` into `open_api_docs.yaml` and `types.gen.ts`. The implementer reworded to "an ellipsis" and regenerated. The committed spec held no non-ASCII text before, so the two descriptions of the excerpt stay ASCII.
+  - Inference: The generation path probably reads or writes the OpenAPI document in a non-UTF-8 charset; unverified.
