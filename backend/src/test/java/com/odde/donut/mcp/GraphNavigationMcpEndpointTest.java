@@ -91,6 +91,26 @@ class GraphNavigationMcpEndpointTest extends McpEndpointTestBase {
     assertRoundTrip(inbound.get(2).get("link").asString(), relationContent);
   }
 
+  @Test
+  void inboundReferenceCarriesTheLineOfTheReferringNotesBodyLink() throws Exception {
+    JsonNode inbound = graph(FOCUS_PATH).at("/focusNote/inboundReferences");
+
+    assertThat(
+        inboundReferenceFrom(inbound, INBOUND_PATH).get("referrerExcerpt").asString(),
+        equalTo("Inbound target links to [[" + FOCUS_PATH + "]]."));
+  }
+
+  @Test
+  void inboundReferenceOfAPropertyOnlyLinkOmitsTheExcerpt() throws Exception {
+    Note source = makeMe.aNote("Source").notebook(notebook).please();
+    makeMe.authorReferencingContent(source, "---\nsee also: \"[[" + FOCUS_PATH + "]]\"\n---\n");
+
+    JsonNode inbound = graph(FOCUS_PATH).at("/focusNote/inboundReferences");
+
+    assertThat(
+        inboundReferenceFrom(inbound, "Engineering:Source").has("referrerExcerpt"), is(false));
+  }
+
   @ParameterizedTest
   @CsvSource({
     "Outgoing target, outgoing",
@@ -119,6 +139,16 @@ class GraphNavigationMcpEndpointTest extends McpEndpointTestBase {
       assertThat(wiki, equalTo("[[" + expected.get(i) + "]]"));
       assertRoundTrip(wiki, i == 0 ? focusContent : content);
     }
+  }
+
+  private JsonNode inboundReferenceFrom(JsonNode inboundReferences, String referrerPath) {
+    for (JsonNode reference : inboundReferences) {
+      if (reference.get("link").asString().equals("[[" + referrerPath + "]]")) {
+        return reference;
+      }
+    }
+    throw new AssertionError(
+        "No inbound reference from " + referrerPath + " in " + inboundReferences);
   }
 
   private void assertRoundTrip(String wiki, String content) throws Exception {

@@ -1252,6 +1252,10 @@ export type FocusContextInboundReference = {
      * Distinct property types (key without numeric suffix), in authored order, of the referring note's own properties that link to the focus note. Omitted when none.
      */
     referrerPropertyTypes?: Array<string>;
+    /**
+     * The referring note's first body link to the focus note with the authored text of its line around it: at most 30 characters a side, an ellipsis where cut. Omitted when its body holds no such link or that line holds no letters or digits besides the link.
+     */
+    referrerExcerpt?: string;
 };
 
 export type FocusContextNote = {

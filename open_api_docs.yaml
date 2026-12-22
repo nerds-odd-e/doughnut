@@ -6329,6 +6329,12 @@ components:
             \ note. Omitted when none."
           items:
             type: string
+        referrerExcerpt:
+          type: string
+          description: "The referring note's first body link to the focus note with\
+            \ the authored text of its line around it: at most 30 characters a side,\
+            \ an ellipsis where cut. Omitted when its body holds no such link or that\
+            \ line holds no letters or digits besides the link."
     FocusContextNote:
       type: object
       properties:

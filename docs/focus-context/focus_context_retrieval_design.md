@@ -29,13 +29,13 @@ Notes dedupe by internal id within each wiki depth: first proposal wins when the
 
 When a `sampleSeed` is provided in `RetrievalConfig`, **inbound wiki reference** candidates for focus context are ordered deterministically in SQL (CRC32-based on referrer id and seed) before the cap is applied—repeatable across runs, not an in-memory Java shuffle of the full referrer list. Without a seed, the lowest referrer **id** order is used up to the cap.
 
-The focus note's flat `inboundReferences` list (no token cost) is also capped at **20** using the same id- or seed-ordered capped query.
+The focus note's flat `inboundReferences` list (no token cost) is also capped at **20** using the same id- or seed-ordered capped query. Each entry's `referrerExcerpt` is outside the content token budget: the budget counts note `content` only.
 
 For **folder siblings**, an anchor at wiki depth `d` uses `sampleCapAtGraphDepth(d + 1)` (same depth as related notes emitted from that anchor). The focus note's `sampleSiblings` URI list uses `sampleCapAtGraphDepth(1)`. Peers are loaded from the database already capped to that limit: without a seed they are the lowest **id** in the same folder or notebook root (after excluding the anchor, focus note, and wiki-claimed notes); with a seed they follow a deterministic **CRC32(id, seed)** order for the same exclusions—repeatable across runs, but not the same ordering as an in-memory Java shuffle of the full peer list.
 
 ## API shape (`FocusContextResult`)
 
-- `focusNote` — `portablePath`, `notebook`, `title`, `folderPath`, `depth`, `outgoingLinks` and `sampleSiblings` (wiki-style URI strings), `inboundReferences` (entries of `link`, the wiki-style URI string of the referring note, and `referrerPropertyTypes`, the distinct property types, in authored key order, of the referring note's own properties whose values hold a link to the focus note, read from its frontmatter; a relationship note's `type`, `relation`, `source` and `target` give none; omitted when none), `content`, `contentTruncated`, optional `createdAt`.
+- `focusNote` — `portablePath`, `notebook`, `title`, `folderPath`, `depth`, `outgoingLinks` and `sampleSiblings` (wiki-style URI strings), `inboundReferences` (entries of `link`, the wiki-style URI string of the referring note, and `referrerPropertyTypes`, the distinct property types, in authored key order, of the referring note's own properties whose values hold a link to the focus note, read from its frontmatter; a relationship note's `type`, `relation`, `source` and `target` give none; omitted when none; and `referrerExcerpt`, the referring note's first body link to the focus note with the authored text of its line around it, at most 30 characters a side with "…" where cut; omitted when its body holds no such link or that line holds no letters or digits besides the link), `content`, `contentTruncated`, optional `createdAt`.
 - `relatedNotes` — Same core fields plus `depth`, `retrievalPath` (wiki URI chain), `createdAt`, `content`, `contentTruncated`.
 
 Both note projections carry a qualified `portablePath` that can be passed unchanged

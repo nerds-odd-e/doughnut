@@ -101,7 +101,9 @@ public class FocusContextRetrievalService {
             .stream()
             .map(inbound ->
                 FocusContextInboundReference.of(
-                    wikiUri.of(inbound.referrer(), viewer), inbound.propertyTypes()))
+                    wikiUri.of(inbound.referrer(), viewer),
+                    inbound.propertyTypes(),
+                    inbound.excerpt()))
             .toList();
     int focusContentTokens = ApproximateUtf8TokenBudget.estimateApproxTokens(focusDetails);
     int relatedTotalBudget = Math.max(0, combinedContentBudget - focusContentTokens);

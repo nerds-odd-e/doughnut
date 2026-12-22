@@ -71,9 +71,42 @@ class NoteControllerGraphTests extends ControllerTestBase {
   }
 
   @Test
+  void inboundReferenceCarriesTheLineOfTheReferringNotesBodyLink()
+      throws UnexpectedNoAccessRightException {
+    assertThat(
+        inboundReferenceFromNoteAuthored("See [[Root]].").referrerExcerpt(),
+        equalTo("See [[Root]]."));
+  }
+
+  @Test
+  void inboundReferenceCarriesBothThePropertyTypesAndTheLineOfTheBodyLink()
+      throws UnexpectedNoAccessRightException {
+    FocusContextInboundReference inbound =
+        inboundReferenceFromNoteAuthored(
+            "---\nprerequisite: \"[[Root]]\"\n---\nLearn [[Root]] first.");
+
+    assertThat(inbound.referrerExcerpt(), equalTo("Learn [[Root]] first."));
+    assertThat(inbound.referrerPropertyTypes(), contains("prerequisite"));
+  }
+
+  @Test
+  void inboundReferenceOfAPropertyOnlyLinkHasNoExcerpt() throws UnexpectedNoAccessRightException {
+    assertThat(
+        inboundReferenceFromNoteAuthored("---\nsee also: \"[[Root]]\"\n---\n").referrerExcerpt(),
+        nullValue());
+  }
+
+  @Test
   void shouldNotAllowAccessToUnauthorizedNotes() {
     Note unauthorizedNote = makeMe.aNote().notebookOwnedBy(makeMe.aUser().please()).please();
     assertThrows(
         UnexpectedNoAccessRightException.class, () -> controller.getGraph(unauthorizedNote, 5000));
+  }
+
+  private FocusContextInboundReference inboundReferenceFromNoteAuthored(String content)
+      throws UnexpectedNoAccessRightException {
+    Note referrer = makeMe.aNote("Referrer").underSameNotebookAs(rootNote).please();
+    makeMe.authorReferencingContent(referrer, content);
+    return controller.getGraph(rootNote, 5000).getFocusNote().getInboundReferences().getFirst();
   }
 }

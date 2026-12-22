@@ -118,7 +118,7 @@ whole description (the cut and the omission rule) with one API regeneration.
 ### 4. Retrieval references carry the excerpt
 
 Type: Behavior
-Status: planned
+Status: done
 Proof: story examples 1 and 6 on both retrieval routes.
 
 Behavior: Other's body has `See [[Target]].` → an assistant calls
@@ -160,6 +160,16 @@ Disposition: no user cost "the authored words around that link": the card shows 
 Reported: slice 3 — "a second link on the same line counts as text outside the link, so `- [[Target]] [[Other]]` keeps its excerpt."
 Story clause: "When the line holds no letters or digits besides the link"
 Disposition: no user cost "the authored words around that link": the other link's letters are letters besides the link, so the story's rule keeps the excerpt (`AuthoredNoteReferences.excerptOfFirstBodyLink` reads all line text outside the first link); the card and the response then show which other note stands beside the target, which the target's own title does not say.
+
+### G7. The HTTP graph route's omission is observed on the response object
+Reported: slice 4 — "HTTP omission is observed as a null DTO value, not as absent JSON."
+Story clause: "A reference whose referring note links only from a property carries no excerpt"
+Disposition: proved by slice 4: `GraphNavigationMcpEndpointTest.inboundReferenceOfAPropertyOnlyLinkOmitsTheExcerpt` observes the field absent in JSON; `GET /notes/{id}/graph` serializes the same `FocusContextInboundReference` record, whose class-level `@JsonInclude(NON_NULL)` omits the null that `NoteControllerGraphTests.inboundReferenceOfAPropertyOnlyLinkHasNoExcerpt` observes.
+
+### G8. Property and body together is observed on one retrieval route
+Reported: slice 4 — "Example 6 is proved on the HTTP route only"
+Story clause: "the retrieval entry carries both"
+Disposition: proved by slice 4: `NoteControllerGraphTests.inboundReferenceCarriesBothThePropertyTypesAndTheLineOfTheBodyLink`; both routes return the entries `FocusContextRetrievalService` builds with `FocusContextInboundReference.of(link, propertyTypes, excerpt)`, and the `get_note_graph` test observes an excerpt and property types from that same builder.
 
 ## Current decisions
 
