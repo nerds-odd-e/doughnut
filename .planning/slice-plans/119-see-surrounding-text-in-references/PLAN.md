@@ -93,7 +93,7 @@ the link is shown until slice 3.
 ### 2. Long lines are cut around the link
 
 Type: Behavior
-Status: planned
+Status: done
 Proof: story example 2.
 
 Behavior: a body line has 100 characters before `[[Target|the verb]]` and 100
@@ -110,6 +110,10 @@ Proof: story example 5.
 Behavior: Source's first body link to Target is the line `- [[Target]]` → the
 reference has no excerpt, on the card and in the response. A line with any
 letter or digit outside the link keeps its excerpt.
+
+Carried from slice 2's refactor pass: the `excerpt` description on
+`NoteReferenceEntry` still says "the authored line"; this slice corrects the
+whole description (the cut and the omission rule) with one API regeneration.
 
 ### 4. Retrieval references carry the excerpt
 
@@ -130,12 +134,12 @@ excerpts are outside the content token budget.
 ### G1. Excerpt of a link whose markup spans a line break
 Reported: slice 1 — "a link whose markup spans a line break yields only the line where it starts."
 Story clause: "with the link itself complete"
-Disposition: receiving slice 2
+Disposition: proved by slice 2: `NoteRealmReferenceEntryTest.Excerpt.keeps_complete_a_link_whose_markup_spans_a_line_break`
 
 ### G2. Lines are shown whole
 Reported: slice 1 — "Interims as planned: whole lines (slice 2)"
 Story clause: "at most 30 characters on each side"
-Disposition: receiving slice 2
+Disposition: proved by slice 2: `NoteRealmReferenceEntryTest.Excerpt` cases `cuts_a_long_line_to_30_characters_on_each_side_of_the_link`, `keeps_whole_a_side_of_30_characters_beside_a_cut_side` and `counts_a_surrogate_pair_as_one_character_and_never_splits_it`
 
 ### G3. A line holding only the link still gets an excerpt
 Reported: slice 1 — "link-only lines still get an excerpt (slice 3)"
@@ -146,6 +150,11 @@ Disposition: receiving slice 3
 Reported: slice 1 — "a `\r\n` line would keep its `\r` in the excerpt"
 Story clause: "The excerpt is the authored text unchanged"
 Disposition: no user cost "the authored words around that link": the carriage return is authored whitespace at the end of the excerpt; the card's paragraph collapses it when rendered (`Card.vue`), and the response carries it as one whitespace character after the words, so the reader and the assistant see the same words either way.
+
+### G5. A link spanning a line break carries the line break in its excerpt
+Reported: slice 2 — "The excerpt of a link spanning a line break carries that line break inside the link (authored text unchanged). How the card renders it was not observed in a browser."
+Story clause: "The excerpt is the authored text unchanged"
+Disposition: no user cost "the authored words around that link": the card shows the excerpt as text in a paragraph (`Card.vue`, `data-reference-excerpt`), where a line break is collapsed to a space, so the reader sees the same words; the response carries the authored characters.
 
 ## Current decisions
 

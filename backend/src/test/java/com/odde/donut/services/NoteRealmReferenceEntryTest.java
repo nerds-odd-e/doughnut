@@ -179,6 +179,39 @@ class NoteRealmReferenceEntryTest extends SpringTestBase {
     }
 
     @Test
+    void cuts_a_long_line_to_30_characters_on_each_side_of_the_link() {
+      String link = "[[Target|the verb]]";
+
+      assertThat(
+          excerptOnReferenceTo(
+              target, "a".repeat(70) + "b".repeat(30) + link + "c".repeat(30) + "d".repeat(70)),
+          equalTo("…" + "b".repeat(30) + link + "c".repeat(30) + "…"));
+    }
+
+    @Test
+    void keeps_whole_a_side_of_30_characters_beside_a_cut_side() {
+      assertThat(
+          excerptOnReferenceTo(target, "b".repeat(30) + "[[Target]]" + "c".repeat(31)),
+          equalTo("b".repeat(30) + "[[Target]]" + "c".repeat(30) + "…"));
+    }
+
+    @Test
+    void counts_a_surrogate_pair_as_one_character_and_never_splits_it() {
+      String thirty = "😀".repeat(30);
+
+      assertThat(
+          excerptOnReferenceTo(target, "x😀" + thirty + "[[Target]]" + thirty + "😀x"),
+          equalTo("…" + thirty + "[[Target]]" + thirty + "…"));
+    }
+
+    @Test
+    void keeps_complete_a_link_whose_markup_spans_a_line_break() {
+      assertThat(
+          excerptOnReferenceTo(target, "Intro.\nRead [[Target|shown\ntext]] next.\nOutro.\n"),
+          equalTo("Read [[Target|shown\ntext]] next."));
+    }
+
+    @Test
     void accompanies_the_property_type_when_property_and_body_both_link() {
       sourceAuthoring("---\nprerequisite: \"[[Target]]\"\n---\nLearn [[Target]] first.\n");
 

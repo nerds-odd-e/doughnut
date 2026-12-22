@@ -86,10 +86,13 @@ public final class AuthoredNoteReferences {
         .orElse(List.of());
   }
 
+  private static final int EXCERPT_SIDE_CHARACTERS = 30;
+
   /**
-   * The body line, authored text unchanged, of the first body link whose {@link
-   * AuthoredNoteReference#sourceLocalKey()} is in {@code sourceLocalKeys}; empty when the body
-   * holds no such link.
+   * The complete first body link whose {@link AuthoredNoteReference#sourceLocalKey()} is in {@code
+   * sourceLocalKeys}, with the authored text of its line on each side: at most {@value
+   * #EXCERPT_SIDE_CHARACTERS} characters (code points) a side, "…" where a side was cut. Empty when
+   * the body holds no such link.
    */
   public static Optional<String> excerptOfFirstBodyLink(
       String content, Set<String> sourceLocalKeys, CanonicalDonutOrigin canonicalOrigin) {
@@ -98,10 +101,27 @@ public final class AuthoredNoteReferences {
         .filter(hit -> sourceLocalKeys.contains(hit.ref().sourceLocalKey()))
         .findFirst()
         .map(hit -> {
-          int lineEnd = body.indexOf('\n', hit.start());
-          return body.substring(
-              body.lastIndexOf('\n', hit.start()) + 1, lineEnd < 0 ? body.length() : lineEnd);
+          int lineEnd = body.indexOf('\n', hit.end());
+          String before = body.substring(body.lastIndexOf('\n', hit.start()) + 1, hit.start());
+          String after = body.substring(hit.end(), lineEnd < 0 ? body.length() : lineEnd);
+          return lastCharactersOf(before)
+              + body.substring(hit.start(), hit.end())
+              + firstCharactersOf(after);
         });
+  }
+
+  private static String lastCharactersOf(String text) {
+    if (text.codePointCount(0, text.length()) <= EXCERPT_SIDE_CHARACTERS) {
+      return text;
+    }
+    return "…" + text.substring(text.offsetByCodePoints(text.length(), -EXCERPT_SIDE_CHARACTERS));
+  }
+
+  private static String firstCharactersOf(String text) {
+    if (text.codePointCount(0, text.length()) <= EXCERPT_SIDE_CHARACTERS) {
+      return text;
+    }
+    return text.substring(0, text.offsetByCodePoints(0, EXCERPT_SIDE_CHARACTERS)) + "…";
   }
 
   /** Wiki Portable-path authored inners only, in first-occurrence unique order. */
@@ -122,9 +142,9 @@ public final class AuthoredNoteReferences {
     return hitsIn(markdown, canonicalOrigin).stream().map(Hit::ref).toList();
   }
 
-  private record Hit(int start, AuthoredNoteReference ref) {}
+  private record Hit(int start, int end, AuthoredNoteReference ref) {}
 
-  /** Wiki and note-ID links of {@code markdown} with their start positions, in document order. */
+  /** Wiki and note-ID links of {@code markdown} with their positions, in document order. */
   private static List<Hit> hitsIn(String markdown, CanonicalDonutOrigin canonicalOrigin) {
     if (markdown == null || markdown.isEmpty()) {
       return List.of();
@@ -137,13 +157,14 @@ public final class AuthoredNoteReferences {
         hits.add(
             new Hit(
                 wiki.start(),
+                wiki.end(),
                 AuthoredNoteReference.WikiPortablePathTarget.fromAuthoredInner(inner)));
       }
     }
     Matcher md = NoteIdUrl.MARKDOWN_LINK.matcher(markdown);
     while (md.find()) {
       NoteIdUrl.fromMarkdownLinkMatch(md.group(), md.group(1), md.group(2), canonicalOrigin)
-          .ifPresent(url -> hits.add(new Hit(md.start(), url)));
+          .ifPresent(url -> hits.add(new Hit(md.start(), md.end(), url)));
     }
     hits.sort(Comparator.comparingInt(Hit::start));
     return hits;

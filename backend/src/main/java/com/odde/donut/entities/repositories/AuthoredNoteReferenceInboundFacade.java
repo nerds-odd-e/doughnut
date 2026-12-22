@@ -73,8 +73,8 @@ public class AuthoredNoteReferenceInboundFacade {
    * references (wiki and/or note-ID URL) that all resolve to the same target. {@code propertyTypes}
    * are the distinct {@link PropertyKeyNaming#propertyType property types} (authored order) of the
    * referrer's properties whose values hold one of those references, read from its content by
-   * {@link AuthoredNoteReferences#propertyTypesHolding}. {@code excerpt} is the body line of the
-   * first of those references in the referrer's body, read by {@link
+   * {@link AuthoredNoteReferences#propertyTypesHolding}. {@code excerpt} is the first of those
+   * references in the referrer's body with the text around it, read by {@link
    * AuthoredNoteReferences#excerptOfFirstBodyLink}.
    */
   public record InboundReference(
