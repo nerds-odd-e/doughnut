@@ -92,7 +92,8 @@ public final class AuthoredNoteReferences {
    * The complete first body link whose {@link AuthoredNoteReference#sourceLocalKey()} is in {@code
    * sourceLocalKeys}, with the authored text of its line on each side: at most {@value
    * #EXCERPT_SIDE_CHARACTERS} characters (code points) a side, "…" where a side was cut. Empty when
-   * the body holds no such link.
+   * the body holds no such link, or when the whole text of that line outside the link holds no
+   * letter or digit.
    */
   public static Optional<String> excerptOfFirstBodyLink(
       String content, Set<String> sourceLocalKeys, CanonicalDonutOrigin canonicalOrigin) {
@@ -100,13 +101,17 @@ public final class AuthoredNoteReferences {
     return hitsIn(body, canonicalOrigin).stream()
         .filter(hit -> sourceLocalKeys.contains(hit.ref().sourceLocalKey()))
         .findFirst()
-        .map(hit -> {
+        .flatMap(hit -> {
           int lineEnd = body.indexOf('\n', hit.end());
           String before = body.substring(body.lastIndexOf('\n', hit.start()) + 1, hit.start());
           String after = body.substring(hit.end(), lineEnd < 0 ? body.length() : lineEnd);
-          return lastCharactersOf(before)
-              + body.substring(hit.start(), hit.end())
-              + firstCharactersOf(after);
+          if ((before + after).codePoints().noneMatch(Character::isLetterOrDigit)) {
+            return Optional.empty();
+          }
+          return Optional.of(
+              lastCharactersOf(before)
+                  + body.substring(hit.start(), hit.end())
+                  + firstCharactersOf(after));
         });
   }
 

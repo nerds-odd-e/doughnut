@@ -16,6 +16,8 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 
 /** What a References entry of {@link NoteRealmService#build} carries about its referring note. */
@@ -225,6 +227,19 @@ class NoteRealmReferenceEntryTest extends SpringTestBase {
       assertThat(
           excerptOnReferenceTo(target, "---\nprerequisite: \"[[Target]]\"\n---\nSource body.\n"),
           nullValue());
+    }
+
+    @Test
+    void is_absent_when_the_line_of_the_first_body_link_holds_only_the_link() {
+      assertThat(
+          excerptOnReferenceTo(target, "## Synonyms\n- [[Target]]\nAlso [[Target]] here.\n"),
+          nullValue());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"- see [[Target]]", "- [[Target]] 2", "・[[Target]]と"})
+    void is_kept_when_the_line_holds_a_letter_or_digit_besides_the_link(String line) {
+      assertThat(excerptOnReferenceTo(target, "## Synonyms\n" + line + "\n"), equalTo(line));
     }
   }
 }

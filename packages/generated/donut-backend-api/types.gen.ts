@@ -246,7 +246,7 @@ export type NoteReferenceEntry = {
      */
     propertyTypes?: Array<string>;
     /**
-     * The authored line of the referring note's first body link to the target. Omitted when its body holds no such link.
+     * The referring note's first body link to the target with the authored text of its line around it: at most 30 characters a side, an ellipsis where cut. Omitted when its body holds no such link or that line holds no letters or digits besides the link.
      */
     excerpt?: string;
 };

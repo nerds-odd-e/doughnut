@@ -10,7 +10,7 @@ import java.util.Optional;
  * holds its reference(s) to the target in. {@code propertyTypes} is null (omitted) when the
  * reference is held by no property value (a body-only link, or a relationship note's structural
  * keys). {@code excerpt} is null (omitted) when the referring note's body holds no link to the
- * target.
+ * target, or the line of its first such link holds no letters or digits besides the link.
  */
 public record NoteReferenceEntry(
     @JsonUnwrapped NoteTopology noteTopology,
@@ -22,8 +22,10 @@ public record NoteReferenceEntry(
         List<String> propertyTypes,
     @Schema(
             description =
-                "The authored line of the referring note's first body link to the target."
-                    + " Omitted when its body holds no such link.")
+                "The referring note's first body link to the target with the authored text of"
+                    + " its line around it: at most 30 characters a side, an ellipsis where cut."
+                    + " Omitted when its body holds no such link or that line holds no letters"
+                    + " or digits besides the link.")
         String excerpt) {
 
   public static NoteReferenceEntry of(

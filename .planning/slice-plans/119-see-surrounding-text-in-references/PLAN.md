@@ -104,7 +104,7 @@ with no "…".
 ### 3. A line that holds only the link gives no excerpt
 
 Type: Behavior
-Status: planned
+Status: done
 Proof: story example 5.
 
 Behavior: Source's first body link to Target is the line `- [[Target]]` → the
@@ -144,7 +144,7 @@ Disposition: proved by slice 2: `NoteRealmReferenceEntryTest.Excerpt` cases `cut
 ### G3. A line holding only the link still gets an excerpt
 Reported: slice 1 — "link-only lines still get an excerpt (slice 3)"
 Story clause: "the reference carries no excerpt"
-Disposition: receiving slice 3
+Disposition: proved by slice 3: `NoteRealmReferenceEntryTest.Excerpt.is_absent_when_the_line_of_the_first_body_link_holds_only_the_link`
 
 ### G4. A line ending in a carriage return keeps it
 Reported: slice 1 — "a `\r\n` line would keep its `\r` in the excerpt"
@@ -156,12 +156,21 @@ Reported: slice 2 — "The excerpt of a link spanning a line break carries that 
 Story clause: "The excerpt is the authored text unchanged"
 Disposition: no user cost "the authored words around that link": the card shows the excerpt as text in a paragraph (`Card.vue`, `data-reference-excerpt`), where a line break is collapsed to a space, so the reader sees the same words; the response carries the authored characters.
 
+### G6. A line holding the link and another link keeps its excerpt
+Reported: slice 3 — "a second link on the same line counts as text outside the link, so `- [[Target]] [[Other]]` keeps its excerpt."
+Story clause: "When the line holds no letters or digits besides the link"
+Disposition: no user cost "the authored words around that link": the other link's letters are letters besides the link, so the story's rule keeps the excerpt (`AuthoredNoteReferences.excerptOfFirstBodyLink` reads all line text outside the first link); the card and the response then show which other note stands beside the target, which the target's own title does not say.
+
 ## Current decisions
 
 - Excerpt text is authored text unchanged; excerpts are not counted in the
   retrieval content token budget (owner, 2026-12-22).
 - Characters are counted as the user sees them: a cut never splits a
   surrogate pair.
+- API descriptions stay ASCII: generation wrote "…" in a `@Schema`
+  description as mojibake into `open_api_docs.yaml` and `types.gen.ts`
+  (slice 3, `s3-generate.log`); slice 4's `referrerExcerpt` description says
+  "an ellipsis".
 
 ## Refinement and concerns
 
