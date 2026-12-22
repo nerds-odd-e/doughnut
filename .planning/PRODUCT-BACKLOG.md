@@ -8,8 +8,6 @@ Make daily recall an opportunity to reinforce learning and improve deliberately 
 
 ## Taken
 
-- [See surrounding text in references](seeds/SEED-131-reference-details.md#see-surrounding-text-in-references) — SEED-131#see-surrounding-text-in-references ([plan](slice-plans/119-see-surrounding-text-in-references/PLAN.md))
-
 ## Backlog list
 
 - [Replace a correct but poor recall question](seeds/SEED-073-learning-refinement-and-retrieval.md#replace-correct-but-poor-question) — SEED-073#replace-correct-but-poor-question

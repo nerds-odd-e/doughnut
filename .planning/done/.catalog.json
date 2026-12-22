@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "records": [
     {
+      "fileName": "SEED-131_see-surrounding-text-in-references.json",
+      "identity": "SEED-131#see-surrounding-text-in-references",
+      "completedAt": "2026-12-22T11:21:23.396Z",
+      "blob": "dd87e7a965ffd04dacade04229a1fb416dd6cb27"
+    },
+    {
       "fileName": "SEED-073_validate-question-generation-purpose.json",
       "identity": "SEED-073#validate-question-generation-purpose",
       "completedAt": "2026-12-11T14:44:54.861Z",
@@ -30,162 +36,6 @@
       "identity": "SEED-073#require-fingerprints-for-new-recall-questions",
       "completedAt": "2026-11-23T04:22:38.915Z",
       "blob": "43a4a0a73bdc0a4f767e0060f63707d06c8f1f76"
-    },
-    {
-      "fileName": "SEED-073_replace-stale-waiting-questions.json",
-      "identity": "SEED-073#replace-stale-waiting-questions",
-      "completedAt": "2026-11-22T08:00:35.616Z",
-      "blob": "59b20e99e74c97d473c88eac1f5cb3be7f447e03"
-    },
-    {
-      "fileName": "SEED-073_generate-useful-refinement-layouts.json",
-      "identity": "SEED-073#generate-useful-refinement-layouts",
-      "completedAt": "2026-11-22T04:25:24.614Z",
-      "blob": "41df55e0c93490d4a05eaa703f9c7670e492efdb"
-    },
-    {
-      "fileName": "SEED-132_route-first-report-trial.json",
-      "identity": "SEED-132#route-first-report-trial",
-      "completedAt": "2026-11-22T00:23:23.505Z",
-      "blob": "6272a17b4bef9dbf2a9ccbd3ccb92c578d5f9e25"
-    },
-    {
-      "fileName": "SEED-073_renew-waiting-question-when-note-changes.json",
-      "identity": "SEED-073#renew-waiting-question-when-note-changes",
-      "completedAt": "2026-11-19T00:49:47.608Z",
-      "blob": "800fe1825e327e21ba41754e1fe95d0e4e2e34cf"
-    },
-    {
-      "fileName": "SEED-073_assistant-quoted-source-in-corrections.json",
-      "identity": "SEED-073#assistant-quoted-source-in-corrections",
-      "completedAt": "2026-11-18T08:43:23.552Z",
-      "blob": "46a6e4c9a0f1fef0d0e0badd43c820a69968bc31"
-    },
-    {
-      "fileName": "SEED-073_source-and-smallest-change-in-corrections.json",
-      "identity": "SEED-073#source-and-smallest-change-in-corrections",
-      "completedAt": "2026-11-18T07:49:18.619Z",
-      "blob": "af46a7db6a1b9b1fa0e5d26606924c70032ad040"
-    },
-    {
-      "fileName": "SEED-073_validate-source-backed-note-edits.json",
-      "identity": "SEED-073#validate-source-backed-note-edits",
-      "completedAt": "2026-11-18T04:14:30.782Z",
-      "blob": "34ec2073eab35aed413d9061fff2339a4339f479"
-    },
-    {
-      "fileName": "SEED-073_correct-short-lessons-fit-check.json",
-      "identity": "SEED-073#correct-short-lessons-fit-check",
-      "completedAt": "2026-11-18T01:41:41.059Z",
-      "blob": "58cfdbf8fbf37f3233416e70896fc2638e82dff0"
-    },
-    {
-      "fileName": "SEED-073_validate-short-recall-lessons.json",
-      "identity": "SEED-073#validate-short-recall-lessons",
-      "completedAt": "2026-11-17T23:52:54.785Z",
-      "blob": "04c1abab68b08dde796fd772c4be83ed002c60d4"
-    },
-    {
-      "fileName": "SEED-073_accept-spelling-answer-as-alias.json",
-      "identity": "SEED-073#accept-spelling-answer-as-alias",
-      "completedAt": "2026-11-17T16:04:36.673Z",
-      "blob": "693e07e5651f3cf134459abcf59b19d394a9299f"
-    },
-    {
-      "fileName": "SEED-131_label-every-property-link-in-references.json",
-      "identity": "SEED-131#label-every-property-link-in-references",
-      "completedAt": "2026-11-17T14:44:37.619Z",
-      "blob": "98b16d60e0f89023c1627d197584de46c6effbbf"
-    },
-    {
-      "fileName": "SEED-073_retest-fixed-skill-spelling-objectives.json",
-      "identity": "SEED-073#retest-fixed-skill-spelling-objectives",
-      "completedAt": "2026-11-17T14:16:06.330Z",
-      "blob": "1f554c352a95eb5220b56f3b62aa4316a621e49f"
-    },
-    {
-      "fileName": "SEED-073_judge-contested-question-by-answer-correctness.json",
-      "identity": "SEED-073#judge-contested-question-by-answer-correctness",
-      "completedAt": "2026-11-17T13:15:35.413Z",
-      "blob": "4ee56cf7a49ffe5c49a6ddddbf67c9b49f5c8abc"
-    },
-    {
-      "fileName": "SEED-131_see-link-property-types-in-references.json",
-      "identity": "SEED-131#see-link-property-types-in-references",
-      "completedAt": "2026-11-17T12:51:21.124Z",
-      "blob": "a2dcf16f5c315f50ace587151ac98adaee141580"
-    },
-    {
-      "fileName": "SEED-073_validate-spelling-objectives.json",
-      "identity": "SEED-073#validate-spelling-objectives",
-      "completedAt": "2026-11-17T12:22:03.041Z",
-      "blob": "41fb7c3fcea1e3a568504e10fad7afb8a84d3339"
-    },
-    {
-      "fileName": "SEED-073_explore-reliable-recall-question-checks.json",
-      "identity": "SEED-073#explore-reliable-recall-question-checks",
-      "completedAt": "2026-11-16T17:25:58.726Z",
-      "blob": "e6c49f88df5d9512ae052d325d5899ffc345658d"
-    },
-    {
-      "fileName": "SEED-073_validate-recall-question-integrity.json",
-      "identity": "SEED-073#validate-recall-question-integrity",
-      "completedAt": "2026-11-16T09:30:17.491Z",
-      "blob": "604a2f7b09990538539717da694fb32078999910"
-    },
-    {
-      "fileName": "SEED-130_rebalance-ci-e2e-shards.json",
-      "identity": "SEED-130#rebalance-ci-e2e-shards",
-      "completedAt": "2026-11-16T02:49:51.929Z",
-      "blob": "c15d9daea234414523117cd17135c0a606928ffc"
-    },
-    {
-      "fileName": "SEED-073_keep-answered-questions-with-their-tracker.json",
-      "identity": "SEED-073#keep-answered-questions-with-their-tracker",
-      "completedAt": "2026-11-14T01:23:43.404Z",
-      "blob": "606cd0a59b14a0547890c49e45658c2b6fe6254a"
-    },
-    {
-      "fileName": "SEED-129_bound-ci-system-package-installation.json",
-      "identity": "SEED-129#bound-ci-system-package-installation",
-      "completedAt": "2026-11-13T11:54:17.927Z",
-      "blob": "8c2cf1cedb259c276fd4a66288e0606f3240e6ef"
-    },
-    {
-      "fileName": "SEED-128_speed-up-the-slowest-e2e-scenarios.json",
-      "identity": "SEED-128#speed-up-the-slowest-e2e-scenarios",
-      "completedAt": "2026-11-13T01:08:49.914Z",
-      "blob": "991949f619f1232320b302cea87d4ee2b05e3ce9"
-    },
-    {
-      "fileName": "SEED-073_retrieve-my-recall-answer-history-through-mcp.json",
-      "identity": "SEED-073#retrieve-my-recall-answer-history-through-mcp",
-      "completedAt": "2026-11-12T16:20:14.415Z",
-      "blob": "6da1d3e199b21b62aa0c86512534f98722dfaa6f"
-    },
-    {
-      "fileName": "SEED-125_read-notes-through-mcp-by-portable-path.json",
-      "identity": "SEED-125#read-notes-through-mcp-by-portable-path",
-      "completedAt": "2026-11-12T12:45:21.813Z",
-      "blob": "d1f76ef9b81012ac715d32661a868662b698f6f5"
-    },
-    {
-      "fileName": "SEED-127_verify-test-guidance-links.json",
-      "identity": "SEED-127#verify-test-guidance-links",
-      "completedAt": "2026-11-12T11:40:56.104Z",
-      "blob": "26814bad7c6962a10dd8452e0b93a7d975633252"
-    },
-    {
-      "fileName": "SEED-126_use-shared-test-guidance.json",
-      "identity": "SEED-126#use-shared-test-guidance",
-      "completedAt": "2026-11-12T10:33:57.902Z",
-      "blob": "a47cbeba38d25ade30b1dc33b41065a3902f1f74"
-    },
-    {
-      "fileName": "SEED-124_save-pronunciations-as-note-properties.json",
-      "identity": "SEED-124#save-pronunciations-as-note-properties",
-      "completedAt": "2026-11-12T01:08:42.045Z",
-      "blob": "d8d855315498aea7780c1711afa6ac1b9b5b8e91"
     }
   ],
   "unreadable": []
