@@ -16,6 +16,11 @@
       class="text-sm text-base-content/70 truncate"
       :title="propertyTypesLabel"
     >{{ propertyTypesLabel }}</p>
+    <p
+      v-if="noteTopology.excerpt"
+      data-reference-excerpt
+      class="text-sm text-base-content/70"
+    >{{ noteTopology.excerpt }}</p>
     <div class="daisy-card-actions justify-end" v-if="$slots.button">
       <slot name="button" :note-title="noteTopology" />
     </div>

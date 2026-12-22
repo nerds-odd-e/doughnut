@@ -4344,6 +4344,10 @@ components:
             \ that link to the target. Omitted when none."
           items:
             type: string
+        excerpt:
+          type: string
+          description: The authored line of the referring note's first body link to
+            the target. Omitted when its body holds no such link.
       required:
       - id
       - title

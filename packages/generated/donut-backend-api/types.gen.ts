@@ -245,6 +245,10 @@ export type NoteReferenceEntry = {
      * Distinct property types (key without numeric suffix), in the referring note's authored order, of the referring note's properties that link to the target. Omitted when none.
      */
     propertyTypes?: Array<string>;
+    /**
+     * The authored line of the referring note's first body link to the target. Omitted when its body holds no such link.
+     */
+    excerpt?: string;
 };
 
 export type NoteTopology = {

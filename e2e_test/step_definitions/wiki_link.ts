@@ -124,46 +124,47 @@ Then('I should see a warning that a note cannot be created from a path', () => {
 })
 
 Then('I should not see the References section', () => {
-  cy.findByRole('heading', { name: 'References' }).should('not.exist')
+  start.assumeNotePage().expectNoReferencesSection()
 })
 
 Then('I should see the References section', () => {
-  cy.findByRole('heading', { name: 'References' }).should('be.visible')
+  start.assumeNotePage().expectReferencesSection()
 })
-
-const referencesSection = () =>
-  cy.findByRole('heading', { name: 'References' }).parent()
 
 Then('I should see {string} in the References section', (noteTitle: string) => {
-  referencesSection().should('contain.text', noteTitle)
+  start.assumeNotePage().expectReference(noteTitle)
 })
-
-const referenceCard = (noteTitle: string) =>
-  referencesSection()
-    .findAllByRole('link', { name: noteTitle })
-    .first()
-    .closest('[role="card"]')
 
 Then(
   'I should see {string} labelled {string} in the References section',
   (noteTitle: string, label: string) => {
-    referenceCard(noteTitle)
-      .find('[data-reference-property-types]')
-      .should('have.text', label)
+    start.assumeNotePage().expectReferenceLabel(noteTitle, label)
   }
 )
 
 Then(
   'I should see {string} without a label in the References section',
   (noteTitle: string) => {
-    referenceCard(noteTitle)
-      .find('[data-reference-property-types]')
-      .should('not.exist')
+    start.assumeNotePage().expectReferenceWithoutLabel(noteTitle)
+  }
+)
+
+Then(
+  'I should see {string} with the excerpt {string} in the References section',
+  (noteTitle: string, excerpt: string) => {
+    start.assumeNotePage().expectReferenceExcerpt(noteTitle, excerpt)
+  }
+)
+
+Then(
+  'I should see {string} without an excerpt in the References section',
+  (noteTitle: string) => {
+    start.assumeNotePage().expectReferenceWithoutExcerpt(noteTitle)
   }
 )
 
 When('I open {string} from the References section', (noteTitle: string) => {
-  referencesSection().findAllByRole('link', { name: noteTitle }).first().click()
+  start.assumeNotePage().openFromReferencesSection(noteTitle)
 })
 
 When(

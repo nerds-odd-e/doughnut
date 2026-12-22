@@ -32,7 +32,7 @@ Feature: Property wiki links
       | Grammar |
       | Syntax  |
 
-  Scenario: References show the property types the referring note links through
+  Scenario: References show the property types and the body line the referring note links through
     Given I have a notebook "RefTypes NB"
     And I have a note "RefTypes Target" under notebook "RefTypes NB" with content:
       """
@@ -61,6 +61,8 @@ Feature: Property wiki links
     And I visit note "RefTypes Target"
     Then I should see "RefTypes Source" labelled "via its prerequisite" in the References section
     And I should see "RefTypes Other" without a label in the References section
+    And I should see "RefTypes Other" with the excerpt "See [[RefTypes Target]]." in the References section
+    And I should see "RefTypes Source" without an excerpt in the References section
 
   Scenario: A saved list wiki link stays navigable with its property panel open
     Given I have a notebook "WikiList Expanded NB"

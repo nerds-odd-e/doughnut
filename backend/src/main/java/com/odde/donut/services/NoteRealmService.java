@@ -58,7 +58,8 @@ public class NoteRealmService {
                     hydratedReferrers
                         .getOrDefault(reference.referrer().getId(), reference.referrer())
                         .getNoteTopology(),
-                    reference.propertyTypes()))
+                    reference.propertyTypes(),
+                    reference.excerpt()))
             .toList());
     RealmNotebookSidebar sidebar = realm.sidebar();
     sidebar.setNotebookRealm(notebookCatalogService.notebookRealmFor(focus.getNotebook(), viewer));

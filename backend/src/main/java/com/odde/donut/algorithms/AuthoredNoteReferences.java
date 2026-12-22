@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 
@@ -85,6 +86,24 @@ public final class AuthoredNoteReferences {
         .orElse(List.of());
   }
 
+  /**
+   * The body line, authored text unchanged, of the first body link whose {@link
+   * AuthoredNoteReference#sourceLocalKey()} is in {@code sourceLocalKeys}; empty when the body
+   * holds no such link.
+   */
+  public static Optional<String> excerptOfFirstBodyLink(
+      String content, Set<String> sourceLocalKeys, CanonicalDonutOrigin canonicalOrigin) {
+    String body = NoteContentMarkdown.bodyWithoutLeadingFrontmatter(content);
+    return hitsIn(body, canonicalOrigin).stream()
+        .filter(hit -> sourceLocalKeys.contains(hit.ref().sourceLocalKey()))
+        .findFirst()
+        .map(hit -> {
+          int lineEnd = body.indexOf('\n', hit.start());
+          return body.substring(
+              body.lastIndexOf('\n', hit.start()) + 1, lineEnd < 0 ? body.length() : lineEnd);
+        });
+  }
+
   /** Wiki Portable-path authored inners only, in first-occurrence unique order. */
   public static List<AuthoredNoteReference.WikiPortablePathTarget> uniqueWikiPortablePathTargets(
       String content) {
@@ -100,10 +119,16 @@ public final class AuthoredNoteReferences {
 
   static List<AuthoredNoteReference> fromMarkdownFragment(
       String markdown, CanonicalDonutOrigin canonicalOrigin) {
+    return hitsIn(markdown, canonicalOrigin).stream().map(Hit::ref).toList();
+  }
+
+  private record Hit(int start, AuthoredNoteReference ref) {}
+
+  /** Wiki and note-ID links of {@code markdown} with their start positions, in document order. */
+  private static List<Hit> hitsIn(String markdown, CanonicalDonutOrigin canonicalOrigin) {
     if (markdown == null || markdown.isEmpty()) {
       return List.of();
     }
-    record Hit(int start, AuthoredNoteReference ref) {}
     List<Hit> hits = new ArrayList<>();
     Matcher wiki = WikiLinkMarkdown.INNER_LINK_PATTERN.matcher(markdown);
     while (wiki.find()) {
@@ -121,10 +146,6 @@ public final class AuthoredNoteReferences {
           .ifPresent(url -> hits.add(new Hit(md.start(), url)));
     }
     hits.sort(Comparator.comparingInt(Hit::start));
-    List<AuthoredNoteReference> refs = new ArrayList<>(hits.size());
-    for (Hit hit : hits) {
-      refs.add(hit.ref());
-    }
-    return refs;
+    return hits;
   }
 }

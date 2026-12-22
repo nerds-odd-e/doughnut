@@ -7,9 +7,12 @@ describe("NoteReferences", () => {
   const target = makeMe.aNoteRealm.title("Target").please()
   makeMe.aNoteRealm
     .title("Source")
-    .referencing(target, "prerequisite", "related")
+    .referencing(target, { propertyTypes: ["prerequisite", "related"] })
     .please()
-  makeMe.aNoteRealm.title("Other").referencing(target).please()
+  makeMe.aNoteRealm
+    .title("Other")
+    .referencing(target, { excerpt: "See [[Target]]." })
+    .please()
 
   const mountReferences = () =>
     helper
@@ -39,6 +42,23 @@ describe("NoteReferences", () => {
     const card = cardTitled(mountReferences(), "Other")
 
     expect(card.find("[data-reference-property-types]").exists()).toBe(false)
+  })
+
+  it("shows the referring note's excerpt as secondary text on its card", () => {
+    const excerpt = cardTitled(mountReferences(), "Other").get(
+      "[data-reference-excerpt]"
+    )
+
+    expect(excerpt.text()).toBe("See [[Target]].")
+    expect(excerpt.classes()).toEqual(
+      expect.arrayContaining(["text-sm", "text-base-content/70"])
+    )
+  })
+
+  it("shows no excerpt for a reference without one", () => {
+    const card = cardTitled(mountReferences(), "Source")
+
+    expect(card.find("[data-reference-excerpt]").exists()).toBe(false)
   })
 
   it("keeps the collapsed count of references", async () => {

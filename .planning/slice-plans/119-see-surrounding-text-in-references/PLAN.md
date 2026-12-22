@@ -45,11 +45,11 @@ the retrieval `FocusContextInboundReference`, matching
 | Promise (story example) | Slice | Proof |
 | --- | --- | --- |
 | Body link's line shown on the card (1) | 1 | E2E scenario in `e2e_test/features/note_topology/property_wiki_link.feature`: "RefTypes Other" shows `See [[RefTypes Target]].`; mounted `frontend/tests/notes/NoteReferences.spec.ts` for the smaller gray text |
-| Japanese line (3), first of several body links (4), note-ID link (8), `[[Target\|shown]]` form | 1 | `NoteRealmServiceTest` cases through `NoteRealmService.build` |
-| Property and body show both (6); property only shows no excerpt (7) | 1 | `NoteRealmServiceTest`; E2E "RefTypes Source" has no excerpt |
+| Japanese line (3), first of several body links (4), note-ID link (8), `[[Target\|shown]]` form | 1 | `NoteRealmReferenceEntryTest` cases through `NoteRealmService.build` |
+| Property and body show both (6); property only shows no excerpt (7) | 1 | `NoteRealmReferenceEntryTest`; E2E "RefTypes Source" has no excerpt |
 | Note page and note context both show it | 1 | Both read `NoteRealmService.build` (premise 3); mounted spec on `NoteReferences` |
-| Long line cut to 30 characters each side with "…" (2) | 2 | `NoteRealmServiceTest` through `NoteRealmService.build`, including a line cut on one side only |
-| Line with only the link gives no excerpt (5) | 3 | `NoteRealmServiceTest`: `- [[Target]]` gives none; a line with other letters still gives one |
+| Long line cut to 30 characters each side with "…" (2) | 2 | `NoteRealmReferenceEntryTest` through `NoteRealmService.build`, including a line cut on one side only |
+| Line with only the link gives no excerpt (5) | 3 | `NoteRealmReferenceEntryTest`: `- [[Target]]` gives none; a line with other letters still gives one |
 | `inboundReferences` entry carries the same text (1, 6) | 4 | `NoteControllerGraphTests` (`GET /notes/{id}/graph`) and `GraphNavigationMcpEndpointTest` (`get_note_graph`) |
 | Cap of 20 and content budget unchanged | 4 | Existing graph tests stay green |
 
@@ -68,7 +68,7 @@ Observed by reading at `f03772aded` on 2026-12-22 unless noted.
 | 1. The parser finds each link's position in a text, and the body is separable from frontmatter / slice 1 excerpt rule | `AuthoredNoteReferences.fromMarkdownFragment` records `Hit(start, ref)` for wiki and note-ID links and discards `start` on return; `NoteContentMarkdown.splitLeadingFrontmatter(...).body()` is what `inOccurrenceOrder` parses. Run 2026-12-22 at `f03772aded`: `CURSOR_DEV=true nix develop -c pnpm backend:test:worktree --tests '*AuthoredNoteReferencesTest'` passed, including `inOccurrenceOrder_emitsWikiAndRootRelativeNoteIdUrlsInDocumentOrder`, which holds only because both link forms are ordered by their start position in one text. The position is not yet returned to callers; slice 1 adds that. | slice 1 |
 | 2. The referring note's content and the resolved link identities are in memory where references are built / slice 1 adds no query | `distinctInboundReferencesForViewer` passes `referrer.getContent()` and `sourceLocalKeysByReferrerId` to `propertyTypesHolding`. The excerpt uses the same arguments, so the added work is one pattern match over a loaded string per referring note; this is why responsiveness for a note with 125 references is not measured separately. | slice 1 |
 | 3. Note page and note context both show `NoteRealmService.build`'s references / slice 1 web proof | Retained: sibling plan 103 source review, row 15, at `c22450e950` (2026-11-17). `NoteRealmService`, `NoteReferences.vue` and `Card.vue` have no commit since. | slice 1 |
-| 4. The References E2E route runs and selects a card by referring note title / slice 1 E2E | Retained: `property_wiki_link.feature` passed 12 of 12 at `c22450e950` (2026-11-17), with the step `I should see {string} labelled {string} in the References section` using `referenceCard(title)`. Feature, steps and components have no commit since. Not re-run now. | slice 1 |
+| 4. The References E2E route runs and selects a card by referring note title / slice 1 E2E | Retained: `property_wiki_link.feature` passed 12 of 12 at `c22450e950` (2026-11-17), with the step `I should see {string} labelled {string} in the References section` using `referenceCard(title)`. Feature, steps and components have no commit since. Observed in slice 1 on 2026-12-22: the feature passed 12 of 12 with the excerpt steps. | slice 1 |
 | 5. Both retrieval routes build entries from `InboundReference` / slice 4 | `FocusContextRetrievalService` maps `sampledInboundReferencesForFocusContext` results with `FocusContextInboundReference.of(link, inbound.propertyTypes())`; both existing property-type tests named in the proof table read that entry. | slice 4 |
 
 ## Slices
@@ -76,7 +76,7 @@ Observed by reading at `f03772aded` on 2026-12-22 unless noted.
 ### 1. Reference cards show the line of a body link
 
 Type: Behavior
-Status: planned
+Status: done
 Proof: story examples 1, 3, 4, 6, 7, 8 as mapped above.
 
 Behavior: Other's body has the line `See [[Target]].` → a reader opens Target
@@ -125,6 +125,28 @@ Behavior: Other's body has `See [[Target]].` → an assistant calls
 `docs/focus-context/focus_context_retrieval_design.md`, including that
 excerpts are outside the content token budget.
 
+## Story obligations
+
+### G1. Excerpt of a link whose markup spans a line break
+Reported: slice 1 — "a link whose markup spans a line break yields only the line where it starts."
+Story clause: "with the link itself complete"
+Disposition: receiving slice 2
+
+### G2. Lines are shown whole
+Reported: slice 1 — "Interims as planned: whole lines (slice 2)"
+Story clause: "at most 30 characters on each side"
+Disposition: receiving slice 2
+
+### G3. A line holding only the link still gets an excerpt
+Reported: slice 1 — "link-only lines still get an excerpt (slice 3)"
+Story clause: "the reference carries no excerpt"
+Disposition: receiving slice 3
+
+### G4. A line ending in a carriage return keeps it
+Reported: slice 1 — "a `\r\n` line would keep its `\r` in the excerpt"
+Story clause: "The excerpt is the authored text unchanged"
+Disposition: no user cost "the authored words around that link": the carriage return is authored whitespace at the end of the excerpt; the card's paragraph collapses it when rendered (`Card.vue`), and the response carries it as one whitespace character after the words, so the reader and the assistant see the same words either way.
+
 ## Current decisions
 
 - Excerpt text is authored text unchanged; excerpts are not counted in the
@@ -136,5 +158,4 @@ excerpts are outside the content token budget.
 
 Slice-plan refinement was not needed: four slices, each one rule or one
 surface with its own proof, all extending one function and one value. This
-review identified no remaining slice-specific concern. Premise 4 rests on
-a retained run; slice 1's E2E scenario observes it first.
+review identified no remaining slice-specific concern.

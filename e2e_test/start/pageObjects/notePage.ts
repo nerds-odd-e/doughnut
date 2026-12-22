@@ -3,6 +3,7 @@ import { waitUntilAppIsNotBusy } from '../pageBase'
 import testability from '../testability'
 import { sidebarChildNotePageMethods } from './sidebarChildNotePageMethods'
 import { noteMoreOptions } from './noteMoreOptionsForm'
+import { noteReferencesMethods } from './noteReferencesMethods'
 import { toolbarButton } from './toolbarButton'
 import voiceInputPage from './voiceInputPage'
 import { noteContentEditingMethods } from './noteContentEditingMethods'
@@ -219,6 +220,7 @@ export const assumeNotePage = (
       waitUntilAppIsNotBusy()
       return assumeNotePage()
     },
+    ...noteReferencesMethods(),
     ...noteWikiLinkMethods(assumeNotePage),
     ...noteContentEditingMethods(),
     ...noteRichPropertyMethods(),

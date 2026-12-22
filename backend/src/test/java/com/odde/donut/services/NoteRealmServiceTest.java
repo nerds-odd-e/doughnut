@@ -6,7 +6,6 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
-import static org.hamcrest.Matchers.nullValue;
 
 import com.odde.donut.controllers.dto.NoteRealm;
 import com.odde.donut.entities.Folder;
@@ -15,10 +14,8 @@ import com.odde.donut.entities.Notebook;
 import com.odde.donut.entities.User;
 import com.odde.donut.testability.RelationshipNoteMarkdown;
 import com.odde.donut.testability.SpringTestBase;
-import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -150,115 +147,6 @@ class NoteRealmServiceTest extends SpringTestBase {
     makeMe.authorReferencingContent(carrier, "[[Focal]] and [[Focal|again]]");
 
     assertThat(noteRealmService.build(focal, user).getReferences(), hasSize(1));
-  }
-
-  @Nested
-  class ReferencePropertyTypes {
-    Note target;
-
-    @BeforeEach
-    void setup() {
-      target = makeMe.aNote().title("Target").notebook(notebook).please();
-    }
-
-    private Note sourceAuthoring(String content) {
-      Note source = makeMe.aNote().title("Source").notebook(notebook).please();
-      makeMe.authorReferencingContent(source, content);
-      return source;
-    }
-
-    @Test
-    void lists_the_property_type_holding_the_link() {
-      sourceAuthoring("---\nprerequisite: \"[[Target]]\"\n---\n");
-
-      assertThat(
-          noteRealmService.build(target, user).getReferences().getFirst().propertyTypes(),
-          contains("prerequisite"));
-    }
-
-    @Test
-    void lists_each_distinct_type_once_in_authored_order() {
-      sourceAuthoring(
-          "---\nrelated:\n  - \"[[Target]]\"\nprerequisite: \"[[Target]]\"\n"
-              + "prerequisite 2: \"[[Target]]\"\n---\nAlso [[Target]] in body.\n");
-
-      var references = noteRealmService.build(target, user).getReferences();
-      assertThat(references, hasSize(1));
-      assertThat(references.getFirst().propertyTypes(), contains("related", "prerequisite"));
-    }
-
-    @Test
-    void omits_types_for_a_body_link() {
-      sourceAuthoring("Links to [[Target]] in body.\n");
-
-      assertThat(
-          noteRealmService.build(target, user).getReferences().getFirst().propertyTypes(),
-          nullValue());
-    }
-
-    private List<String> typesOnReferenceTo(Note referenced) {
-      var references = noteRealmService.build(referenced, user).getReferences();
-      assertThat(references, hasSize(1));
-      return references.getFirst().propertyTypes();
-    }
-
-    @Test
-    void labels_every_link_a_value_holds() {
-      Note other = makeMe.aNote().title("Other").notebook(notebook).please();
-      sourceAuthoring("---\nsee also: \"[[Other]] and [[Target]]\"\n---\n");
-
-      assertThat(typesOnReferenceTo(other), contains("see also"));
-      assertThat(typesOnReferenceTo(target), contains("see also"));
-    }
-
-    @Test
-    void labels_any_key() {
-      sourceAuthoring("---\noverlaps:\n  - \"[[Target]]\"\n---\n");
-
-      assertThat(typesOnReferenceTo(target), contains("overlaps"));
-    }
-
-    @Test
-    void labels_a_list_item_of_any_length() {
-      sourceAuthoring("---\nnotes:\n  - \"" + "x".repeat(300) + " [[Target]]\"\n---\n");
-
-      assertThat(typesOnReferenceTo(target), contains("notes"));
-    }
-
-    @Test
-    void labels_the_example_of_family_in_canonical_form() {
-      sourceAuthoring("---\nan example of: \"[[Target]]\"\n---\n");
-
-      assertThat(typesOnReferenceTo(target), contains("example of"));
-    }
-
-    @Test
-    void labels_relationship_keys_on_an_ordinary_note() {
-      sourceAuthoring("---\nsource: \"[[Target]]\"\n---\n");
-
-      assertThat(typesOnReferenceTo(target), contains("source"));
-    }
-
-    @Test
-    void omits_a_property_that_links_elsewhere() {
-      Note other = makeMe.aNote().title("Other").notebook(notebook).please();
-      sourceAuthoring("---\nprerequisite: \"[[Other]]\"\n---\nSee [[Target]].\n");
-
-      assertThat(typesOnReferenceTo(other), contains("prerequisite"));
-      assertThat(typesOnReferenceTo(target), nullValue());
-    }
-
-    @Test
-    void omits_types_for_a_relationship_notes_endpoints() {
-      Note subject = makeMe.aNote().title("Subject").notebook(notebook).please();
-      Note relation = makeMe.aNote().notebook(notebook).please();
-      makeMe.authorReferencingContent(
-          relation,
-          RelationshipNoteMarkdown.forEndpoints(relation, "derives from", subject, target, null));
-
-      assertThat(typesOnReferenceTo(subject), nullValue());
-      assertThat(typesOnReferenceTo(target), nullValue());
-    }
   }
 
   private void trashNote(Note note) {

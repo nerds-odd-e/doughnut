@@ -18,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import org.springframework.stereotype.Service;
 
@@ -72,10 +73,15 @@ public class AuthoredNoteReferenceInboundFacade {
    * references (wiki and/or note-ID URL) that all resolve to the same target. {@code propertyTypes}
    * are the distinct {@link PropertyKeyNaming#propertyType property types} (authored order) of the
    * referrer's properties whose values hold one of those references, read from its content by
-   * {@link AuthoredNoteReferences#propertyTypesHolding}.
+   * {@link AuthoredNoteReferences#propertyTypesHolding}. {@code excerpt} is the body line of the
+   * first of those references in the referrer's body, read by {@link
+   * AuthoredNoteReferences#excerptOfFirstBodyLink}.
    */
   public record InboundReference(
-      Note referrer, List<String> authoredLinkTexts, List<String> propertyTypes) {}
+      Note referrer,
+      List<String> authoredLinkTexts,
+      List<String> propertyTypes,
+      Optional<String> excerpt) {}
 
   /**
    * Distinct referrers whose authored reference live-resolves to {@code target} for {@code viewer},
@@ -103,14 +109,15 @@ public class AuthoredNoteReferenceInboundFacade {
     List<InboundReference> results = new ArrayList<>();
     for (var entry : referrersInOrder.entrySet()) {
       Note referrer = entry.getValue();
+      Set<String> sourceLocalKeys = sourceLocalKeysByReferrerId.get(entry.getKey());
       results.add(
           new InboundReference(
               referrer,
               List.copyOf(linkTextsByReferrerId.get(entry.getKey())),
               AuthoredNoteReferences.propertyTypesHolding(
-                  referrer.getContent(),
-                  sourceLocalKeysByReferrerId.get(entry.getKey()),
-                  canonicalDonutOrigin)));
+                  referrer.getContent(), sourceLocalKeys, canonicalDonutOrigin),
+              AuthoredNoteReferences.excerptOfFirstBodyLink(
+                  referrer.getContent(), sourceLocalKeys, canonicalDonutOrigin)));
     }
     return results;
   }

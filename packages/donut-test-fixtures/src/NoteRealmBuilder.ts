@@ -112,11 +112,11 @@ class NoteRealmBuilder extends Builder<NoteRealm> {
     return this.referencing(value)
   }
 
-  referencing(target: NoteRealm, ...propertyTypes: string[]): NoteRealmBuilder {
-    const topology = this.data.note.noteTopology
-    target.references?.push(
-      propertyTypes.length ? { ...topology, propertyTypes } : topology
-    )
+  referencing(
+    target: NoteRealm,
+    detail: { propertyTypes?: string[]; excerpt?: string } = {}
+  ): NoteRealmBuilder {
+    target.references?.push({ ...this.data.note.noteTopology, ...detail })
     return this
   }
 

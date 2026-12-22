@@ -3,12 +3,14 @@ package com.odde.donut.controllers.dto;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * One References entry: the referring note's topology plus the property types the referring note
  * holds its reference(s) to the target in. {@code propertyTypes} is null (omitted) when the
  * reference is held by no property value (a body-only link, or a relationship note's structural
- * keys).
+ * keys). {@code excerpt} is null (omitted) when the referring note's body holds no link to the
+ * target.
  */
 public record NoteReferenceEntry(
     @JsonUnwrapped NoteTopology noteTopology,
@@ -17,9 +19,16 @@ public record NoteReferenceEntry(
                 "Distinct property types (key without numeric suffix), in the referring note's"
                     + " authored order, of the referring note's properties that link to the"
                     + " target. Omitted when none.")
-        List<String> propertyTypes) {
+        List<String> propertyTypes,
+    @Schema(
+            description =
+                "The authored line of the referring note's first body link to the target."
+                    + " Omitted when its body holds no such link.")
+        String excerpt) {
 
-  public static NoteReferenceEntry of(NoteTopology noteTopology, List<String> propertyTypes) {
-    return new NoteReferenceEntry(noteTopology, propertyTypes.isEmpty() ? null : propertyTypes);
+  public static NoteReferenceEntry of(
+      NoteTopology noteTopology, List<String> propertyTypes, Optional<String> excerpt) {
+    return new NoteReferenceEntry(
+        noteTopology, propertyTypes.isEmpty() ? null : propertyTypes, excerpt.orElse(null));
   }
 }
