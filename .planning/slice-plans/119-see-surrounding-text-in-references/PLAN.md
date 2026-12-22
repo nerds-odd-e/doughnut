@@ -129,6 +129,17 @@ Behavior: Other's body has `See [[Target]].` → an assistant calls
 `docs/focus-context/focus_context_retrieval_design.md`, including that
 excerpts are outside the content token budget.
 
+## Execution complete
+
+Product advice: no backlog change. The review found the excerpt rule in one
+place (`AuthoredNoteReferences.excerptOfFirstBodyLink`), read by both surfaces
+through `InboundReference`, and no correction is planned. The story's own
+open evidence still stands: how many of the owner's references come from body
+text was not counted, and a link alone in a list item under a heading gets no
+excerpt. Count those lines over a clone of notebook 15 before taking any of the
+story's scope limits; if link-only list items are common, the heading above
+the link is the next one to take. Process review is deferred into wrap-up.
+
 ## Story obligations
 
 ### G1. Excerpt of a link whose markup spans a line break
