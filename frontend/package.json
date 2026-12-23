@@ -65,7 +65,7 @@
     "terser": "5.51.4",
     "tsx": "4.23.16",
     "typescript": "6.0.3",
-    "unimport": "7.2.1",
+    "unimport": "7.2.2",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-vue-components": "^32.1.0",
     "unplugin-vue-inspector": "^3.0.0",
@@ -77,7 +77,7 @@
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.48",
     "vue-router": "5.7.6",
-    "vue-tsc": "3.4.3"
+    "vue-tsc": "3.4.4"
   },
   "overrides": {
     "quill": "npm:@dotwee/quill@2.0.9"
