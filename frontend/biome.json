@@ -1,6 +1,6 @@
 {
   "root": false,
-  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "clientKind": "git",
     "enabled": true,
@@ -90,7 +90,7 @@
         "noUnsafeOptionalChaining": "error",
         "noUnusedLabels": "error",
         "noUnusedPrivateClassMembers": "off",
-        "noUnusedVariables": "warn",
+        "noUnusedVariables": "error",
         "useIsNan": "error",
         "useValidForDirection": "error",
         "useYield": "error",
@@ -100,7 +100,7 @@
         "noVueReservedProps": "error",
         "noVueReservedKeys": "error",
         "noVueDataObjectDeclaration": "error",
-        "noVueDuplicateKeys": "warn",
+        "noVueDuplicateKeys": "error",
         "noVueSetupPropsReactivityLoss": "error",
         "noVueRefAsOperand": "error",
         "noVueImportCompilerMacros": "error",
@@ -108,6 +108,10 @@
         "useVueValidVFor": "error"
       },
       "nursery": {
+        "noDuplicateLogicalOperands": "error",
+        "noMisleadingLineBreaks": "error",
+        "noMismatchedAccessorTypes": "error",
+        "noMismatchedArraySpreadFallback": "error",
         "noVueAsyncComputed": "error",
         "noVueDefineModelDefault": "error",
         "noVueExportInScriptSetup": "error",
@@ -206,7 +210,7 @@
         "noClassAssign": "error",
         "noCompareNegZero": "error",
         "noControlCharactersInRegex": "error",
-        "noDebugger": "warn",
+        "noDebugger": "error",
         "noDoubleEquals": "error",
         "noDuplicateCase": "error",
         "noDuplicateClassMembers": "error",
@@ -285,21 +289,15 @@
             "noInvalidConstructorSuper": "off",
             "noSetterReturn": "off",
             "noUndeclaredVariables": "off",
-            "noUnreachable": "warn",
-            "noUnreachableSuper": "warn",
             "noInvalidBuiltinInstantiation": "off"
           },
           "style": {
             "useConst": "error"
           },
           "suspicious": {
-            "noDuplicateClassMembers": "warn",
-            "noDuplicateObjectKeys": "warn",
-            "noDuplicateParameters": "warn",
             "noFunctionAssign": "off",
             "noImportAssign": "off",
             "noRedeclare": "off",
-            "noUnsafeNegation": "warn",
             "useGetterReturn": "off",
             "noVar": "error",
             "noImportCycles": "warn",

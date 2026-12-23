@@ -97,7 +97,7 @@
     "@anev/ts-mountebank": "1.8.0",
     "@badeball/cypress-cucumber-preprocessor": "28.0.1",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@hey-api/openapi-ts": "0.99.0",
     "@mbtest/mountebank": "2.10.0",
     "@modelcontextprotocol/sdk": "1.32.3",

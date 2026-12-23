@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "clientKind": "git",
     "enabled": true,
@@ -87,7 +87,7 @@
         "noGlobalObjectCalls": "error",
         "noInnerDeclarations": "error",
         "noInvalidConstructorSuper": "error",
-        "noInvalidUseBeforeDeclaration": "warn",
+        "noInvalidUseBeforeDeclaration": "error",
         "noNonoctalDecimalEscape": "error",
         "noPrecisionLoss": "error",
         "noSelfAssign": "error",
@@ -110,20 +110,24 @@
         "useValidTypeof": "error"
       },
       "nursery": {
+        "noDuplicateLogicalOperands": "error",
+        "noMisleadingLineBreaks": "error",
+        "noMismatchedAccessorTypes": "error",
+        "noMismatchedArraySpreadFallback": "error",
         "useSetHas": "error"
       },
       "security": { "noGlobalEval": "error" },
       "style": {
-        "noInferrableTypes": "warn",
+        "noInferrableTypes": "error",
         "noNamespace": "error",
         "useAsConstAssertion": "error",
         "useBlockStatements": "off",
         "useConst": "error",
         "useDefaultParameterLast": "error",
         "useShorthandAssign": "error",
-        "useSingleVarDeclarator": "warn",
-        "useImportType": "warn",
-        "useExportType": "warn",
+        "useSingleVarDeclarator": "error",
+        "useImportType": "error",
+        "useExportType": "error",
         "useTemplate": "error",
         "useArrayLiterals": "off"
       },
@@ -142,7 +146,7 @@
         "noDuplicateParameters": "error",
         "noEmptyBlockStatements": "error",
         "noEmptySource": "error",
-        "noExplicitAny": "warn",
+        "noExplicitAny": "error",
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
         "noFunctionAssign": "error",
@@ -158,9 +162,9 @@
         "noUnusedExpressions": "error",
         "useDefaultSwitchClauseLast": "error",
         "useGetterReturn": "error",
-        "noConfusingVoidType": "warn",
-        "noImplicitAnyLet": "warn",
-        "noRedundantUseStrict": "warn",
+        "noConfusingVoidType": "error",
+        "noImplicitAnyLet": "error",
+        "noRedundantUseStrict": "error",
         "noWith": "error",
         "noVar": "error"
       }
@@ -202,9 +206,7 @@
           },
           "suspicious": {
             "noEvolvingTypes": "error",
-            "noExplicitAny": "error",
             "noFocusedTests": "error",
-            "noImplicitAnyLet": "error",
             "noSkippedTests": "error",
             "noUnusedExpressions": "off",
             "useIterableCallbackReturn": "error"
