@@ -13,7 +13,10 @@ export const assumeAssociateWikidataDialog = () => {
   return {
     associate(wikidataId: string) {
       withinModalContainer(() => {
-        form.getField('Wikidata Id').assignValue(wikidataId).type('{enter}')
+        form.getField('Wikidata Id').assignValue(wikidataId)
+        // Enter does not submit the form while its Save button is disabled.
+        cy.findByRole('button', { name: 'Save' }).should('be.enabled')
+        form.getField('Wikidata Id').type('{enter}')
       })
       waitUntilAppIsNotBusy()
       return this

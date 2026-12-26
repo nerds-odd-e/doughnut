@@ -44,6 +44,20 @@ function ensureAllNotebooksScopeOn() {
   })
 }
 
+/**
+ * Vue starts the search debounce asynchronously after the input event. The
+ * mocked clock only fires timers that exist when it ticks, so let the app
+ * render a frame first. `requestAnimationFrame` is not mocked.
+ */
+function waitUntilSearchDebounceStarted() {
+  cy.window().then(
+    (win) =>
+      new Cypress.Promise<void>((resolve) => {
+        win.requestAnimationFrame(() => resolve())
+      })
+  )
+}
+
 function searchNote(searchKey: string, allNotebooks: boolean) {
   if (allNotebooks) {
     ensureAllNotebooksScopeOn()
@@ -52,6 +66,7 @@ function searchNote(searchKey: string, allNotebooks: boolean) {
     .clear()
     .invoke('val', searchKey)
     .trigger('input')
+  waitUntilSearchDebounceStarted()
   cy.tick(1000)
   expectSearchResultHeading()
 }
