@@ -5,6 +5,7 @@ own the occurrence evidence and current responses. See the [watch list](https://
 and [Donut’s project findings](DonutRetrospectiveFindings.md) for their separate records.
 
 - Highest allocated local number: 521. Removed numbers are never reused.
+- Shared-feedback adoption and compaction recovery (2026-12-27): `6446c3c10ea8413ae4bbe60aed48d9bed8ed6fe7:DearDough.md`; its rows are retained at the linked Open Dough finding owners (`54445a8fc0d485f8d6336a41ee9d60e9f8f1abef:docs/maintainer/findings/`).
 - Shared-feedback compaction (2026-11-15): [exact post-local source](https://github.com/nerds-odd-e/doughnut/blob/5170deb585edd20cfdecf2e609dea9ae3a5a6e55/DearDough.md) and [retained catalog evidence](https://github.com/terryyin/open-dough/tree/5da5acc11ab3aa58fba24425a5d41213d23ad7b1/docs/maintainer/findings).
 - [Full pre-compaction source and earlier recovery locators](https://github.com/nerds-odd-e/doughnut/blob/0436d21c6e59f75157ab29394e273f8af02fe3f9/DearDough.md).
 - [Open Dough catalog at evidence retention](https://github.com/terryyin/open-dough/tree/784bf7f574cda84eefe505142262e58d42be6cf4/docs/maintainer/findings).
@@ -567,6 +568,14 @@ Former local code: DD-494. A records-only completion became publishable after na
 
 Former local code: DD-495. The 253-line glossary was missing from the plan’s size assessment. The edit waited for one owner decision. [Retained evidence](https://github.com/terryyin/open-dough/blob/286c5e0dec58e72e9328b7dec4a1ab52e88710b1/docs/maintainer/findings/ODF-516.md#doughnut--dd-495).
 
+<a id="dd-520"></a>
+Former local code: DD-520.
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+
+[Account and evidence at ODF-516](https://github.com/terryyin/open-dough/blob/54445a8fc0d485f8d6336a41ee9d60e9f8f1abef/docs/maintainer/findings/ODF-516.md#evidence-2026-12-27-doughnut-dd-520)
+Source recovery: `6446c3c10ea8413ae4bbe60aed48d9bed8ed6fe7:DearDough.md`.
+
 ## DD-496 — A slice's proof named an `@ignore` feature that no runner admits
 
 The planned five-spec proof named an ignored interactive feature. Four specs ran after narrowing, and the excluded file received Gherkin validation. [Retained evidence](https://github.com/terryyin/open-dough/blob/286c5e0dec58e72e9328b7dec4a1ab52e88710b1/docs/maintainer/findings/ODF-074.md#doughnut--dd-496).
@@ -744,18 +753,3 @@ Former local code: DD-518.
 
 [Account and evidence at ODF-059](https://github.com/terryyin/open-dough/blob/dcd394e7534f5983b69531653f4b8dd26a64a36f/docs/maintainer/findings/ODF-059.md#evidence-2026-11-30-doughnut-dd-518).
 Source recovery: `78fa494b1a5701857b8530caf26471b084da0148:DearDough.md`.
-
-## DD-520 — A plan named an already-oversized test file as proof home without a reorganization decision
-
-Concrete defect — the execution guidance asks the brief to carry a settled reorganization decision when delegated work expects to edit a file already over the file-size check. The plan's proof table named `NoteRealmServiceTest` (269 lines at the Take) for three slices, and neither the plan nor the coordinator's first brief carried a decision. Related: [ODF-516](#dd-495--the-plans-file-size-premise-skipped-a-document-the-story-edits).
-
-### Occurrences
-
-- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
-  - Timestamp: 2026-12-22T10:20Z (approximate; refactor pass return)
-  - Tool: Claude Code
-  - Model: claude-fable-5-2
-  - Open Dough release: 0.3.125 (execution checkout)
-  - Evidence: plan 119 proof table at `1316c7a248`; refactor pass return ending `## REFACTOR JIDOKA STOP`; the split in `8d7c38986e` (`NoteRealmReferenceEntryTest.java`).
-  - Observed effect: The implementer added 69 lines to the file (338 lines). The refactor pass stopped for a missing decision; the coordinator decided the seam (reference-entry tests to their own class) and resumed the same agent, which cost one extra round and a backend rerun. The new class then reached 245 of 250 lines by slice 3.
-  - Inference: Checking the line counts of the proof-table files at planning or before the first brief would have carried the decision in the brief.
