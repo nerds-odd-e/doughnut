@@ -46,7 +46,7 @@
 
         # Node 26 removed bundled corepack, and nixpkgs has no corepack_26.
         # Provide pnpm directly instead: pin the exact version from package.json's
-        # `packageManager`/`engines` (12.30.1) and run it under nodejs-slim_26 so the
+        # `packageManager`/`engines` (12.31.0) and run it under nodejs-slim_26 so the
         # engine check passes. See scripts/dev_setup.sh (no longer calls corepack).
         #
         # To bump the version: follow .agents/skills/pnpm-12-upgrade/SKILL.md.
@@ -59,16 +59,16 @@
           aarch64-linux = "linux-arm64";
         }.${system};
         pnpmExeHashes = {
-          darwin-arm64 = "sha256-7Q1e84gyK2qYWonKSR4l4hWUL9wsMToA9fjeFWgPgnQ=";
-          darwin-x64 = "sha256-se1WrVKFUSPeW/cQR0KRjaEW5vpJ/q5SDuqmCnL6jno=";
-          linux-x64 = "sha256-o4DBLLcND0Cx5jLKHRnZwb5rlb+ohd8oThGz4Eye7u8=";
-          linux-arm64 = "sha256-l3eOtzfHQl7ko2N9noOrmxYxz9Rx79aN69P+9ob6wgA=";
+          darwin-arm64 = "sha256-Fp+Sz/FNdjO4MudxnRxSGDcdBYHp1rPhjydz37ir1fM=";
+          darwin-x64 = "sha256-eF8w81q8EIrrRFVDjm8RTWRXWmOk/MvYHoE9gJXbygU=";
+          linux-x64 = "sha256-ALp697aMTVrTiWDP10bEG1Q5kVQuHDRioPyD4K79kmo=";
+          linux-arm64 = "sha256-PjgB1UwrOZFgp8EOvcrMxdftKkzNlxQLJUbR7UgoWnM=";
         };
         pnpmPkg = (pkgs.pnpm.override { nodejs-slim = pkgs.nodejs-slim_26; }).overrideAttrs (old: rec {
-          version = "12.30.1";
+          version = "12.31.0";
           src = pkgs.fetchurl {
             url = "https://registry.npmjs.org/pnpm/-/pnpm-${version}.tgz";
-            hash = "sha256-qbPn/srtiwlI2ic52BlGrZsBV2thWXDu8mfj5/ZDIQQ=";
+            hash = "sha256-AEX/XYnYyfAxjPUL+WYYgX7Hj0psEhP1VwpxTDR/hIg=";
           };
           exeSrc = pkgs.fetchurl {
             url = "https://registry.npmjs.org/@pnpm/exe.${pnpmExeTarget}/-/exe.${pnpmExeTarget}-${version}.tgz";
