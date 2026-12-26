@@ -83,3 +83,41 @@ The project backend rule requires the entire suite even for a targeted scratch b
   - Inference: Whole-suite repetition is required by the current backend instructions, rather than a worker decision to broaden proof. Shared-host contention and cold scratch caches also contributed; the17.9-minute elapsed cannot all be attributed to the suite policy. Native blocking waits and bounded overdue checks retained one worker without restart or duplicate probing.
 
 Ownership: Donut’s [backend skill](.agents/skills/backend/SKILL.md) still requires all backend tests. A scoped exception needs evidence that a focused check preserves the selected promise and a project decision about the full-suite rule. Keep the measured case open.
+
+<a id="dd-519"></a>
+
+### DD-519 — The cached Cypress app would not launch at its cache path, so a slice's E2E proof could not start
+
+Other — a machine-level launch stall with no established cause. Donut's local E2E toolchain owns the facet; the process effect is a slice returned without its required E2E proof.
+
+#### Occurrences
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+  - Timestamp: 2026-12-22T10:05Z (approximate; from the session's run records `s1-e2e-1` to `s1-e2e-3`)
+  - Tool: Claude Code
+  - Model: claude-fable-5-2
+  - Open Dough release: 0.3.125 (execution checkout)
+  - Evidence: run records `s1-e2e-1`, `s1-e2e-2`, `s1-cypress-verify-1`, `s1-cypress-verify-2`, `s1-e2e-3` in the retired worktree's evidence folder; coordinator diagnosis in the session transcript.
+  - Observed effect: `cypress verify` for 16.5.1 timed out four times for the implementer, who returned slice 1 with its E2E scenario unexecuted. The app at `~/Library/Caches/Cypress/16.5.1/Cypress.app` first failed `codesign --verify` ("a sealed resource is missing or invalid"). After `cypress install --force` the signature verified and Gatekeeper accepted it, but the process still stalled at `_dyld_start` with no output. A copy of the same app at another path launched in 5 seconds; moving that copy into the cache path launched in 2 seconds, and the feature then passed 12 of 12.
+  - Inference: The stall followed the path or its files, not the binary's content. No system log was readable from the session, so the cause stays unknown. Version 16.5.1 had been in the cache since 2026-12-11 without a verification record, so no local E2E run had started with it before.
+
+Moved from [DearDough](DearDough.md) on 2026-12-27; the original entry remains at `6446c3c10ea8413ae4bbe60aed48d9bed8ed6fe7:DearDough.md`. Recommendation (2026-12-27): leave it. One execution, no established cause, and a copy of the app moved into the cache path worked at once. Reconsider if the Cypress app stalls again. The decision is Terry’s.
+
+<a id="dd-521"></a>
+
+### DD-521 — A non-ASCII character in an API description came out garbled in the generated API files
+
+Other — Donut's API generation owns the facet; the process effect is one extra generation and a constraint on later descriptions. Cause not investigated.
+
+#### Occurrences
+
+- Execution: SEED-131#see-surrounding-text-in-references, first implementation `8d7c38986e`
+  - Timestamp: 2026-12-22T11:00Z (approximate; slice 3 run records)
+  - Tool: Claude Code
+  - Model: claude-fable-5-2
+  - Open Dough release: 0.3.125 (execution checkout)
+  - Evidence: run records `s3-generate`, `s3-backend`, `s3-generate-2`, `s3-backend-2`; description text in `677ac48345` (`NoteReferenceEntry.excerpt`).
+  - Observed effect: A `@Schema` description containing "…" was written by `pnpm generateTypeScript` as `â¦` into `open_api_docs.yaml` and `types.gen.ts`. The implementer reworded to "an ellipsis" and regenerated. The committed spec held no non-ASCII text before, so the two descriptions of the excerpt stay ASCII.
+  - Inference: The generation path probably reads or writes the OpenAPI document in a non-UTF-8 charset; unverified.
+
+Moved from [DearDough](DearDough.md) on 2026-12-27; the original entry remains at `6446c3c10ea8413ae4bbe60aed48d9bed8ed6fe7:DearDough.md`. Recommendation (2026-12-27): leave it. One execution, and an ASCII description avoids it. Repair the generation when a description needs another character. The decision is Terry’s.
