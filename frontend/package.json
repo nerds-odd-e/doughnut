@@ -4,7 +4,7 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=26.15.0",
+    "node": ">=26.15.1",
     "pnpm": ">=12.31.0"
   },
   "scripts": {
@@ -76,7 +76,7 @@
     "vitest-dom": "^0.1.1",
     "vitest-fetch-mock": "^0.4.5",
     "vue": "3.5.48",
-    "vue-router": "5.7.6",
+    "vue-router": "5.7.7",
     "vue-tsc": "3.4.4"
   },
   "overrides": {
