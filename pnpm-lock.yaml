@@ -356,8 +356,8 @@ importers:
         specifier: workspace:*
         version: link:../packages/donut-api
       markdansi:
-        specifier: 0.3.9
-        version: 0.3.9
+        specifier: 0.4.0
+        version: 0.4.0
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -4230,8 +4230,8 @@ packages:
   mailparser@3.9.12:
     resolution: {integrity: sha512-kbT4xtkKEddonhDTjjWWVFJlI5axm0S9QuIAHs1ue3IEw+fNd9o4ytPKaG7p1LOE2aKifrWLjx/omOGLHz/9RQ==}
 
-  markdansi@0.3.9:
-    resolution: {integrity: sha512-P+WfBww26laCXaAb3J6KzBlcFwffGCzxxLsOgl2ccUPjf0uEeGkyrMfRKIFUTSGGpRPzaE+sV+5CjP03DpLEYA==}
+  markdansi@0.4.0:
+    resolution: {integrity: sha512-GcdIUf2N0Cam/ioEcqFUOYzJ/gE/EzNm55oPy9B9FTB7xk1ryUTngapJbvhDHE4skK59EWnAKpoNZy/yh1kG1Q==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -5147,6 +5147,10 @@ packages:
     resolution: {integrity: sha512-yDPMNjp4WyfYBkHnjIRLfca1i6KMyGCtsVgoKe/z1+6vukgaENdgGBZt+ZmKPc4gavvEZ5OgHfHdrazhgNyG7w==}
     engines: {node: '>=12'}
 
+  strip-ansi@8.0.0:
+    resolution: {integrity: sha512-HL8cqzg8I2iYft531b/tX01rPHMOyugY6ho03UonjC60n/muvilCNmjAFurGHNuXRHec/ZTWA1Dxh/1hSs6LVQ==}
+    engines: {node: '>=22'}
+
   strip-final-newline@2.0.0:
     resolution: {integrity: sha512-BrpvfNAE3dcvq7ll3xVumzjKjZQ5tI1sEUIKr3Uoks0XUl45St3FlatVqef9prk4jRDzhW6WZg+3bk93y6pLjA==}
     engines: {node: '>=6'}
@@ -5182,8 +5186,8 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  supports-hyperlinks@5.0.0:
-    resolution: {integrity: sha512-+pKvWs0acYGnQAmn6UREXABwb/fsQfmGQgB/QnRP874122adqN0hvXZlOtT33czD77w3xNqmhSyY2jxoVgcTpg==}
+  supports-hyperlinks@5.1.0:
+    resolution: {integrity: sha512-luhJnTBpAkuVvopeND9DaowebfamxfILjbaRSKhl/OD8xEmgsS0UND8gOglJmMDwHvWNoWKFmOdvjwFaw4cnUw==}
     engines: {node: '>=22'}
 
   supports-preserve-symlinks-flag@1.0.0:
@@ -9851,7 +9855,7 @@ snapshots:
       punycode.js: 2.3.1
       tlds: 1.261.0
 
-  markdansi@0.3.9:
+  markdansi@0.4.0:
     dependencies:
       ansi-regex: 6.6.0
       chalk: 6.0.1
@@ -9859,8 +9863,8 @@ snapshots:
       marked: 18.4.4
       slice-ansi: 10.0.1
       string-width: 9.0.0
-      strip-ansi: 7.2.0
-      supports-hyperlinks: 5.0.0
+      strip-ansi: 8.0.0
+      supports-hyperlinks: 5.1.0
 
   marked@18.4.4: {}
 
@@ -10850,6 +10854,10 @@ snapshots:
     dependencies:
       ansi-regex: 6.2.2
 
+  strip-ansi@8.0.0:
+    dependencies:
+      ansi-regex: 6.6.0
+
   strip-final-newline@2.0.0: {}
 
   strip-indent@4.1.1: {}
@@ -10886,7 +10894,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  supports-hyperlinks@5.0.0:
+  supports-hyperlinks@5.1.0:
     dependencies:
       has-flag: 5.0.1
       supports-color: 11.0.0
