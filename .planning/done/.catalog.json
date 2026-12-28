@@ -2,6 +2,12 @@
   "schemaVersion": 1,
   "records": [
     {
+      "fileName": "SEED-136_ad-hoc-work.json",
+      "identity": "SEED-136#ad-hoc-work",
+      "completedAt": "2026-12-28T03:22:01.644Z",
+      "blob": "792a38644479eb3fee8d99fff45ab34121ed2a18"
+    },
+    {
       "fileName": "SEED-131_see-surrounding-text-in-references.json",
       "identity": "SEED-131#see-surrounding-text-in-references",
       "completedAt": "2026-12-22T11:21:23.396Z",
@@ -18,24 +24,6 @@
       "identity": "SEED-073#validate-within-note-objectives",
       "completedAt": "2026-12-11T14:19:36.723Z",
       "blob": "5073f2149f7a996d5f684e2f3514afe18f0f5307"
-    },
-    {
-      "fileName": "SEED-134_add-values-to-an-existing-note-property.json",
-      "identity": "SEED-134#add-values-to-an-existing-note-property",
-      "completedAt": "2026-11-24T01:29:56.152Z",
-      "blob": "be9de55efc3a8402b70471338e38b636f4d2a75e"
-    },
-    {
-      "fileName": "SEED-073_show-prefetched-recall-questions-immediately.json",
-      "identity": "SEED-073#show-prefetched-recall-questions-immediately",
-      "completedAt": "2026-11-23T06:13:43.047Z",
-      "blob": "97ee3a7a853e6fde0f253bb34f525f3ab4f9dfe2"
-    },
-    {
-      "fileName": "SEED-073_require-fingerprints-for-new-recall-questions.json",
-      "identity": "SEED-073#require-fingerprints-for-new-recall-questions",
-      "completedAt": "2026-11-23T04:22:38.915Z",
-      "blob": "43a4a0a73bdc0a4f767e0060f63707d06c8f1f76"
     }
   ],
   "unreadable": []

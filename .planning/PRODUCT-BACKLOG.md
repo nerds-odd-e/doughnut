@@ -8,8 +8,6 @@ Make daily recall an opportunity to reinforce learning and improve deliberately 
 
 ## Taken
 
-- [To a one-shot change, when answering spelling question and the content is empty, this is regarded an invalid answer. User should be asked to answer again. This doesn't need to go to the backend. You can handle this in the front end.](seeds/SEED-136-ad-hoc-work.md#ad-hoc-work) — SEED-136#ad-hoc-work
-
 ## Backlog list
 
 - [Replace a correct but poor recall question](seeds/SEED-073-learning-refinement-and-retrieval.md#replace-correct-but-poor-question) — SEED-073#replace-correct-but-poor-question
