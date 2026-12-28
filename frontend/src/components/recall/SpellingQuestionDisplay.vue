@@ -10,10 +10,12 @@
       <RecallAnswerRecovery v-if="phase === 'uncertain'" @retry="retryAnswer" />
       <form @submit.prevent="submitAnswer" class="sticky bottom-0 bg-base-100 pt-4 pb-4">
         <TextInput
+          ref="answerInput"
           scope-name="memory_tracker"
           field="answer"
           v-model="spellingAnswer"
           :disabled="phase !== 'ready'"
+          :error-message="errorMessage"
           placeholder="put your answer here"
           v-focus
         >
@@ -31,7 +33,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue"
+import { ref, computed, watch } from "vue"
 import type {
   RecallPrompt,
   AnswerSpellingDto,
@@ -53,6 +55,11 @@ const props = defineProps<{
 
 const emits = defineEmits<{ (e: "answered", result: AnsweredQuestion): void }>()
 const spellingAnswer = ref("")
+const answerInput = ref<InstanceType<typeof TextInput>>()
+const errorMessage = ref("")
+watch(spellingAnswer, () => {
+  errorMessage.value = ""
+})
 const {
   phase,
   submitAnswer: submit,
@@ -77,6 +84,11 @@ const stem = computed(() => props.recallPrompt.spellingQuestion?.stem || "")
 
 const submitAnswer = () => {
   if (phase.value !== "ready") return
+  if (!spellingAnswer.value.trim()) {
+    errorMessage.value = "Please type your answer"
+    answerInput.value?.focus()
+    return
+  }
   const thinkingTimeMs = stop()
   return submit({
     spellingAnswer: spellingAnswer.value,

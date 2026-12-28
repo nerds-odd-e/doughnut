@@ -11,6 +11,7 @@ import {
   captureRequestAnimationFrame,
   mockSpellingQuestionServices,
   mountSpellingQuestionDisplay,
+  spellingAnswerInputSelector,
   submitSpellingAnswer,
 } from "./spellingQuestionDisplayTestSupport"
 
@@ -107,11 +108,58 @@ describe("SpellingQuestionDisplay", () => {
     expect(answerData?.idleMs).toBeDefined()
   })
 
+  it.each([
+    { case: "empty", answer: "" },
+    { case: "only spaces", answer: "  " },
+  ])("asks to answer again when the answer is $case", async ({ answer }) => {
+    const wrapper = await mountSpellingQuestionDisplay(
+      {},
+      { attachTo: document.body, rafCallbacks }
+    )
+    const input = wrapper.find<HTMLInputElement>(spellingAnswerInputSelector)
+    input.element.blur()
+
+    await submitSpellingAnswer(wrapper, answer)
+
+    expect(RecallPromptController.answerSpelling).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain("Please type your answer")
+    expect(document.activeElement).toBe(input.element)
+    wrapper.unmount()
+  })
+
+  it("clears the request to answer again when the user types", async () => {
+    const wrapper = await mountSpellingQuestionDisplay({}, { rafCallbacks })
+    await submitSpellingAnswer(wrapper, "")
+    expect(wrapper.text()).toContain("Please type your answer")
+
+    await wrapper.find(spellingAnswerInputSelector).setValue("c")
+
+    expect(wrapper.text()).not.toContain("Please type your answer")
+  })
+
+  it("keeps counting thinking time after an empty answer", async () => {
+    const wrapper = await mountSpellingQuestionDisplay({}, { rafCallbacks })
+    performanceNowSpy.mockReturnValue(2000)
+    await submitSpellingAnswer(wrapper, "")
+
+    performanceNowSpy.mockReturnValue(5000)
+    await submitSpellingAnswer(wrapper, "cat")
+
+    expect(
+      RecallPromptController.answerSpelling
+    ).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({
+        body: expect.objectContaining({
+          spellingAnswer: "cat",
+          thinkingTimeMs: 5000,
+        }),
+      })
+    )
+  })
+
   it("accepts answer only once when submit is triggered multiple times", async () => {
     const wrapper = await mountSpellingQuestionDisplay({}, { rafCallbacks })
-    await wrapper
-      .find("input[placeholder='put your answer here']")
-      .setValue("cat")
+    await wrapper.find(spellingAnswerInputSelector).setValue("cat")
     const form = wrapper.find("form")
     await form.trigger("submit")
     await form.trigger("submit")
