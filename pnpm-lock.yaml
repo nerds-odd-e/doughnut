@@ -439,8 +439,8 @@ importers:
         specifier: 2.6.12
         version: 2.6.12
       '@lucide/vue':
-        specifier: 1.96.0
-        version: 1.96.0(vue@3.5.48(typescript@6.0.3))
+        specifier: 1.97.0
+        version: 1.97.0(vue@3.5.48(typescript@6.0.3))
       '@storybook/addon-docs':
         specifier: 11.1.2
         version: 11.1.2(@types/react@19.3.4)(storybook@11.1.2(@types/react@19.3.4)(react@19.3.1))
@@ -1369,8 +1369,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@lucide/vue@1.96.0':
-    resolution: {integrity: sha512-d7vCKQX8XcYbZHMWEn26w2hkc4uWuqKypY7ig8lt7TSixmMhM0itGukE7M7MM00Jq6ImmwsZozTzpAPRy7vjYg==}
+  '@lucide/vue@1.97.0':
+    resolution: {integrity: sha512-jbQz+S0Qpt31jx9e3xLc8C7hQcEgjOHZbtmDfISCJ1yE2Cab99AptjeQ7YnzNSR3f4s8q9+jmRvsryatSxNJ3w==}
     peerDependencies:
       vue: '>=3.0.1'
 
@@ -6915,7 +6915,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@lucide/vue@1.96.0(vue@3.5.48(typescript@6.0.3))':
+  '@lucide/vue@1.97.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       vue: 3.5.48(typescript@6.0.3)
 
