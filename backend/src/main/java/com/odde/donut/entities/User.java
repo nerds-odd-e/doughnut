@@ -13,6 +13,8 @@ import lombok.Setter;
 @Entity
 @Table(name = "user")
 public class User extends EntityIdentifiedByIdOnly {
+  public static final int MAX_NAME_LENGTH = 100;
+
   @NotNull @Getter @Setter private String name;
 
   @Column(name = "external_identifier")

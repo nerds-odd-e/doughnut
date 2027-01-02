@@ -3,9 +3,13 @@ package com.odde.donut.controllers;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.odde.donut.controllers.dto.CircleForUserView;
 import com.odde.donut.controllers.dto.CircleJoiningByInvitation;
@@ -27,10 +31,13 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.validation.BindException;
 import org.springframework.web.server.ResponseStatusException;
 
 class CircleControllerTest extends ControllerTestBase {
+  @Autowired MockMvc mockMvc;
   @Autowired CircleController controller;
   @Autowired NotebookGroupService notebookGroupService;
   @Autowired NoteRepository noteRepository;
@@ -50,6 +57,24 @@ class CircleControllerTest extends ControllerTestBase {
       currentUser.setUser(null);
       assertThrows(ResponseStatusException.class, () -> controller.index());
     }
+  }
+
+  @Test
+  void createsASeparateCircleWhenAnExistingIdIsSubmitted() throws Exception {
+    Circle existing = makeMe.aCircle().please();
+    mockMvc
+        .perform(
+            post("/api/circles")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    """
+                    {"name":"Book club","id":%d}
+                    """
+                        .formatted(existing.getId())))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.name").value("Book club"))
+        .andExpect(jsonPath("$.id").isNumber())
+        .andExpect(jsonPath("$.id").value(not(existing.getId())));
   }
 
   @Nested

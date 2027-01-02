@@ -2,6 +2,7 @@ package com.odde.donut.controllers;
 
 import com.odde.donut.controllers.dto.CircleForUserView;
 import com.odde.donut.controllers.dto.CircleJoiningByInvitation;
+import com.odde.donut.controllers.dto.CreateCircleRequest;
 import com.odde.donut.controllers.dto.NotebookCreationRequest;
 import com.odde.donut.controllers.dto.NotebookRealm;
 import com.odde.donut.controllers.dto.NotebooksViewedByUser;
@@ -83,7 +84,9 @@ class CircleController {
 
   @PostMapping("")
   @Transactional
-  public Circle createCircle(@Valid @RequestBody Circle circle) {
+  public Circle createCircle(@Valid @RequestBody CreateCircleRequest request) {
+    Circle circle = new Circle();
+    circle.setName(request.name());
     circleService.joinAndSave(circle, authorizationService.getCurrentUser());
     return circle;
   }

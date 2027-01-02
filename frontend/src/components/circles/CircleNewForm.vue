@@ -12,7 +12,6 @@
 </template>
 
 <script lang="ts">
-import type { Circle } from "@generated/donut-backend-api"
 import { CircleController } from "@generated/donut-backend-api/sdk.gen"
 import { toOpenApiError } from "@/managedApi/openApiError"
 import { apiCallWithLoading } from "@/managedApi/clientSetup"
@@ -24,7 +23,7 @@ export default defineComponent({
   components: { TextInput },
   data() {
     return {
-      formData: {} as Circle,
+      formData: { name: "" },
       errors: {},
     }
   },

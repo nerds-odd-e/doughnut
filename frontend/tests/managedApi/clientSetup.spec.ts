@@ -192,7 +192,7 @@ describe("clientSetup", () => {
       const assignSpy = answerUnauthorizedWithPing()
 
       await UserController.createUser({
-        body: { name: "x" } as never,
+        body: { name: "x" },
       })
 
       await noToastShown()
@@ -204,7 +204,7 @@ describe("clientSetup", () => {
       const assignSpy = answerUnauthorizedWithPing()
 
       await UserController.createUser({
-        body: { name: "x" } as never,
+        body: { name: "x" },
       })
 
       const toast = await toastShown("warning")

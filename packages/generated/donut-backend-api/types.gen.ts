@@ -66,6 +66,10 @@ export type PdfLocatorFull = Omit<ContentLocatorFull, 'type'> & {
     type: 'PdfLocator_Full';
 };
 
+export type CreateUserRequest = {
+    name: string;
+};
+
 export type Circle = {
     id: number;
     name: string;
@@ -809,6 +813,10 @@ export type ConversationCorrectionAcceptance = {
     reviewedValue: string;
     baseRevision?: string;
     referenceHandling?: 'UPDATE_VISIBLE_TEXT' | 'KEEP_VISIBLE_TEXT';
+};
+
+export type CreateCircleRequest = {
+    name: string;
 };
 
 export type CircleJoiningByInvitation = {
@@ -1722,7 +1730,7 @@ export type GetUserProfileResponses = {
 export type GetUserProfileResponse = GetUserProfileResponses[keyof GetUserProfileResponses];
 
 export type CreateUserData = {
-    body: User;
+    body: CreateUserRequest;
     path?: never;
     query?: never;
     url: '/api/user';
@@ -3053,7 +3061,7 @@ export type IndexResponses = {
 export type IndexResponse = IndexResponses[keyof IndexResponses];
 
 export type CreateCircleData = {
-    body: Circle;
+    body: CreateCircleRequest;
     path?: never;
     query?: never;
     url: '/api/circles';

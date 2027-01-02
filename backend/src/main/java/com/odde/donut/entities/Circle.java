@@ -24,8 +24,10 @@ import lombok.Setter;
 @Entity
 @Table(name = "circle")
 public class Circle extends EntityIdentifiedByIdOnly {
+  public static final int MAX_NAME_LENGTH = 255;
+
   @NotNull
-  @Size(min = 1, max = 255)
+  @Size(min = 1, max = MAX_NAME_LENGTH)
   @Getter
   @Setter
   private String name;

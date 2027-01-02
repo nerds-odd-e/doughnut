@@ -3,17 +3,29 @@ package com.odde.donut.controllers;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.springframework.security.web.context.RequestAttributeSecurityContextRepository.DEFAULT_REQUEST_ATTR_NAME;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.odde.donut.controllers.dto.CreateUserRequest;
 import com.odde.donut.controllers.dto.UserDTO;
 import com.odde.donut.entities.User;
+import com.odde.donut.entities.repositories.UserRepository;
 import com.odde.donut.exceptions.UnexpectedNoAccessRightException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
+import org.springframework.security.authentication.TestingAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextImpl;
+import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.server.ResponseStatusException;
 
 class UserControllerTest extends ControllerTestBase {
   @Autowired UserController controller;
+  @Autowired MockMvc mockMvc;
+  @Autowired UserRepository users;
 
   @BeforeEach
   void setup() {
@@ -23,7 +35,36 @@ class UserControllerTest extends ControllerTestBase {
   @Test
   void createUserRequiresSession() {
     assertThrows(
-        ResponseStatusException.class, () -> controller.createUser(null, currentUser.getUser()));
+        ResponseStatusException.class,
+        () -> controller.createUser(null, new CreateUserRequest("Sam")));
+  }
+
+  @Test
+  void registrationCreatesASeparateProfileWhenAnExistingIdIsSubmitted() throws Exception {
+    User existing = currentUser.getUser();
+    String originalIdentifier = existing.getExternalIdentifier();
+    var signIn = new TestingAuthenticationToken("new-sign-in", null, "ROLE_USER");
+    var response =
+        mockMvc
+            .perform(
+                post("/api/user")
+                    .requestAttr(DEFAULT_REQUEST_ATTR_NAME, new SecurityContextImpl(signIn))
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .content(
+                        """
+                        {"name":"New nickname","id":%d,"ownership":null}
+                        """
+                            .formatted(existing.getId())))
+            .andExpect(status().isOk());
+
+    makeMe.entityPersister.flushAndClear();
+    assertThat(
+        users.findById(existing.getId()).orElseThrow().getExternalIdentifier(),
+        equalTo(originalIdentifier));
+    User registered = users.findByExternalIdentifier(signIn.getName());
+    assertThat(registered.getName(), equalTo("New nickname"));
+    assertThat(registered.getOwnership().getUser(), equalTo(registered));
+    response.andExpect(jsonPath("$.id").value(registered.getId()));
   }
 
   @Test

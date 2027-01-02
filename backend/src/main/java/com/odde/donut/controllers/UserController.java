@@ -1,5 +1,6 @@
 package com.odde.donut.controllers;
 
+import com.odde.donut.controllers.dto.CreateUserRequest;
 import com.odde.donut.controllers.dto.GeneratedTokenDTO;
 import com.odde.donut.controllers.dto.MenuDataDTO;
 import com.odde.donut.controllers.dto.RecallHistoryExport;
@@ -75,8 +76,10 @@ class UserController {
 
   @PostMapping("")
   @Transactional
-  public User createUser(Principal principal, @RequestBody User user) {
+  public User createUser(Principal principal, @Valid @RequestBody CreateUserRequest request) {
     if (principal == null) AuthorizationService.throwUserNotFound();
+    User user = new User();
+    user.setName(request.name());
     user.setExternalIdentifier(principal.getName());
     entityPersister.save(user);
     return user;

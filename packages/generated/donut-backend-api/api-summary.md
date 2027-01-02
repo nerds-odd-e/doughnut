@@ -32,7 +32,7 @@ Use this for endpoint lookup; open `sdk.gen.ts` or `types.gen.ts` only for exact
 ## User Controller
 
 - `getUserProfile`: GET `/api/user` -> `GetUserProfileResponse` (request: none; response body: User)
-- `createUser`: POST `/api/user` -> `CreateUserResponse` (request: `CreateUserData`; body: User; response body: User)
+- `createUser`: POST `/api/user` -> `CreateUserResponse` (request: `CreateUserData`; body: CreateUserRequest; response body: User)
 - `generateToken`: POST `/api/user/generate-token` -> `GenerateTokenResponse` (request: `GenerateTokenData`; body: TokenConfigDto; response body: GeneratedTokenDto)
 - `updateUser`: PATCH `/api/user/{user}` -> `UpdateUserResponse` (request: `UpdateUserData`; path: user; body: UserDto; response body: User)
 - `getTokenInfo`: GET `/api/user/token-info` -> `GetTokenInfoResponse` (request: none; response body: UserToken)
@@ -215,7 +215,7 @@ Use this for endpoint lookup; open `sdk.gen.ts` or `types.gen.ts` only for exact
 ## Circle Controller
 
 - `index`: GET `/api/circles` -> `IndexResponse` (request: none; response body: Array<Circle>)
-- `createCircle`: POST `/api/circles` -> `CreateCircleResponse` (request: `CreateCircleData`; body: Circle; response body: Circle)
+- `createCircle`: POST `/api/circles` -> `CreateCircleResponse` (request: `CreateCircleData`; body: CreateCircleRequest; response body: Circle)
 - `createNotebookInCircle`: POST `/api/circles/{circle}/notebooks` -> `CreateNotebookInCircleResponse` (request: `CreateNotebookInCircleData`; path: circle; body: NotebookCreationRequest; response body: NotebookRealm)
 - `joinCircle`: POST `/api/circles/join` -> `JoinCircleResponse` (request: `JoinCircleData`; body: CircleJoiningByInvitation; response body: Circle)
 - `showCircle`: GET `/api/circles/{circle}` -> `ShowCircleResponse` (request: `ShowCircleData`; path: circle; response body: CircleForUserView)

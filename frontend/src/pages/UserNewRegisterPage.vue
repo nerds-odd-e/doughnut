@@ -20,14 +20,13 @@
 
 <script setup lang="ts">
 import { ref } from "vue"
-import type { User } from "@generated/donut-backend-api"
 import { UserController } from "@generated/donut-backend-api/sdk.gen"
 import { toOpenApiError } from "@/managedApi/openApiError"
 import { apiCallWithLoading } from "@/managedApi/clientSetup"
 import TextInput from "@/components/form/TextInput.vue"
 import ContainerPage from "./commons/ContainerPage.vue"
 
-const formData = ref({ name: undefined as undefined | string } as User)
+const formData = ref({ name: "" })
 const errors = ref<Record<string, string>>({})
 
 const emits = defineEmits(["updateUser"])
