@@ -8,8 +8,6 @@ Make daily recall an opportunity to reinforce learning and improve deliberately 
 
 ## Taken
 
-- [There is a new issue or PR, I don't know, that is about user identity. Please check whether this is a real problem and fix it. Make a reply to the thread when the problem is completely resolved.](seeds/SEED-137-ad-hoc-work.md#ad-hoc-work) — SEED-137#ad-hoc-work
-
 ## Backlog list
 
 - [Replace a correct but poor recall question](seeds/SEED-073-learning-refinement-and-retrieval.md#replace-correct-but-poor-question) — SEED-073#replace-correct-but-poor-question
