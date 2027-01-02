@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sessionId": "f2bb5f57-f0b1-46ac-ba82-2043c66a4b93",
+  "workflow": "dough-execute-plan",
+  "closedAt": "2027-01-02T07:44:31.726Z",
+  "story": "SEED-137#ad-hoc-work",
+  "ranges": [
+    {
+      "base": "e10f571f358a734dd4bb9b0059cfc5b3ac3330ec",
+      "candidate": "8b45a78a8a9daa66aec4ed18b8aad374e1688292"
+    },
+    {
+      "base": "8b45a78a8a9daa66aec4ed18b8aad374e1688292",
+      "candidate": "4c2ac6c27da01455d3afa19885cec991fd3485ec"
+    }
+  ]
+}
